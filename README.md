@@ -8,6 +8,11 @@ Web ôn tập học phần ML019, cập nhật kiến thức đến Đại hội
 - Thi thử ngẫu nhiên 50 câu trắc nghiệm trong 50 phút, tự nộp khi hết giờ.
 - Giải thích đáp án khi ôn luyện và sau khi nộp bài thi.
 - Lưu bài đang làm trên trình duyệt; đồng hồ tiếp tục tính khi tải lại trang.
+- Bảng số câu gồm 5 cột, có thể thu gọn; nhấn số để chuyển câu. Gắn cờ trong cả ôn luyện và thi thử.
+- Tiến độ theo chủ đề và từng đại hội: số câu đã học, tỉ lệ đúng trắc nghiệm, số thẻ đã thuộc.
+- Ôn lại câu sai ở lần gần nhất, câu sai từ hai lần trở lên, câu gắn cờ và thẻ đến hạn.
+- Flashcard có ba mức: Chưa thuộc (10 phút), Còn mơ hồ (1 ngày), Đã thuộc (3 ngày). Nhớ liên tiếp tăng khoảng ôn lên khoảng 2,3 lần, tối đa 90 ngày; quên sẽ đặt lại lịch.
+- Dòng thời gian với các mốc 1930, 1945, 1954, 1975, 1986, 2026 và luyện câu liên quan.
 - Giao diện nền xanh, hỗ trợ máy tính và điện thoại.
 
 Ngân hàng hiện có 300 mục: 130 câu trắc nghiệm và 170 thẻ ghi nhớ. Đề thi thử chỉ lấy câu có đầy đủ bốn phương án; các câu mơ hồ hoặc thiếu lựa chọn không được đưa vào đề thi.
@@ -29,13 +34,21 @@ dist/
   index.html      Giao diện
   styles.css      CSS responsive
   app.js          Ôn tập, thi thử, chấm điểm và lưu bài
+  learning.js     Lịch sử học, hàng đợi ôn lại và lịch flashcard
+  learning.css    Giao diện tiến độ, ôn lại, dòng thời gian và bảng số câu
   questions.js    Ngân hàng câu hỏi, đáp án, giải thích và nguồn
   favicon.svg
 serve.cjs         Máy chủ local
 qa.cjs            Kiểm tra luồng học và thi bằng Playwright
+qa-learning.cjs   Kiểm tra các tính năng học và điều hướng mới
+learning.test.cjs Kiểm tra thống kê, lịch ôn và chuyển dữ liệu cũ
 ```
 
 Tiến độ được lưu trong `localStorage` của từng trình duyệt, không đồng bộ giữa các thiết bị. Font Google Fonts có phương án thay thế bằng font hệ thống khi không có kết nối mạng.
+
+Mỗi câu được tính một lần vào số câu đã học, dù trả lời nhiều lượt. Tỉ lệ đúng tính trên toàn bộ lượt trả lời trắc nghiệm; tự đánh giá flashcard được thống kê riêng. Câu trả lời thi thử chỉ cập nhật thống kê khi nộp bài, gồm cả tự nộp khi hết giờ. Tải lại hoặc mở lại kết quả không cộng trùng. Bài đang lưu từ phiên bản cũ được chuyển vào thống kê khi mở web; các phiên cũ đã bị ghi đè không thể khôi phục.
+
+Cờ được lưu theo câu và có thể bỏ trong mục Ôn lại. Mỗi bài thi mới bắt đầu với bảng cờ trống; các cờ đã lưu vẫn có trong mục Ôn lại. Thẻ quá hạn được ưu tiên trước trong phiên học mới. Trong danh sách Flashcard, thứ tự là thẻ quá hạn, thẻ chưa học, rồi thẻ chưa đến hạn.
 
 ## Kiểm tra
 
@@ -50,7 +63,7 @@ Khởi động web bằng `npm start`, sau đó chạy trong terminal khác:
 npm test
 ```
 
-Bộ kiểm tra gồm lọc từng đại hội, học trộn, phản hồi đáp án, lấy 50 câu không trùng, đồng hồ 50 phút, tiếp tục bài sau tải lại hoặc chuyển chế độ, chấm điểm, tự nộp bài và giao diện điện thoại. Ảnh kiểm tra được lưu trong thư mục `qa/` và không đưa vào Git.
+Bộ kiểm tra gồm lọc từng đại hội, học trộn, phản hồi đáp án, lấy 50 câu không trùng, đồng hồ 50 phút, tiếp tục bài sau tải lại hoặc chuyển chế độ, chấm điểm, tự nộp bài, bảng số câu và cờ, thống kê không cộng trùng, lịch flashcard, ôn lại và dòng thời gian. Giao diện được kiểm tra ở các chiều rộng 320, 390, 768 và 1440 px. Ảnh kiểm tra được lưu trong thư mục `qa/` và không đưa vào Git.
 
 ## GitHub Pages
 

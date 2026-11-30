@@ -9,6 +9,16 @@
   const EXAM_STORAGE = 'lsd-exam-v1';
   const EXAM_SIZE = 50;
   const EXAM_MS = 50 * 60 * 1000;
+  const learning = window.LearningStore.create({ getItem: key => { try { return localStorage.getItem(key); } catch { return null; } }, setItem: (key, value) => localStorage.setItem(key, value) }, questions);
+  const reviewNames = { wrong: 'Câu sai', frequent: 'Sai nhiều lần', flagged: 'Đã gắn cờ', due: 'Thẻ đến hạn', cards: 'Flashcard' };
+  const milestones = [
+    { year: 1930, title: 'Thành lập Đảng Cộng sản Việt Nam', detail: 'Ngày 3/2/1930 là ngày kỷ niệm thành lập Đảng Cộng sản Việt Nam.', topic: 'thanh-lap' },
+    { year: 1945, title: 'Cách mạng Tháng Tám', detail: 'Cách mạng Tháng Tám giành chính quyền. Ngày 2/9/1945, nước Việt Nam Dân chủ Cộng hòa ra đời.', topic: '1930-1945' },
+    { year: 1954, title: 'Chiến thắng Điện Biên Phủ', detail: 'Ngày 7/5/1954, chiến dịch Điện Biên Phủ kết thúc thắng lợi.', topic: '1946-1954' },
+    { year: 1975, title: 'Giải phóng miền Nam, thống nhất đất nước', detail: 'Ngày 30/4/1975, cuộc kháng chiến chống Mỹ, cứu nước kết thúc thắng lợi.', topic: '1954-1975' },
+    { year: 1986, title: 'Đại hội VI – Đổi mới', detail: 'Đại hội VI tháng 12/1986 đề ra đường lối đổi mới toàn diện đất nước.', congress: 'VI' },
+    { year: 2026, title: 'Đại hội XIV', detail: 'Đại hội XIV diễn ra từ ngày 19 đến ngày 23/1/2026 tại Hà Nội.', congress: 'XIV' }
+  ];
   const icons = {
     topics: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
     mix: '<path d="M4 6h3c5 0 5 12 10 12h3M4 18h3c2.4 0 3.5-2.6 4.5-5M14 8c1-1.3 1.8-2 3-2h3"/><path d="m17 3 3 3-3 3m0 6 3 3-3 3"/>',
@@ -16,6 +26,7 @@
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     home: '<path d="m3 10 9-7 9 7v10H3V10Z"/><path d="M9 20v-7h6v7"/>',
     flag: '<path d="M5 21V4m0 0c5-4 9 4 14 0v9c-5 4-9-4-14 0"/>',
+    chevron: '<path d="m6 9 6 6 6-6"/>',
     check: '<path d="m5 12 4 4L19 6"/>',
     cross: '<path d="m6 6 12 12M18 6 6 18"/>',
     book: '<path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1m0-14c3-2 6-2 9-1v14c-3-1-6-1-9 1V6Z"/>'
@@ -26,6 +37,10 @@
   let state = read();
   let screen = 'home';
   let reviewFilter = 'all';
+  let reviewMode = 'wrong';
+  let timelineYear = 1930;
+  let navOpen = window.matchMedia('(min-width: 951px)').matches;
+  try { const pref = JSON.parse(localStorage.getItem('lsd-ui-v1')); if (typeof pref?.navOpen === 'boolean') navOpen = pref.navOpen; } catch {}
   let tickHandle;
   function read(key = STORAGE) {
     try {
@@ -34,6 +49,7 @@
       if (!['exam', 'practice'].includes(saved.mode) || !['active', 'finished'].includes(saved.status)) return null;
       if (!saved.answers || typeof saved.answers !== 'object' || !saved.revealed || !saved.grades || !Array.isArray(saved.flags)) return null;
       saved.index = Math.max(0, Math.min(saved.ids.length - 1, Number(saved.index) || 0));
+      saved.ratings ||= {};
       if (saved.mode === 'exam' && (!Number.isFinite(saved.deadline) || saved.ids.length !== EXAM_SIZE || new Set(saved.ids).size !== EXAM_SIZE)) return null;
       return saved;
     } catch { return null; }
@@ -49,17 +65,24 @@
     }
     return a;
   }
-  function startPractice(topic = null, congress = null) {
-    const pool = questions.filter(q => (!topic || q.topic === topic) && (!congress || q.congresses.includes(congress)));
+  function startPractice(topic = null, congress = null, selection = null, label = null, index = 0) {
+    const pool = selection || questions.filter(q => (!topic || q.topic === topic) && (!congress || q.congresses.includes(congress)));
     if (!pool.length) return;
-    state = { mode: 'practice', topic, congress, ids: shuffled(pool).map(q => q.id), index: 0, answers: {}, grades: {}, revealed: {}, flags: [], status: 'active', startedAt: Date.now() };
+    let ordered = selection ? pool : shuffled(pool);
+    if (!selection) {
+      const due = new Set(learning.pool('due').map(q => q.id));
+      ordered = [...ordered.filter(q => due.has(q.id)), ...ordered.filter(q => !due.has(q.id))];
+    }
+    state = { id: crypto.randomUUID(), mode: 'practice', topic, congress, label, ids: ordered.map(q => q.id), index, answers: {}, grades: {}, ratings: {}, revealed: {}, flags: pool.filter(q => learning.get(q.id).flagged).map(q => q.id), status: 'active', startedAt: Date.now() };
+    learning.importSession(state);
     save(); screen = 'session'; render(); window.scrollTo(0, 0);
   }
   function startExam() {
     const pool = questions.filter(q => q.kind === 'choice');
     if (pool.length < EXAM_SIZE) return;
     const now = Date.now();
-    state = { mode: 'exam', topic: null, ids: shuffled(pool).slice(0, EXAM_SIZE).map(q => q.id), index: 0, answers: {}, grades: {}, revealed: {}, flags: [], status: 'active', startedAt: now, deadline: now + EXAM_MS };
+    state = { id: crypto.randomUUID(), mode: 'exam', topic: null, ids: shuffled(pool).slice(0, EXAM_SIZE).map(q => q.id), index: 0, answers: {}, grades: {}, ratings: {}, revealed: {}, flags: [], status: 'active', startedAt: now, deadline: now + EXAM_MS };
+    learning.importSession(state);
     save(); screen = 'session'; render(); window.scrollTo(0, 0);
   }
   function current() { return state ? byId.get(state.ids[state.index]) : null; }
@@ -79,12 +102,19 @@
     if (!state || state.status !== 'active') return;
     state.status = 'finished'; state.finishedAt = Date.now();
     if (state.mode === 'exam') state.finishedAt = Math.min(state.finishedAt, state.deadline);
+    learning.importSession(state);
     save(); if (dialog.open) dialog.close();
     screen = state.mode === 'exam' ? 'result' : 'complete';
     render(); window.scrollTo(0, 0);
   }
   function checkDeadline() {
     if (state?.mode === 'exam' && state.status === 'active' && Date.now() >= state.deadline) { finish(); return true; }
+    const pending = read(EXAM_STORAGE);
+    if (pending?.status === 'active' && Date.now() >= pending.deadline) {
+      pending.status = 'finished'; pending.finishedAt = pending.deadline;
+      learning.importSession(pending);
+      try { localStorage.setItem(EXAM_STORAGE, JSON.stringify(pending)); } catch {}
+    }
     return false;
   }
   function selectAnswer(index) {
@@ -93,6 +123,7 @@
     if (q.kind !== 'choice' || index < 0 || index > 3) return;
     if (state.mode === 'practice' && answered(q.id)) return;
     state.answers[q.id] = index;
+    if (state.mode === 'practice') learning.record(q.id, index === q.answer, learning.eventId(state, q.id));
     save(); render();
   }
   function move(delta) {
@@ -130,9 +161,10 @@
   }
   function renderHeader() {
     const ongoingExam = read(EXAM_STORAGE);
-    header.innerHTML = screen === 'home'
+    const resumeButton = screen === 'home'
       ? ongoingExam?.status === 'active' ? '<button class="resume-button" data-action="resume-exam">Tiếp tục thi thử</button>' : state?.status === 'active' ? '<button class="resume-button" data-action="resume">Tiếp tục</button>' : ''
       : `<button class="text-button" data-action="home">${svg('home')}<span>Trang chủ</span></button>`;
+    header.innerHTML = `<div class="nav-links"><button class="text-button ${screen === 'progress' ? 'nav-active' : ''}" data-action="progress">Tiến độ</button><button class="text-button ${screen === 'review' ? 'nav-active' : ''}" data-action="review">Ôn lại</button><button class="text-button ${screen === 'timeline' ? 'nav-active' : ''}" data-action="timeline">Dòng thời gian</button></div>${resumeButton}`;
   }
   function home() {
     return `<div class="home"><p class="eyebrow">Lịch sử Đảng Cộng sản Việt Nam</p><h1>Ôn tập</h1><div class="modes">
@@ -144,13 +176,14 @@
   function topicsPage() {
     return `<div class="page-head"><div><h1>Học theo chủ đề</h1></div></div><div class="topics">${topics.map(t => {
       const pool = questions.filter(q => q.topic === t.id);
-      return `<button class="topic-card" data-topic="${esc(t.id)}"><h2>${esc(t.name)}</h2><p>${pool.length} câu</p></button>`;
+      const stats = learning.stats(pool);
+      return `<button class="topic-card" data-topic="${esc(t.id)}"><h2>${esc(t.name)}</h2><p>${pool.length} câu${stats.learned ? ` · Đã học ${stats.learned}` : ''}</p></button>`;
     }).join('')}</div>`;
   }
   function examSetup() {
     const savedExam = read(EXAM_STORAGE);
     const ongoing = savedExam?.status === 'active';
-    return `<section class="setup"><span class="big-icon">${svg('exam')}</span><h1>Thi thử</h1><div class="exam-specs"><div><strong>50</strong><span>câu</span></div><div><strong>50</strong><span>phút</span></div></div><button class="button primary" data-action="${ongoing ? 'resume-exam' : 'start-exam'}">${ongoing ? 'Tiếp tục' : 'Bắt đầu'}</button></section>`;
+    return `<section class="setup"><span class="big-icon">${svg('exam')}</span><h1>Thi thử</h1><div class="exam-specs"><div><strong>50</strong><span>câu</span></div><div><strong>50</strong><span>phút</span></div></div><button class="button primary" data-action="${ongoing ? 'resume-exam' : 'start-exam'}">${ongoing ? 'Tiếp tục' : 'Bắt đầu'}</button>${savedExam?.status === 'finished' ? '<div class="result-actions"><button class="button secondary" data-action="resume-exam">Kết quả thi thử</button></div>' : ''}</section>`;
   }
   function congressPage() {
     const all = questions.filter(q => q.topic === 'dai-hoi');
@@ -163,29 +196,66 @@
     const seconds = Math.max(0, Math.ceil((state.deadline - Date.now()) / 1000));
     return `${Math.floor(seconds / 60).toString().padStart(2, '0')}:${(seconds % 60).toString().padStart(2, '0')}`;
   }
+  function progressRows(groups) {
+    return groups.map(({ name, pool }) => {
+      const s = learning.stats(pool);
+      return `<div class="progress-row"><div><strong>${esc(name)}</strong><span>Đã học ${s.learned} / ${s.total}</span><progress value="${s.learned}" max="${s.total || 1}" aria-label="${esc(name)}"></progress></div><div><strong>${s.accuracy == null ? '—' : s.accuracy + '%'}</strong><span>Trắc nghiệm · ${s.choiceCorrect} / ${s.choiceAttempts} lượt đúng</span></div><div><strong>${s.cardsKnown} / ${s.cardsTotal}</strong><span>Thẻ đã thuộc</span></div></div>`;
+    }).join('');
+  }
+  function progressPage() {
+    const s = learning.stats();
+    const need = new Set(['wrong', 'flagged', 'due'].flatMap(f => learning.pool(f).map(q => q.id))).size;
+    return `<div class="page-head"><h1>Tiến độ học tập</h1></div><div class="stats-grid"><section><strong>${s.learned} / ${s.total}</strong><span>Đã học</span></section><section><strong>${s.accuracy == null ? '—' : s.accuracy + '%'}</strong><span>Tỉ lệ đúng trắc nghiệm</span><small>${s.choiceCorrect} / ${s.choiceAttempts} lượt trả lời</small></section><section><strong>${s.cardsKnown} / ${s.cardsTotal}</strong><span>Thẻ đã thuộc</span></section><button data-action="review"><strong>${need}</strong><span>Câu cần ôn</span></button></div><section class="progress-table">${progressRows(topics.map(t => ({ name: t.name, pool: questions.filter(q => q.topic === t.id) })))}</section><details class="congress-progress"><summary>Đại hội I–XIV</summary><section class="progress-table">${progressRows(congresses.map(r => ({ name: `Đại hội ${r}`, pool: questions.filter(q => q.topic === 'dai-hoi' && q.congresses.includes(r)) })))}</section></details>`;
+  }
+  function reviewPage() {
+    const pool = learning.pool(reviewMode);
+    return `<div class="page-head"><h1>Ôn lại</h1>${pool.length ? '<button class="button primary" data-action="start-review">Bắt đầu</button>' : ''}</div><div class="review-tabs">${Object.entries(reviewNames).map(([id, name]) => `<button class="filter ${id === reviewMode ? 'active' : ''}" data-review="${id}">${name} <span>${learning.pool(id).length}</span></button>`).join('')}</div>${pool.length ? `<div class="saved-questions">${pool.map((q, i) => {
+      const r = learning.get(q.id);
+      return `<div class="saved-question"><button class="saved-open" data-review-index="${i}"><span class="small-muted">${esc(topicName(q.topic))}${q.kind === 'card' ? ' · Thẻ ghi nhớ' : ''}</span><span>${esc(q.question)}</span><small>${reviewMode === 'cards' || reviewMode === 'due' ? r.dueAt ? `Ôn lại: ${esc(new Date(r.dueAt).toLocaleString('vi-VN'))}` : 'Chưa học' : `${r.wrong || 0} lần sai`}</small></button><button class="flag-button ${r.flagged ? 'active' : ''}" data-toggle-flag="${q.id}" aria-label="${r.flagged ? 'Bỏ cờ' : 'Gắn cờ'}" aria-pressed="${!!r.flagged}">${svg('flag')}</button></div>`;
+    }).join('')}</div>` : '<p class="empty">0 câu</p>'}`;
+  }
+  function relatedQuestions(m) { return questions.filter(q => m.congress ? q.topic === 'dai-hoi' && q.congresses.includes(m.congress) : q.topic === m.topic); }
+  function timelinePage() {
+    const m = milestones.find(m => m.year === timelineYear);
+    return `<div class="page-head"><h1>Dòng thời gian</h1></div><div class="timeline-years">${milestones.map(m => `<button class="filter ${m.year === timelineYear ? 'active' : ''}" data-year="${m.year}">${m.year}</button>`).join('')}</div><section class="timeline-detail"><span class="timeline-year">${m.year}</span><h2>${esc(m.title)}</h2><p>${esc(m.detail)}</p><button class="button primary" data-action="timeline-practice">Luyện câu liên quan · ${relatedQuestions(m).length} câu</button></section>`;
+  }
+  function isFlagged(id) { return state?.mode === 'exam' && screen === 'session' ? state.flags.includes(id) : !!learning.get(id).flagged; }
+  function toggleFlag(id) {
+    const flag = !isFlagged(id);
+    learning.setFlag(id, flag);
+    if (state?.ids.includes(id)) { state.flags = flag ? [...new Set([...state.flags, id])] : state.flags.filter(x => x !== id); save(); }
+    render();
+  }
+  function ratingButtons(q) {
+    if (answered(q.id)) return `<p class="small-muted">${['Chưa thuộc', 'Còn mơ hồ', 'Đã thuộc'][state.ratings[q.id] ?? (state.grades[q.id] ? 2 : 0)]} · Ôn lại: ${esc(new Date(learning.get(q.id).dueAt).toLocaleString('vi-VN'))}</p>`;
+    return `<div class="memory-buttons">${['Chưa thuộc', 'Còn mơ hồ', 'Đã thuộc'].map((label, quality) => `<button class="button secondary ${quality === 2 ? 'remembered' : ''}" data-rating="${quality}" ${quality !== 1 ? `data-grade="${quality === 2}"` : ''}><span>${label}</span><small>${quality === 0 ? '10 phút' : quality === 1 ? '1 ngày' : learning.interval(q.id, quality).days + ' ngày'}</small></button>`).join('')}</div>`;
+  }
   function questionPanel() {
     const q = current();
     const isExam = state.mode === 'exam';
     const revealed = state.revealed[q.id];
-    const flag = state.flags.includes(q.id);
+    const flag = isFlagged(q.id);
     let content;
     if (q.kind === 'choice') content = choices(q) + (!isExam && answered(q.id) ? explanation(q) : '');
     else content = `<span class="card-label">Thẻ ghi nhớ</span>${revealed
-      ? `<div class="feedback"><h3>Đáp án</h3><p class="memory-answer">${esc(q.textAnswer)}</p>${q.explanation !== q.textAnswer ? `<h3>Giải thích</h3><p>${esc(q.explanation)}</p>` : ''}${sourceMarkup(q)}</div>${!answered(q.id) ? '<div class="memory-buttons"><button class="button secondary" data-grade="false">Chưa nhớ</button><button class="button secondary remembered" data-grade="true">Đã nhớ</button></div>' : `<p class="small-muted">${state.grades[q.id] ? 'Đã nhớ' : 'Chưa nhớ'}</p>`}`
+      ? `<div class="feedback"><h3>Đáp án</h3><p class="memory-answer">${esc(q.textAnswer)}</p>${q.explanation !== q.textAnswer ? `<h3>Giải thích</h3><p>${esc(q.explanation)}</p>` : ''}${sourceMarkup(q)}</div>${ratingButtons(q)}`
       : '<div><button class="button quiet reveal" data-action="reveal">Xem đáp án</button></div>'}`;
-    return `<article class="question-panel"><div class="question-top"><span class="question-count">Câu ${state.index + 1} / ${state.ids.length}</span>${isExam ? `<button class="flag-button ${flag ? 'active' : ''}" data-action="flag" aria-pressed="${flag}">${svg('flag')}<span>Đánh dấu</span></button>` : ''}</div>
+    return `<article class="question-panel"><div class="question-top"><span class="question-count">Câu ${state.index + 1} / ${state.ids.length}</span><button class="flag-button ${flag ? 'active' : ''}" data-action="flag" aria-pressed="${flag}">${svg('flag')}<span>${flag ? 'Bỏ cờ' : 'Gắn cờ'}</span></button></div>
       <div class="question-content"><h2 class="question-text">${esc(q.question)}</h2>${content}</div><div class="progress-track"><span style="width:${(state.index + 1) / state.ids.length * 100}%"></span></div>
       <div class="question-footer"><button class="button secondary" data-action="prev" ${state.index === 0 ? 'disabled' : ''}>Câu trước</button><button class="button primary" data-action="next">${state.index === state.ids.length - 1 ? isExam ? 'Nộp bài' : 'Kết quả' : 'Câu tiếp'}</button></div></article>`;
   }
   function sidebar() {
-    if (state.mode === 'exam') return `<aside class="sidebar"><section class="side-card"><h2>Câu hỏi</h2><div class="number-grid">${state.ids.map((id, i) => `<button class="number-button ${i === state.index ? 'current' : ''} ${answered(id) ? 'answered' : ''} ${state.flags.includes(id) ? 'flagged' : ''}" data-jump="${i}" aria-label="Câu ${i + 1}${answered(id) ? ', đã trả lời' : ', chưa trả lời'}${state.flags.includes(id) ? ', đã đánh dấu' : ''}" ${i === state.index ? 'aria-current="step"' : ''}>${i + 1}</button>`).join('')}</div><p class="side-count">Đã trả lời ${answeredCount()} / ${state.ids.length}</p><button class="button primary" data-action="submit">Nộp bài</button></section></aside>`;
-    const r = result();
-    return `<aside class="sidebar"><section class="side-card"><h2>Ôn luyện</h2><div class="side-metrics"><div><strong>${answeredCount()}</strong><span>Đã trả lời</span></div><div><strong>${state.ids.length}</strong><span>Tổng số câu</span></div><div><strong>${r.correct}</strong><span>Đúng / Đã nhớ</span></div><div><strong>${r.wrong}</strong><span>Sai / Chưa nhớ</span></div></div></section></aside>`;
+    const exam = state.mode === 'exam';
+    return `<aside class="sidebar"><section class="side-card"><details class="question-map" ${navOpen ? 'open' : ''}><summary>Câu hỏi <span aria-hidden="true">${svg('chevron')}</span></summary><div class="number-grid">${state.ids.map((id, i) => {
+      const q = byId.get(id), done = answered(id), good = q.kind === 'choice' ? state.answers[id] === q.answer : state.grades[id];
+      const flag = isFlagged(id);
+      return `<button class="number-button ${i === state.index ? 'current' : ''} ${done ? 'answered' : ''} ${!exam && done ? good ? 'right' : 'incorrect' : ''} ${flag ? 'flagged' : ''}" data-jump="${i}" aria-label="Câu ${i + 1}${done ? ', đã trả lời' : ', chưa trả lời'}${flag ? ', đã gắn cờ' : ''}" ${i === state.index ? 'aria-current="step"' : ''}>${i + 1}${flag ? svg('flag') : ''}</button>`;
+    }).join('')}</div></details><p class="side-count">Đã trả lời ${answeredCount()} / ${state.ids.length}</p>${exam ? '<button class="button primary" data-action="submit">Nộp bài</button>' : ''}</section></aside>`;
   }
   function session() {
     const isExam = state.mode === 'exam';
     const q = current();
-    return `<div class="session-head"><div><h1>${isExam ? 'Thi thử' : state.congress ? `Đại hội ${esc(state.congress)}` : state.topic ? esc(topicName(state.topic)) : 'Học trộn tất cả chủ đề'}</h1><div class="topic-line">${isExam || !state.topic ? esc(topicName(q.topic)) : `${state.ids.length} câu`}</div></div>${isExam ? `<div class="session-tools"><div class="timer" id="timer" role="timer" aria-label="Thời gian còn lại">${svg('clock')}<span>${timerText()}</span></div></div>` : ''}</div><div class="study-layout ${isExam ? '' : 'no-sidebar'}">${questionPanel()}${sidebar()}</div>`;
+    return `<div class="session-head"><div><h1>${isExam ? 'Thi thử' : state.label ? esc(state.label) : state.congress ? `Đại hội ${esc(state.congress)}` : state.topic ? esc(topicName(state.topic)) : 'Học trộn tất cả chủ đề'}</h1><div class="topic-line">${isExam || !state.topic ? esc(topicName(q.topic)) : `${state.ids.length} câu`}</div></div>${isExam ? `<div class="session-tools"><div class="timer" id="timer" role="timer" aria-label="Thời gian còn lại">${svg('clock')}<span>${timerText()}</span></div></div>` : ''}</div><div class="study-layout">${questionPanel()}${sidebar()}</div>`;
   }
   function reviewQuestion(q, index) {
     const good = q.kind === 'choice' ? state.answers[q.id] === q.answer : state.grades[q.id] === true;
@@ -201,6 +271,7 @@
     const r = result();
     return `<section class="completion"><h1>Kết quả ôn luyện</h1><div class="score">${r.correct}<small> / ${state.ids.length}</small></div><p class="small-muted">Đúng / Đã nhớ</p><div class="result-stats"><div><strong>${r.wrong}</strong><span>Sai / Chưa nhớ</span></div><div><strong>${r.unanswered}</strong><span>Chưa trả lời</span></div></div><div class="result-actions"><button class="button primary" data-action="retry-practice">Học lại</button><button class="button secondary" data-action="topics">Chủ đề</button></div></section>`;
   }
+  function sessionWrong() { return state.ids.map(id => byId.get(id)).filter(q => answered(q.id) && (q.kind === 'choice' ? state.answers[q.id] !== q.answer : !state.grades[q.id])); }
   function applyFilter() {
     let count = 0;
     app.querySelectorAll('[data-result]').forEach(row => {
@@ -213,12 +284,15 @@
   function render() {
     clearInterval(tickHandle);
     if (!state && ['session', 'complete', 'result'].includes(screen)) screen = 'home';
-    const views = { home, topics: topicsPage, congresses: congressPage, 'exam-setup': examSetup, session, result: resultsPage, complete: completePage };
+    const views = { home, topics: topicsPage, congresses: congressPage, 'exam-setup': examSetup, session, result: resultsPage, complete: completePage, progress: progressPage, review: reviewPage, timeline: timelinePage };
     renderHeader(); app.innerHTML = (views[screen] || home)();
+    const grid = app.querySelector('.number-grid'), active = grid?.querySelector('.current');
+    if (grid && active && navOpen) grid.scrollTop = Math.max(0, active.offsetTop - grid.offsetTop - grid.clientHeight / 2 + active.clientHeight / 2);
+    if (['result', 'complete'].includes(screen) && sessionWrong().length) app.querySelector('.result-actions').insertAdjacentHTML('beforeend', '<button class="button secondary" data-action="session-wrong">Ôn câu sai</button>');
     document.title = screen === 'session' && state?.mode === 'exam' ? `${timerText()} · Thi thử · Lịch sử Đảng` : 'Lịch sử Đảng';
     if (screen === 'result') applyFilter();
     // A single timer remains active even when the learner returns to the homepage.
-    if (state?.mode === 'exam' && state.status === 'active') {
+    if ((state?.mode === 'exam' && state.status === 'active') || read(EXAM_STORAGE)?.status === 'active') {
       tickHandle = setInterval(() => {
         if (checkDeadline()) return;
         const timer = document.querySelector('#timer');
@@ -257,26 +331,41 @@
       if (checkDeadline()) return;
       state.index = Number(el.dataset.jump); save(); render(); window.scrollTo(0, 0); return;
     }
-    if (el.hasAttribute('data-grade') && screen === 'session') {
+    if (el.hasAttribute('data-rating') && screen === 'session') {
       const q = current(); if (q.kind !== 'card' || !state.revealed[q.id] || answered(q.id)) return;
-      state.grades[q.id] = el.dataset.grade === 'true'; save(); render(); return;
+      const quality = Number(el.dataset.rating);
+      state.ratings[q.id] = quality; state.grades[q.id] = quality === 2;
+      learning.rate(q.id, quality, learning.eventId(state, q.id)); save(); render(); return;
     }
     if (el.dataset.filter) { reviewFilter = el.dataset.filter; render(); return; }
+    if (el.dataset.review) { reviewMode = el.dataset.review; render(); return; }
+    if (el.hasAttribute('data-review-index')) { startPractice(null, null, learning.pool(reviewMode), reviewNames[reviewMode], Number(el.dataset.reviewIndex)); return; }
+    if (el.dataset.toggleFlag) { toggleFlag(el.dataset.toggleFlag); return; }
+    if (el.dataset.year) { timelineYear = Number(el.dataset.year); render(); return; }
     const action = el.dataset.action;
+    if (['progress', 'review', 'timeline'].includes(action)) { learning.refresh(); screen = action; render(); window.scrollTo(0, 0); }
+    if (action === 'start-review') startPractice(null, null, learning.pool(reviewMode), reviewNames[reviewMode]);
+    if (action === 'session-wrong') startPractice(null, null, sessionWrong(), 'Câu sai');
+    if (action === 'timeline-practice') { const m = milestones.find(m => m.year === timelineYear); startPractice(null, null, shuffled(relatedQuestions(m)), m.title); }
     if (action === 'home') goHome();
     if (action === 'topics') { screen = 'topics'; render(); window.scrollTo(0, 0); }
     if (action === 'mixed') startPractice();
     if (action === 'exam-setup') { screen = 'exam-setup'; render(); }
     if (action === 'start-exam' || action === 'retry-exam') startExam();
-    if (action === 'retry-practice') startPractice(state.topic, state.congress);
+    if (action === 'retry-practice') startPractice(state.topic, state.congress, state.label ? shuffled(state.ids.map(id => byId.get(id))) : null, state.label);
     if (action === 'resume') resume();
     if (action === 'resume-exam') { state = read(EXAM_STORAGE); resume(); }
     if (action === 'next') move(1);
     if (action === 'prev') move(-1);
     if (action === 'submit') askSubmit();
     if (action === 'reveal') { const q = current(); state.revealed[q.id] = true; save(); render(); }
-    if (action === 'flag') { const id = current().id; state.flags = state.flags.includes(id) ? state.flags.filter(x => x !== id) : [...state.flags, id]; save(); render(); }
+    if (action === 'flag') toggleFlag(current().id);
   });
+  document.addEventListener('toggle', event => {
+    if (!event.target.matches('.question-map') || !event.target.isConnected) return;
+    navOpen = event.target.open;
+    try { localStorage.setItem('lsd-ui-v1', JSON.stringify({ navOpen })); } catch {}
+  }, true);
   document.querySelector('.brand').addEventListener('click', e => { e.preventDefault(); goHome(); });
   document.querySelector('#cancel-dialog').addEventListener('click', () => dialog.close());
   document.querySelector('#confirm-submit').addEventListener('click', finish);
@@ -287,6 +376,7 @@
   });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) checkDeadline(); });
   window.addEventListener('storage', e => {
+    if (e.key === learning.key) { learning.refresh(); render(); return; }
     if (e.key !== STORAGE) return;
     state = read();
     if (!checkDeadline()) {
@@ -294,5 +384,6 @@
       render();
     }
   });
+  [state, read(EXAM_STORAGE)].filter(Boolean).sort((a, b) => (a.finishedAt || a.startedAt) - (b.finishedAt || b.startedAt)).forEach(s => learning.importSession(s));
   if (!checkDeadline()) render();
 })();

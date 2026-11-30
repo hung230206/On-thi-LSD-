@@ -5,8 +5,8 @@
   "description": "Ôn tập Lịch sử Đảng ML019 theo chủ đề và thi thử 50 câu trong 50 phút",
   "scripts": {
     "start": "node serve.cjs",
-    "test": "node qa.cjs",
-    "check": "node --check dist/app.js && node --check dist/questions.js && node --check serve.cjs && node --check qa.cjs"
+    "test": "node --test learning.test.cjs && node qa.cjs && node qa-learning.cjs",
+    "check": "node --check dist/app.js && node --check dist/learning.js && node --check dist/questions.js && node --check serve.cjs && node --check qa.cjs && node --check qa-learning.cjs"
   },
   "engines": {
     "node": ">=18"

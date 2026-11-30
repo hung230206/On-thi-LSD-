@@ -1,0 +1,48 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const out=path.join(__dirname,'qa');fs.mkdirSync(out,{recursive:true});
+(async()=>{
+ const browser=await chromium.launch({headless:true});
+ try {
+ const context=await browser.newContext({viewport:{width:1440,height:1000}});
+ await context.route('https://fonts.googleapis.com/**',r=>r.abort());
+ const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.clock.install({time:new Date('2026-11-30T03:00:00Z')});
+ await page.goto('http://127.0.0.1:4173');
+ const click=async action=>page.locator(`[data-action="${action}"]`).first().click();
+ const store=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('lsd-learning-v1')));
+ const session=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('lsd-study-v1')));
+ const overflow=async()=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+ await click('progress');assert.match(await page.locator('.stats-grid').textContent(),/0 \/ 300/);assert.equal(await page.locator('.progress-row').count(),23);
+ await click('home');await click('mixed');
+ const info=await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('lsd-study-v1'));const q=window.QUESTION_BANK.questions.find(q=>q.kind==='choice');return {id:q.id,index:s.ids.indexOf(q.id),answer:q.answer};});
+ assert.equal(await page.locator('.number-button').count(),300);
+ assert.equal(await page.locator('.number-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),5);
+ await page.locator(`[data-jump="${info.index}"]`).click();await page.locator(`[data-answer="${(info.answer+1)%4}"]`).click();await click('flag');
+ assert.equal((await store()).questions[info.id].wrong,1);assert.equal(await page.locator('.number-button.incorrect.flagged svg').count(),1);
+ await page.locator('.question-map > summary').click();await page.waitForFunction(()=>JSON.parse(localStorage.getItem('lsd-ui-v1'))?.navOpen===false);
+ await page.reload();await click('resume');assert.equal(await page.locator('.question-map').getAttribute('open'),null);
+ assert.equal(await page.locator('[data-action="flag"]').getAttribute('aria-pressed'),'true');assert.equal((await store()).questions[info.id].attempts,1);
+ await page.locator('.question-map > summary').click();await page.locator('[data-jump="299"]').click();assert.match(await page.locator('.question-count').textContent(),/300 \/ 300/);await page.locator(`[data-jump="${info.index}"]`).click();
+ await click('review');assert.equal(await page.locator('.saved-question').count(),1);await click('start-review');assert.equal((await session()).ids.length,1);
+ await page.locator(`[data-answer="${(info.answer+1)%4}"]`).click();await click('review');await page.locator('[data-review="frequent"]').click();assert.equal(await page.locator('.saved-question').count(),1);
+ await click('start-review');await page.locator(`[data-answer="${info.answer}"]`).click();await click('review');await page.locator('[data-review="wrong"]').click();assert.equal(await page.locator('.saved-question').count(),0);
+ await page.locator('[data-review="flagged"]').click();assert.equal(await page.locator('.saved-question').count(),1);await page.locator(`[data-toggle-flag="${info.id}"]`).click();assert.equal(await page.locator('.saved-question').count(),0);
+ await click('progress');let p=await store();assert.equal(p.questions[info.id].attempts,3);assert.match(await page.locator('.stats-grid').textContent(),/33%/);assert.match(await page.locator('.stats-grid').textContent(),/1 \/ 300/);
+ await page.screenshot({path:path.join(out,'progress-desktop.png'),fullPage:true});
+ await click('review');await page.locator('[data-review="cards"]').click();assert.equal(await page.locator('.saved-question').count(),170);await click('start-review');const card=(await session()).ids[0];await click('reveal');assert.equal(await page.locator('[data-rating]').count(),3);await page.locator('[data-rating="0"]').click();let c=(await store()).questions[card];assert.equal(c.dueAt-c.lastAt,600000);
+ await page.clock.fastForward(600001);await click('review');await page.locator('[data-review="due"]').click();assert.equal(await page.locator('.saved-question').count(),1);await click('start-review');assert.equal((await session()).ids[0],card);await click('reveal');await page.locator('[data-rating="2"]').click();c=(await store()).questions[card];assert.equal(c.intervalDays,3);
+ await click('review');await page.locator('[data-review="due"]').click();assert.equal(await page.locator('.saved-question').count(),0);await click('progress');assert.match(await page.locator('.stats-grid').textContent(),/33%/);assert.match(await page.locator('.stats-grid').textContent(),/1 \/ 170/);
+ await click('review');await page.locator('[data-review="cards"]').click();await page.screenshot({path:path.join(out,'review-desktop.png')});
+ await click('timeline');assert.equal(await page.locator('[data-year]').count(),6);await page.locator('[data-year="2026"]').click();assert.match(await page.locator('.timeline-detail').textContent(),/Đại hội XIV/);await page.screenshot({path:path.join(out,'timeline-desktop.png')});await click('timeline-practice');assert.equal(await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('lsd-study-v1'));return s.ids.every(id=>window.QUESTION_BANK.questions.find(q=>q.id===id).congresses.includes('XIV'));}),true);
+ await click('home');await click('exam-setup');await click('start-exam');const before=JSON.stringify((await store()).questions);await page.locator('[data-answer="0"]').click();await page.reload();await click('resume-exam');assert.equal(JSON.stringify((await store()).questions),before);
+ // Timed exam still expires and records answers when a practice session is open.
+ await click('home');await click('mixed');await page.clock.fastForward(3000001);assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('lsd-exam-v1')).status),'finished');assert.equal((await session()).mode,'practice');
+ await click('home');await click('exam-setup');await click('resume-exam');assert.equal(await page.locator('.review-question').count(),50);assert.match(await page.locator('.result-stats').textContent(),/50:00/);await click('home');await click('mixed');
+ for(const width of [320,390,768]){
+   await page.setViewportSize({width,height:844});await overflow();await click('progress');await overflow();await click('review');await overflow();await click('timeline');await overflow();await click('home');await overflow();assert.equal(await page.locator('.mode').count(),3);await click('mixed');await overflow();
+ }
+ await page.setViewportSize({width:390,height:844});await page.locator('.question-map[open] > summary').click();await page.screenshot({path:path.join(out,'navigation-mobile.png'),fullPage:true});await page.locator('.question-map > summary').click();await page.screenshot({path:path.join(out,'navigation-expanded-mobile.png'),fullPage:true});await click('progress');await page.screenshot({path:path.join(out,'progress-mobile.png'),fullPage:true});
+ assert.deepEqual(errors,[]);console.log(JSON.stringify({passed:true,checks:['5-column navigation','collapse preference after reload','practice flags','jump to question 300','wrong/frequent/flagged review','answer recovery','persistent distinct progress','MC accuracy excludes flashcards','three flashcard ratings','due queue and scheduling','timeline XIV filter','active exam excluded from stats','exam expires during practice','320/390/768 responsive','no browser errors']}));
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e8f1ff">
+  <title>Lịch sử Đảng</title>
+  <meta name="description" content="Ôn tập Lịch sử Đảng theo chủ đề, học trộn và thi thử 50 câu trong 50 phút.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./questions.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#" aria-label="Lịch sử Đảng — Trang chủ">
+      <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1m0-14c3-2 6-2 9-1v14c-3-1-6-1-9 1V6Z"/></svg></span>
+      <span>Lịch sử Đảng</span><span class="course">ML019</span>
+    </a>
+    <nav id="header-actions" aria-label="Điều hướng"></nav>
+  </header>
+  <main id="app"></main>
+  <dialog id="confirm-dialog" aria-labelledby="dialog-title">
+    <h2 id="dialog-title">Nộp bài?</h2>
+    <p id="dialog-description"></p>
+    <div class="dialog-actions"><button class="button secondary" id="cancel-dialog">Tiếp tục làm bài</button><button class="button primary" id="confirm-submit">Nộp bài</button></div>
+  </dialog>
+</body>
+</html>

@@ -52,6 +52,14 @@ npm test
 
 Bộ kiểm tra gồm lọc từng đại hội, học trộn, phản hồi đáp án, lấy 50 câu không trùng, đồng hồ 50 phút, tiếp tục bài sau tải lại hoặc chuyển chế độ, chấm điểm, tự nộp bài và giao diện điện thoại. Ảnh kiểm tra được lưu trong thư mục `qa/` và không đưa vào Git.
 
-## Triển khai
+## GitHub Pages
 
-Đưa nội dung thư mục `dist/` lên dịch vụ hosting web tĩnh; không cần backend hoặc biến môi trường.
+Workflow tại `.github/workflows/pages.yml` triển khai trực tiếp nội dung `dist/` lên GitHub Pages khi push vào `main`. Không cần chuyển các file ra thư mục gốc và không cần bước build.
+
+Trong **Settings → Pages → Build and deployment → Source**, chọn **GitHub Actions**. Theo dõi lần triển khai trong tab **Actions**, workflow **Deploy GitHub Pages**. Có thể chạy lại bằng **Run workflow**.
+
+Địa chỉ sau khi triển khai thành công: [hung230206.github.io/On-thi-LSD-/](https://hung230206.github.io/On-thi-LSD-/).
+
+GitHub Free hỗ trợ Pages cho repo public; repo private cần gói GitHub phù hợp. Xem [điều kiện GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+
+Để dùng hosting web tĩnh khác, đưa nội dung thư mục `dist/` lên hosting; không cần backend hoặc biến môi trường.

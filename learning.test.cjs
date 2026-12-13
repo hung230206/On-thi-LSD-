@@ -36,3 +36,17 @@ test('importing an older saved exam does not replace the latest answer outcome',
  s.importSession({id:'old-card',mode:'practice',startedAt:100,ids:['c'],answers:{},grades:{c:false},flags:[]});
  assert.equal(s.get('a').lastCorrect,true);assert.equal(s.get('a').wrong,1);assert.equal(s.pool('wrong').length,0);assert.equal(s.get('c').dueAt,due);assert.equal(s.get('c').rating,2);
 });
+
+
+test('combined wrong/starred queue deduplicates, retains stars and removes corrected unstarred questions',()=>{
+ const {store:s,storage}=setup();
+ s.record('a',false,'wrong-a');s.setFlag('a',true);s.setFlag('b',true);s.record('c',false,'wrong-c');
+ const ids=()=>new Set(s.pool('wrong-starred').map(q=>q.id));
+ assert.deepEqual(ids(),new Set(['a','b','c']));
+ assert.equal(s.pool('wrong-starred').length,3);
+ s.record('a',true,'fixed-a');assert.ok(ids().has('a'));
+ s.setFlag('a',false);assert.deepEqual(ids(),new Set(['b','c']));
+ s.record('c',true,'fixed-c');assert.deepEqual(ids(),new Set(['b']));
+ assert.deepEqual(create(storage,qs).pool('wrong-starred').map(q=>q.id),['b']);
+ s.setFlag('b',false);assert.deepEqual(s.pool('wrong-starred'),[]);
+});

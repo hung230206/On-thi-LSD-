@@ -10,7 +10,7 @@
   const EXAM_SIZE = 50;
   const EXAM_MS = 50 * 60 * 1000;
   const learning = window.LearningStore.create({ getItem: key => { try { return localStorage.getItem(key); } catch { return null; } }, setItem: (key, value) => localStorage.setItem(key, value) }, questions);
-  const reviewNames = { wrong: 'Câu sai', frequent: 'Sai nhiều lần', flagged: 'Đã gắn cờ', due: 'Thẻ đến hạn', cards: 'Flashcard' };
+  const reviewNames = { 'wrong-starred': 'Câu sai và có sao', wrong: 'Câu sai', frequent: 'Sai nhiều lần', flagged: 'Đã đánh dấu sao', due: 'Thẻ đến hạn', cards: 'Flashcard' };
   const milestones = [
     { year: 1930, title: 'Thành lập Đảng Cộng sản Việt Nam', detail: 'Ngày 3/2/1930 là ngày kỷ niệm thành lập Đảng Cộng sản Việt Nam.', topic: 'thanh-lap' },
     { year: 1945, title: 'Cách mạng Tháng Tám', detail: 'Cách mạng Tháng Tám giành chính quyền. Ngày 2/9/1945, nước Việt Nam Dân chủ Cộng hòa ra đời.', topic: '1930-1945' },
@@ -25,7 +25,7 @@
     exam: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9zm0 9h6m-6 4h4"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     home: '<path d="m3 10 9-7 9 7v10H3V10Z"/><path d="M9 20v-7h6v7"/>',
-    flag: '<path d="M5 21V4m0 0c5-4 9 4 14 0v9c-5 4-9-4-14 0"/>',
+    flag: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/>',
     chevron: '<path d="m6 9 6 6 6-6"/>',
     check: '<path d="m5 12 4 4L19 6"/>',
     cross: '<path d="m6 6 12 12M18 6 6 18"/>',
@@ -171,6 +171,7 @@
       <button class="mode featured" data-action="topics"><span class="mode-icon">${svg('topics')}</span><h2>Học theo chủ đề</h2><p>${topics.length} chủ đề</p></button>
       <button class="mode" data-action="mixed"><span class="mode-icon">${svg('mix')}</span><h2>Học trộn tất cả chủ đề</h2><p>${questions.length} câu</p></button>
       <button class="mode" data-action="exam-setup"><span class="mode-icon">${svg('exam')}</span><h2>Thi thử</h2><p>50 câu · 50 phút</p></button>
+      <button class="mode" data-action="review-saved"><span class="mode-icon">${svg('flag')}</span><h2>Ôn câu sai và có sao</h2><p>${learning.pool('wrong-starred').length} câu</p></button>
     </div></div>`;
   }
   function topicsPage() {
@@ -211,7 +212,7 @@
     const pool = learning.pool(reviewMode);
     return `<div class="page-head"><h1>Ôn lại</h1>${pool.length ? '<button class="button primary" data-action="start-review">Bắt đầu</button>' : ''}</div><div class="review-tabs">${Object.entries(reviewNames).map(([id, name]) => `<button class="filter ${id === reviewMode ? 'active' : ''}" data-review="${id}">${name} <span>${learning.pool(id).length}</span></button>`).join('')}</div>${pool.length ? `<div class="saved-questions">${pool.map((q, i) => {
       const r = learning.get(q.id);
-      return `<div class="saved-question"><button class="saved-open" data-review-index="${i}"><span class="small-muted">${esc(topicName(q.topic))}${q.kind === 'card' ? ' · Thẻ ghi nhớ' : ''}</span><span>${esc(q.question)}</span><small>${reviewMode === 'cards' || reviewMode === 'due' ? r.dueAt ? `Ôn lại: ${esc(new Date(r.dueAt).toLocaleString('vi-VN'))}` : 'Chưa học' : `${r.wrong || 0} lần sai`}</small></button><button class="flag-button ${r.flagged ? 'active' : ''}" data-toggle-flag="${q.id}" aria-label="${r.flagged ? 'Bỏ cờ' : 'Gắn cờ'}" aria-pressed="${!!r.flagged}">${svg('flag')}</button></div>`;
+      return `<div class="saved-question"><button class="saved-open" data-review-index="${i}"><span class="small-muted">${esc(topicName(q.topic))}${q.kind === 'card' ? ' · Thẻ ghi nhớ' : ''}</span><span>${esc(q.question)}</span><small>${reviewMode === 'cards' || reviewMode === 'due' ? r.dueAt ? `Ôn lại: ${esc(new Date(r.dueAt).toLocaleString('vi-VN'))}` : 'Chưa học' : `${r.wrong || 0} lần sai`}</small></button><button class="flag-button ${r.flagged ? 'active' : ''}" data-toggle-flag="${q.id}" aria-label="${r.flagged ? 'Bỏ sao' : 'Đánh dấu sao'}" aria-pressed="${!!r.flagged}">${svg('flag')}</button></div>`;
     }).join('')}</div>` : '<p class="empty">0 câu</p>'}`;
   }
   function relatedQuestions(m) { return questions.filter(q => m.congress ? q.topic === 'dai-hoi' && q.congresses.includes(m.congress) : q.topic === m.topic); }
@@ -219,7 +220,7 @@
     const m = milestones.find(m => m.year === timelineYear);
     return `<div class="page-head"><h1>Dòng thời gian</h1></div><div class="timeline-years">${milestones.map(m => `<button class="filter ${m.year === timelineYear ? 'active' : ''}" data-year="${m.year}">${m.year}</button>`).join('')}</div><section class="timeline-detail"><span class="timeline-year">${m.year}</span><h2>${esc(m.title)}</h2><p>${esc(m.detail)}</p><button class="button primary" data-action="timeline-practice">Luyện câu liên quan · ${relatedQuestions(m).length} câu</button></section>`;
   }
-  function isFlagged(id) { return state?.mode === 'exam' && screen === 'session' ? state.flags.includes(id) : !!learning.get(id).flagged; }
+  function isFlagged(id) { return !!learning.get(id).flagged; }
   function toggleFlag(id) {
     const flag = !isFlagged(id);
     learning.setFlag(id, flag);
@@ -245,7 +246,7 @@
         </span>
       </button>
       <div class="flashcard-details" ${revealed ? '' : 'hidden'}><div class="feedback">${q.explanation !== q.textAnswer ? `<h3>Giải thích</h3><p>${esc(q.explanation)}</p>` : ''}${sourceMarkup(q)}</div>${ratingButtons(q)}</div>`;
-    return `<article class="question-panel"><div class="question-top"><span class="question-count">Câu ${state.index + 1} / ${state.ids.length}</span><button class="flag-button ${flag ? 'active' : ''}" data-action="flag" aria-pressed="${flag}">${svg('flag')}<span>${flag ? 'Bỏ cờ' : 'Gắn cờ'}</span></button></div>
+    return `<article class="question-panel"><div class="question-top"><span class="question-count">Câu ${state.index + 1} / ${state.ids.length}</span><button class="flag-button ${flag ? 'active' : ''}" data-action="flag" aria-pressed="${flag}">${svg('flag')}<span>${flag ? 'Bỏ sao' : 'Đánh dấu sao'}</span></button></div>
       <div class="question-content">${q.kind === 'choice' ? `<h2 class="question-text">${esc(q.question)}</h2>` : ''}${content}</div><div class="progress-track"><span style="width:${(state.index + 1) / state.ids.length * 100}%"></span></div>
       <div class="question-footer"><button class="button secondary" data-action="prev" ${state.index === 0 ? 'disabled' : ''}>Câu trước</button><button class="button primary" data-action="next">${state.index === state.ids.length - 1 ? isExam ? 'Nộp bài' : 'Kết quả' : 'Câu tiếp'}</button></div></article>`;
   }
@@ -254,7 +255,7 @@
     return `<aside class="sidebar"><section class="side-card"><details class="question-map" ${navOpen ? 'open' : ''}><summary>Câu hỏi <span aria-hidden="true">${svg('chevron')}</span></summary><div class="number-grid">${state.ids.map((id, i) => {
       const q = byId.get(id), done = answered(id), good = q.kind === 'choice' ? state.answers[id] === q.answer : state.grades[id];
       const flag = isFlagged(id);
-      return `<button class="number-button ${i === state.index ? 'current' : ''} ${done ? 'answered' : ''} ${!exam && done ? good ? 'right' : 'incorrect' : ''} ${flag ? 'flagged' : ''}" data-jump="${i}" aria-label="Câu ${i + 1}${done ? ', đã trả lời' : ', chưa trả lời'}${flag ? ', đã gắn cờ' : ''}" ${i === state.index ? 'aria-current="step"' : ''}>${i + 1}${flag ? svg('flag') : ''}</button>`;
+      return `<button class="number-button ${i === state.index ? 'current' : ''} ${done ? 'answered' : ''} ${!exam && done ? good ? 'right' : 'incorrect' : ''} ${flag ? 'flagged' : ''}" data-jump="${i}" aria-label="Câu ${i + 1}${done ? ', đã trả lời' : ', chưa trả lời'}${flag ? ', đã đánh dấu sao' : ''}" ${i === state.index ? 'aria-current="step"' : ''}>${i + 1}${flag ? svg('flag') : ''}</button>`;
     }).join('')}</div></details><p class="side-count">Đã trả lời ${answeredCount()} / ${state.ids.length}</p>${exam ? '<button class="button primary" data-action="submit">Nộp bài</button>' : ''}</section></aside>`;
   }
   function session() {
@@ -349,6 +350,7 @@
     if (el.dataset.year) { timelineYear = Number(el.dataset.year); render(); return; }
     const action = el.dataset.action;
     if (['progress', 'review', 'timeline'].includes(action)) { learning.refresh(); screen = action; render(); window.scrollTo(0, 0); }
+    if (action === 'review-saved') { learning.refresh(); reviewMode = 'wrong-starred'; screen = 'review'; render(); window.scrollTo(0, 0); }
     if (action === 'start-review') startPractice(null, null, learning.pool(reviewMode), reviewNames[reviewMode]);
     if (action === 'session-wrong') startPractice(null, null, sessionWrong(), 'Câu sai');
     if (action === 'timeline-practice') { const m = milestones.find(m => m.year === timelineYear); startPractice(null, null, shuffled(relatedQuestions(m)), m.title); }

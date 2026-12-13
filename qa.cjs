@@ -8,7 +8,7 @@ const qa=path.join(__dirname,'qa');fs.mkdirSync(qa,{recursive:true});
  await context.route('https://fonts.googleapis.com/**',route=>route.abort());
  const page=await context.newPage();page.setDefaultTimeout(10000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:4173');await page.evaluate(()=>document.fonts.ready);
- assert.equal(await page.locator('.mode').count(),3);
+ assert.equal(await page.locator('.mode').count(),4);
  await page.screenshot({path:path.join(qa,'home-desktop.png'),fullPage:true});
  await page.locator('[data-action="topics"]').click();assert.equal(await page.locator('.topic-card').count(),9);
  await page.screenshot({path:path.join(qa,'topics-desktop.png'),fullPage:true});

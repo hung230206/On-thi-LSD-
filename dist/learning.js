@@ -75,6 +75,7 @@
       const selected = questions.filter(q => {
         const r = data.questions[q.id];
         if (filter === 'wrong') return r?.attempts > 0 && r.lastCorrect === false;
+        if (filter === 'wrong-starred') return r?.lastCorrect === false || !!r?.flagged;
         if (filter === 'frequent') return r?.wrong >= 2;
         if (filter === 'flagged') return !!r?.flagged;
         if (filter === 'due') return q.kind === 'card' && r?.dueAt != null && r.dueAt <= now;

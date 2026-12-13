@@ -50,3 +50,28 @@ test('combined wrong/starred queue deduplicates, retains stars and removes corre
  assert.deepEqual(create(storage,qs).pool('wrong-starred').map(q=>q.id),['b']);
  s.setFlag('b',false);assert.deepEqual(s.pool('wrong-starred'),[]);
 });
+
+test('converted card ratings are retained without becoming MC accuracy',()=>{
+ const memory=new Map(),storage={getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)};
+ const converted=[{id:'old',kind:'choice',answer:2,convertedFrom:'card'}];
+ storage.setItem(KEY,JSON.stringify({version:1,questions:{old:{attempts:3,correct:2,wrong:1,lastCorrect:false,lastAt:100,flagged:true,rating:0,dueAt:500}},events:{'legacy:old':100},exams:{},migrations:{legacy:true}}));
+ const s=create(storage,converted,()=>1000);
+ assert.equal(s.get('old').attempts,3);assert.equal(s.get('old').flagged,true);
+ assert.equal(s.stats().learned,1);assert.equal(s.stats().choiceAttempts,0);assert.equal(s.stats().accuracy,null);
+ const session={id:'legacy',mode:'practice',startedAt:100,ids:['old'],answers:{},grades:{},legacyCardGrades:{old:false},flags:['old']};
+ s.importSession(session);assert.equal(s.get('old').attempts,3);
+ const event=s.eventId(session,'old');assert.equal(event,'legacy:old:mc-v1');
+ s.record('old',true,event);s.record('old',true,event);
+ assert.equal(s.get('old').attempts,4);assert.equal(s.stats().choiceAttempts,1);assert.equal(s.stats().choiceCorrect,1);assert.equal(s.stats().accuracy,100);
+ s.importSession(session);assert.equal(s.get('old').lastCorrect,true);assert.equal(s.stats().choiceAttempts,1);
+ const next=create(storage,converted);assert.equal(next.get('old').flagged,true);assert.equal(next.stats().choiceAttempts,1);
+});
+test('an old card session can be recovered when no learning history exists',()=>{
+ const memory=new Map(),storage={getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)};
+ const s=create(storage,[{id:'old',kind:'choice',answer:2,convertedFrom:'card'}]);
+ const session={id:'recover',mode:'practice',startedAt:100,ids:['old'],answers:{},grades:{old:true},flags:['old']};
+ s.importSession(session);s.importSession(session);
+ assert.equal(s.get('old').attempts,1);assert.equal(s.get('old').flagged,true);assert.equal(s.stats().choiceAttempts,0);
+ s.record('old',false,s.eventId(session,'old'));
+ assert.equal(s.get('old').attempts,2);assert.equal(s.stats().choiceAttempts,1);assert.equal(s.stats().accuracy,0);
+});

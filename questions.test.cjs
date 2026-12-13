@@ -6,13 +6,15 @@ const context={window:{}};
 vm.runInNewContext(fs.readFileSync('dist/questions.js','utf8'),context);
 const bank=JSON.parse(JSON.stringify(context.window.QUESTION_BANK));
 const audit=JSON.parse(fs.readFileSync('docs/question-import-2026-12-13.json','utf8'));
+const conversion=JSON.parse(fs.readFileSync("docs/flashcard-conversion-2026-12-13.json","utf8"));
 const imported=uid=>get(audit.imports.find(x=>x.sourceUid===uid).targetId);
 const get=id=>{const q=bank.questions.find(q=>q.id===id);assert.ok(q,id);return q;};
+const answerText=id=>{const q=get(id);return q.options[q.answer];};
 
 test('bank has unique persistent IDs, valid choices and nonempty card answers',()=>{
   assert.equal(bank.questions.length,audit.summary.total);
   assert.equal(new Set(bank.questions.map(q=>q.id)).size,audit.summary.total);
-  assert.equal(bank.questions.filter(q=>q.kind==='choice').length,audit.summary.multipleChoice);
+  assert.equal(bank.questions.filter(q=>q.kind==='choice').length,audit.summary.multipleChoice+conversion.summary.converted);
   const topics=new Set(bank.topics.map(t=>t.id));
   for(const q of bank.questions){
     assert.ok(q.question.trim(),q.id);
@@ -31,19 +33,19 @@ test('bank has unique persistent IDs, valid choices and nonempty card answers',(
 
 test('1930 comparison fixes the actual displayed answer and agrees with the MC key',()=>{
   const card=get('a5257d139a8a');
-  assert.match(card.textAnswer,/hai nhiệm vụ dân tộc và dân chủ/);
-  assert.match(card.textAnswer,/lực lượng/);
-  assert.doesNotMatch(card.textAnswer,/vai trò lãnh đạo/i);
+  assert.match(card.options[card.answer],/hai nhiệm vụ dân tộc và dân chủ/);
+  assert.match(card.options[card.answer],/lực lượng/);
+  assert.doesNotMatch(card.options[card.answer],/vai trò lãnh đạo/i);
   assert.notEqual(card.explanation,'Vai trò lãnh đạo Cách mạng');
   const choice=get('6fdff22a19a4');
   assert.equal(choice.options[choice.answer],'Vị trí của hai nhiệm vụ chiến lược');
 });
 
 test('answer includes the model, policy purpose and full 2011 distribution forms',()=>{
-  assert.equal(get('563a990e33e6').textAnswer,'Kinh tế thị trường định hướng xã hội chủ nghĩa.');
-  assert.match(get('53745e30d40d').textAnswer,/kháng chiến đến thắng lợi/);
-  assert.match(get('ba12d79bcb20').textAnswer,/an sinh xã hội, phúc lợi xã hội/);
-  assert.match(get('3817b332fdc3').textAnswer,/ngày càng phồn vinh, hạnh phúc/);
+  assert.equal(answerText('563a990e33e6'),'Kinh tế thị trường định hướng xã hội chủ nghĩa.');
+  assert.match(answerText('53745e30d40d'),/kháng chiến đến thắng lợi/);
+  assert.match(answerText('ba12d79bcb20'),/an sinh xã hội, phúc lợi xã hội/);
+  assert.match(answerText('3817b332fdc3'),/ngày càng phồn vinh, hạnh phúc/);
   assert.match(get('b5991cf370f7').question,/tổ chức công khai/);
   assert.match(get('ccdb39dd739a').question,/đình chỉ chiến sự ở Việt Nam/);
 });
@@ -51,30 +53,30 @@ test('answer includes the model, policy purpose and full 2011 distribution forms
 test('2017 wording stays historical while 2025 wording uses the newer policy',()=>{
   assert.match(get('a22bd2b864f9').question,/2017/);
   const old=get('c371effda7d2');
-  assert.match(old.textAnswer,/một động lực quan trọng/);
-  assert.doesNotMatch(old.textAnswer,/quan trọng nhất/);
+  assert.match(old.options[old.answer],/một động lực quan trọng/);
+  assert.doesNotMatch(old.options[old.answer],/quan trọng nhất/);
   for(const id of ['d3d2671ee7aa','4a78f1003e8e']){
     assert.match(get(id).question,/2025/);
-    assert.match(get(id).textAnswer,/một động lực quan trọng nhất/i);
+    assert.match(answerText(id),/một động lực quan trọng nhất/i);
   }
 });
 
 test('XIV cards distinguish dated events, future targets and the decision on Party rules',()=>{
-  assert.match(get('3baa165abbc0').textAnswer,/19-23\/1\/2026/);
-  assert.match(get('46c5880d9cd8').textAnswer,/200.*180.*20/);
+  assert.match(answerText('3baa165abbc0'),/19-23\/1\/2026/);
+  assert.match(answerText('46c5880d9cd8'),/200.*180.*20/);
   assert.match(get('95563b7420f9').question,/23\/1\/2026/);
-  assert.match(get('95563b7420f9').textAnswer,/Tô Lâm/);
+  assert.match(answerText('95563b7420f9'),/Tô Lâm/);
   for(const id of ['f7b2c01241c5','7e39c962036a','2f1ab9ce25f2']){
     assert.match(get(id).question,/mục tiêu/);
     assert.match(get(id).question,/2030/);
   }
-  assert.match(get('f7b2c01241c5').textAnswer,/10%/);
-  assert.match(get('7e39c962036a').textAnswer,/8.500 USD/);
-  assert.match(get('2f1ab9ce25f2').textAnswer,/30% GDP/);
-  assert.match(get('c570f9e5590f').textAnswer,/Không bổ sung, sửa đổi Điều lệ Đảng hiện hành/);
-  assert.match(get('c570f9e5590f').textAnswer,/Đại hội XV/);
+  assert.match(answerText('f7b2c01241c5'),/10%/);
+  assert.match(answerText('7e39c962036a'),/8.500 USD/);
+  assert.match(answerText('2f1ab9ce25f2'),/30% GDP/);
+  assert.match(answerText('c570f9e5590f'),/Không bổ sung, sửa đổi Điều lệ Đảng hiện hành/);
+  assert.match(answerText('c570f9e5590f'),/Đại hội XV/);
   assert.match(get('caf226f24dbe').question,/18\/1\/2026/);
-  assert.match(get('caf226f24dbe').textAnswer,/194.*42/);
+  assert.match(answerText('caf226f24dbe'),/194.*42/);
 });
 
 
@@ -111,7 +113,7 @@ test('corrected option text, inline option order and malformed sources survive i
   assert.match(answer('pdf200-200-200'),/Hai miền/);
   assert.match(answer('doc150-77-77'),/Trường Chinh/);
   assert.match(answer('doc150-78-78'),/Cao Bằng/);
-  for(const uid of ['doc150-19-19','doc150-22-22','doc150-103-104','doc150-221-223'])assert.equal(imported(uid).kind,'card',uid);
+  for(const uid of ['doc150-19-19','doc150-22-22','doc150-103-104','doc150-221-223'])assert.equal(imported(uid).kind,'choice',uid);
   assert.match(answer('doc150-19-19'),/Phạm Tuấn Tài; Nguyễn Thái Học/);
   assert.equal(answer('doc150-22-22'),'Tháng 3/1929.');
   assert.match(answer('doc150-221-223'),/16\/5\/1955.*Cát Bà - Cát Hải/);
@@ -152,4 +154,20 @@ test('study summaries cover existing topics and all fourteen congresses with sou
   const xiv=get('XIV');assert.match(xiv.points.join(' '),/Mục tiêu.*10%.*8.500 USD.*30% GDP/);
   assert.match(xiv.compare,/mục tiêu/);
   assert.match(xiv.details.map(s=>s.items.join(' ')).join(' '),/Không bổ sung, sửa đổi Điều lệ.*Đại hội XV/);
+});
+
+test('all 174 former cards have four authored choices and preserve the other 682 records',()=>{
+ const crypto=require('node:crypto');
+ const converted=bank.questions.filter(q=>q.convertedFrom==='card');
+ assert.equal(converted.length,174);assert.equal(bank.questions.filter(q=>q.kind==='card').length,0);
+ assert.equal(bank.questions.filter(q=>q.kind==='choice').length,856);
+ for(const row of conversion.records){
+  const q=get(row.id);assert.equal(q.options[q.answer],row.correctAnswer,row.id);
+  assert.deepEqual(q.options,row.options,row.id);assert.equal(q.textAnswer,row.originalAnswer,row.id);
+ }
+ const old=bank.questions.filter(q=>!q.convertedFrom);
+ const hash=crypto.createHash('sha256').update(JSON.stringify(old)).digest('hex');
+ assert.equal(hash,conversion.unchangedChoicesSha256);
+ const counts=[0,1,2,3].map(n=>converted.filter(q=>q.answer===n).length);
+ assert.ok(Math.max(...counts)-Math.min(...counts)<=1);
 });

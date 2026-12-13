@@ -5,23 +5,21 @@ Web ôn tập học phần ML019, cập nhật kiến thức đến Đại hội
 - Học theo chủ đề.
 - Ô lớn ở trang chủ để ôn chung câu sai ở lần gần nhất và câu đã đánh dấu sao; có bộ lọc riêng cho từng loại.
 - Chủ đề Đại hội Đảng: học tất cả hoặc chọn từng đại hội I–XIV.
-- Học trộn toàn bộ câu hỏi và thẻ ghi nhớ.
+- Học trộn toàn bộ câu trắc nghiệm.
 - Thi thử ngẫu nhiên 50 câu trắc nghiệm trong 50 phút, tự nộp khi hết giờ.
 - Giải thích đáp án khi ôn luyện và sau khi nộp bài thi.
 - Lưu bài đang làm trên trình duyệt; đồng hồ tiếp tục tính khi tải lại trang.
 - Bảng số câu gồm 5 cột, có thể thu gọn; nhấn số để chuyển câu. Đánh dấu sao trong cả ôn luyện và thi thử.
-- Tiến độ theo chủ đề và từng đại hội: số câu đã học, tỉ lệ đúng trắc nghiệm, số thẻ đã thuộc.
-- Ôn lại câu sai ở lần gần nhất, câu sai từ hai lần trở lên, câu đánh dấu sao và thẻ đến hạn.
-- Flashcard lật hai mặt: nhấn thẻ (hoặc Enter/Space khi chọn thẻ) để chuyển giữa câu hỏi và đáp án. Mặt đang xem được lưu khi tải lại; lật thẻ không tự chấm điểm.
-- Flashcard có ba mức: Chưa thuộc (10 phút), Còn mơ hồ (1 ngày), Đã thuộc (3 ngày). Nhớ liên tiếp tăng khoảng ôn lên khoảng 2,3 lần, tối đa 90 ngày; quên sẽ đặt lại lịch.
+- Tiến độ theo chủ đề và từng đại hội: số câu đã học, tỉ lệ đúng trắc nghiệm, số câu đã đánh dấu sao.
+- Ôn lại câu sai ở lần gần nhất, câu sai từ hai lần trở lên, câu đã đánh dấu sao.
 - Tóm tắt: 11 mục theo giai đoạn và 14 mục Đại hội I–XIV. Mỗi mục có từ khóa, ba ý chính, 4–5 phần chi tiết (bối cảnh, nhiệm vụ/chủ trương, kết quả/ý nghĩa, mốc và điểm dễ nhầm), nguồn đối chiếu và liên kết luyện chủ đề/đại hội. Có thể mở/thu gọn từng mục hoặc toàn bộ; các phần chi tiết được mở sẵn.
 - Giao diện nền xanh, hỗ trợ máy tính và điện thoại.
 
-Ngân hàng hiện có 856 mục: 682 câu trắc nghiệm và 174 thẻ ghi nhớ. Đề thi thử chỉ lấy câu có đầy đủ bốn phương án; các câu mơ hồ hoặc thiếu lựa chọn không được đưa vào đề thi.
+Ngân hàng hiện có 856 câu trắc nghiệm, mỗi câu có bốn phương án và một đáp án đúng. 174 thẻ cũ đã được bổ sung phương án nhiễu, làm rõ cách hỏi khi cần. Xem [bảng chuyển đổi](docs/flashcard-conversion-2026-12-13.json).
 
 Đáp án được rà soát ngày 13/12/2026, đối chiếu đến Đại hội XIV tháng 1/2026. Câu hỏi về từng văn kiện giữ đúng mốc lịch sử; phân biệt cách diễn đạt năm 2017 với Nghị quyết 68 năm 2025. Xem [nội dung sửa và nguồn đối chiếu](docs/answer-audit-2026-12-13.md), gồm cả thay đổi ở trường đáp án. Mã câu hỏi được giữ nguyên để bảo toàn bài đang lưu và tiến độ.
 
-Đã nhập bốn tài liệu bổ sung: 665 lượt câu nguồn, gộp 109 lượt trùng và thêm 556 mục vào đúng 9 chủ đề hiện có. Bốn câu thiếu lựa chọn, có nhiều đáp án đúng hoặc lựa chọn chưa đủ chính xác được giữ dưới dạng thẻ ôn; không lấy vào thi thử. Xem [báo cáo nhập câu hỏi](docs/question-import-2026-12-13.md) và [bảng đối chiếu từng câu nguồn](docs/question-import-2026-12-13.json).
+Đã nhập bốn tài liệu bổ sung: 665 lượt câu nguồn, gộp 109 lượt trùng và thêm 556 mục vào đúng 9 chủ đề hiện có. Bốn câu từng giữ dạng thẻ do thiếu/mơ hồ phương án đã được làm rõ cách hỏi và bổ sung lựa chọn trong lần chuyển đổi. Xem [báo cáo nhập câu hỏi](docs/question-import-2026-12-13.md) và [bảng đối chiếu từng câu nguồn](docs/question-import-2026-12-13.json).
 
 ## Chạy local
 
@@ -40,8 +38,8 @@ dist/
   index.html      Giao diện
   styles.css      CSS responsive
   app.js          Ôn tập, thi thử, chấm điểm và lưu bài
-  learning.js     Lịch sử học, hàng đợi ôn lại và lịch flashcard
-  learning.css    Giao diện tiến độ, ôn lại, dòng thời gian và bảng số câu
+  learning.js     Lịch sử học, hàng đợi ôn lại và lịch sử học cũ
+  learning.css    Giao diện tiến độ, ôn lại, tóm tắt và bảng số câu
   questions.js    Ngân hàng câu hỏi, đáp án, giải thích và nguồn
   summaries.js    Tóm tắt giai đoạn và các đại hội, kèm nguồn đối chiếu
   favicon.svg
@@ -54,9 +52,9 @@ questions.test.cjs Kiểm tra cấu trúc ngân hàng và các đáp án đã s�
 
 Tiến độ được lưu trong `localStorage` của từng trình duyệt, không đồng bộ giữa các thiết bị. Font Google Fonts có phương án thay thế bằng font hệ thống khi không có kết nối mạng.
 
-Mỗi câu được tính một lần vào số câu đã học, dù trả lời nhiều lượt. Tỉ lệ đúng tính trên toàn bộ lượt trả lời trắc nghiệm; tự đánh giá flashcard được thống kê riêng. Câu trả lời thi thử chỉ cập nhật thống kê khi nộp bài, gồm cả tự nộp khi hết giờ. Tải lại hoặc mở lại kết quả không cộng trùng. Bài đang lưu từ phiên bản cũ được chuyển vào thống kê khi mở web; các phiên cũ đã bị ghi đè không thể khôi phục.
+Mỗi câu được tính một lần vào số câu đã học, dù trả lời nhiều lượt. Tỉ lệ đúng tính trên toàn bộ lượt trả lời trắc nghiệm; các lượt tự đánh giá thẻ cũ được giữ nhưng không tính thành lượt trả lời trắc nghiệm. Câu trả lời thi thử chỉ cập nhật thống kê khi nộp bài, gồm cả tự nộp khi hết giờ. Tải lại hoặc mở lại kết quả không cộng trùng. Bài đang lưu từ phiên bản cũ được chuyển vào thống kê khi mở web; các phiên cũ đã bị ghi đè không thể khôi phục.
 
-Sao được lưu theo câu và có thể bỏ trong mục Ôn lại. Dấu sao được dùng chung giữa ôn luyện, thi thử và Ôn lại; các dấu cờ đã lưu từ phiên bản trước tiếp tục được giữ dưới dạng sao. Thẻ quá hạn được ưu tiên trước trong phiên học mới. Trong danh sách Flashcard, thứ tự là thẻ quá hạn, thẻ chưa học, rồi thẻ chưa đến hạn.
+Sao được lưu theo câu và có thể bỏ trong mục Ôn lại. Dấu sao được dùng chung giữa ôn luyện, thi thử và Ôn lại; các dấu cờ đã lưu từ phiên bản trước tiếp tục được giữ dưới dạng sao.
 
 ## Kiểm tra
 
@@ -71,7 +69,7 @@ Khởi động web bằng `npm start`, sau đó chạy trong terminal khác:
 npm test
 ```
 
-Bộ kiểm tra gồm lọc từng đại hội, học trộn, phản hồi đáp án, lấy 50 câu không trùng, đồng hồ 50 phút, tiếp tục bài sau tải lại hoặc chuyển chế độ, chấm điểm, tự nộp bài, bảng số câu và sao, thống kê không cộng trùng, lịch flashcard, ôn lại và tóm tắt. Giao diện được kiểm tra ở các chiều rộng 320, 390, 768 và 1440 px. Ảnh kiểm tra được lưu trong thư mục `qa/` và không đưa vào Git.
+Bộ kiểm tra gồm lọc từng đại hội, học trộn, phản hồi đáp án, lấy 50 câu không trùng, đồng hồ 50 phút, tiếp tục bài sau tải lại hoặc chuyển chế độ, chấm điểm, tự nộp bài, bảng số câu và sao, thống kê không cộng trùng, lịch sử học cũ, ôn lại và tóm tắt. Giao diện được kiểm tra ở các chiều rộng 320, 390, 768 và 1440 px. Ảnh kiểm tra được lưu trong thư mục `qa/` và không đưa vào Git.
 
 ## GitHub Pages
 

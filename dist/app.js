@@ -10,7 +10,7 @@
   const EXAM_SIZE = 50;
   const EXAM_MS = 50 * 60 * 1000;
   const learning = window.LearningStore.create({ getItem: key => { try { return localStorage.getItem(key); } catch { return null; } }, setItem: (key, value) => localStorage.setItem(key, value) }, questions);
-  const reviewNames = { 'wrong-starred': 'Câu sai và có sao', wrong: 'Câu sai', frequent: 'Sai nhiều lần', flagged: 'Đã đánh dấu sao', due: 'Thẻ đến hạn', cards: 'Flashcard' };
+  const reviewNames = { 'wrong-starred': 'Câu sai và có sao', wrong: 'Câu sai', frequent: 'Sai nhiều lần', flagged: 'Đã đánh dấu sao' };
   const icons = {
     topics: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
     mix: '<path d="M4 6h3c5 0 5 12 10 12h3M4 18h3c2.4 0 3.5-2.6 4.5-5M14 8c1-1.3 1.8-2 3-2h3"/><path d="m17 3 3 3-3 3m0 6 3 3-3 3"/>',
@@ -43,6 +43,12 @@
       if (!saved.answers || typeof saved.answers !== 'object' || !saved.revealed || !saved.grades || !Array.isArray(saved.flags)) return null;
       saved.index = Math.max(0, Math.min(saved.ids.length - 1, Number(saved.index) || 0));
       saved.ratings ||= {};
+      saved.legacyCardGrades ||= {};
+      for (const id of saved.ids) {
+        if (byId.get(id).convertedFrom === 'card' && Object.hasOwn(saved.grades, id)) {
+          saved.legacyCardGrades[id] = saved.grades[id]; delete saved.grades[id];
+        }
+      }
       if (saved.mode === 'exam' && (!Number.isFinite(saved.deadline) || saved.ids.length !== EXAM_SIZE || new Set(saved.ids).size !== EXAM_SIZE)) return null;
       return saved;
     } catch { return null; }
@@ -193,13 +199,13 @@
   function progressRows(groups) {
     return groups.map(({ name, pool }) => {
       const s = learning.stats(pool);
-      return `<div class="progress-row"><div><strong>${esc(name)}</strong><span>Đã học ${s.learned} / ${s.total}</span><progress value="${s.learned}" max="${s.total || 1}" aria-label="${esc(name)}"></progress></div><div><strong>${s.accuracy == null ? '—' : s.accuracy + '%'}</strong><span>Trắc nghiệm · ${s.choiceCorrect} / ${s.choiceAttempts} lượt đúng</span></div><div><strong>${s.cardsKnown} / ${s.cardsTotal}</strong><span>Thẻ đã thuộc</span></div></div>`;
+      return `<div class="progress-row"><div><strong>${esc(name)}</strong><span>Đã học ${s.learned} / ${s.total}</span><progress value="${s.learned}" max="${s.total || 1}" aria-label="${esc(name)}"></progress></div><div><strong>${s.accuracy == null ? '—' : s.accuracy + '%'}</strong><span>Trắc nghiệm · ${s.choiceCorrect} / ${s.choiceAttempts} lượt đúng</span></div><div><strong>${pool.filter(q => learning.get(q.id).flagged).length}</strong><span>Đã đánh dấu sao</span></div></div>`;
     }).join('');
   }
   function progressPage() {
     const s = learning.stats();
     const need = new Set(['wrong', 'flagged', 'due'].flatMap(f => learning.pool(f).map(q => q.id))).size;
-    return `<div class="page-head"><h1>Tiến độ học tập</h1></div><div class="stats-grid"><section><strong>${s.learned} / ${s.total}</strong><span>Đã học</span></section><section><strong>${s.accuracy == null ? '—' : s.accuracy + '%'}</strong><span>Tỉ lệ đúng trắc nghiệm</span><small>${s.choiceCorrect} / ${s.choiceAttempts} lượt trả lời</small></section><section><strong>${s.cardsKnown} / ${s.cardsTotal}</strong><span>Thẻ đã thuộc</span></section><button data-action="review"><strong>${need}</strong><span>Câu cần ôn</span></button></div><section class="progress-table">${progressRows(topics.map(t => ({ name: t.name, pool: questions.filter(q => q.topic === t.id) })))}</section><details class="congress-progress"><summary>Đại hội I–XIV</summary><section class="progress-table">${progressRows(congresses.map(r => ({ name: `Đại hội ${r}`, pool: questions.filter(q => q.topic === 'dai-hoi' && q.congresses.includes(r)) })))}</section></details>`;
+    return `<div class="page-head"><h1>Tiến độ học tập</h1></div><div class="stats-grid"><section><strong>${s.learned} / ${s.total}</strong><span>Đã học</span></section><section><strong>${s.accuracy == null ? '—' : s.accuracy + '%'}</strong><span>Tỉ lệ đúng trắc nghiệm</span><small>${s.choiceCorrect} / ${s.choiceAttempts} lượt trả lời</small></section><section><strong>${learning.pool('flagged').length}</strong><span>Đã đánh dấu sao</span></section><button data-action="review"><strong>${need}</strong><span>Câu cần ôn</span></button></div><section class="progress-table">${progressRows(topics.map(t => ({ name: t.name, pool: questions.filter(q => q.topic === t.id) })))}</section><details class="congress-progress"><summary>Đại hội I–XIV</summary><section class="progress-table">${progressRows(congresses.map(r => ({ name: `Đại hội ${r}`, pool: questions.filter(q => q.topic === 'dai-hoi' && q.congresses.includes(r)) })))}</section></details>`;
   }
   function reviewPage() {
     const pool = learning.pool(reviewMode);

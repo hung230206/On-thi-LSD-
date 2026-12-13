@@ -7,7 +7,8 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
   await context.route('https://fonts.googleapis.com/**',r=>r.abort());
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(process.env.BASE_URL||'http://127.0.0.1:4173');
-  const click=action=>page.locator(`[data-action="${action}"]`).first().click();
+  const click=async action=>{await page.locator(`[data-action="${action}"]`).first().click();assert.equal(await page.locator('#header-actions [data-action="review"]').count(),0);};
+ const openReview=async()=>{await page.locator('.brand').click();await click('review-saved');};
   const tile=page.locator('.mode[data-action="review-saved"]');
   const session=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('lsd-study-v1')));
   const jump=async id=>{
@@ -15,7 +16,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
    if(await page.locator('.question-map').getAttribute('open')===null)await page.locator('.question-map > summary').click();
    await page.locator(`[data-jump="${index}"]`).click();
   };
-  assert.equal(await page.locator('.mode').count(),4);assert.equal(await tile.locator('p').textContent(),'0 câu');
+  assert.equal(await page.locator('#header-actions [data-action="review"]').count(),0);assert.equal(await page.locator('.mode').count(),4);assert.equal(await tile.locator('p').textContent(),'0 câu');
   await tile.click();assert.equal(await page.locator('.saved-question').count(),0);assert.equal(await page.locator('[data-action="start-review"]').count(),0);
   await click('home');await click('mixed');
   const qs=await page.evaluate(()=>window.QUESTION_BANK.questions.filter(q=>q.kind==='choice').slice(0,3));
@@ -32,7 +33,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
   await click('home');await tile.click();await click('start-review');
   assert.deepEqual(new Set((await session()).ids),new Set(qs.map(q=>q.id)));
   for(const q of [qs[0],qs[2]]){await jump(q.id);await page.locator(`[data-answer="${q.answer}"]`).click();}
-  await click('review');assert.equal(await page.locator('.saved-question').count(),2);
+  await openReview();assert.equal(await page.locator('.saved-question').count(),2);
   await page.locator(`[data-toggle-flag="${qs[0].id}"]`).click();assert.equal(await page.locator('.saved-question').count(),1);
   await click('start-review');assert.deepEqual((await session()).ids,[qs[1].id]);
   assert.equal(await page.locator('[data-action="flag"]').getAttribute('aria-pressed'),'true');await click('flag');
@@ -49,7 +50,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
   await page.screenshot({path:path.join(__dirname,'qa/home-review-desktop.png'),fullPage:true});
   for(const width of [320,390,768,1440]){
    await page.setViewportSize({width,height:1000});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
-   assert.equal(await page.locator('.mode').count(),4);
+   assert.equal(await page.locator('#header-actions [data-action="review"]').count(),0);assert.equal(await page.locator('.mode').count(),4);
   }
   await page.setViewportSize({width:390,height:844});await page.screenshot({path:path.join(__dirname,'qa/home-review-mobile.png'),fullPage:true});
   assert.deepEqual(errors,[]);console.log(JSON.stringify({passed:true,url:process.env.BASE_URL||'local',checks:['four homepage modes','empty review','combined count and deduplication','wrong and starred filters','stars survive reload','correcting clears only unstarred questions','unstar while reviewing','exam stars shared with practice and review','no stale exam stars','320/390/768/1440 responsive','no browser errors']}));

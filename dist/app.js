@@ -157,7 +157,7 @@
     const resumeButton = screen === 'home'
       ? ongoingExam?.status === 'active' ? '<button class="resume-button" data-action="resume-exam">Tiếp tục thi thử</button>' : state?.status === 'active' ? '<button class="resume-button" data-action="resume">Tiếp tục</button>' : ''
       : `<button class="text-button" data-action="home">${svg('home')}<span>Trang chủ</span></button>`;
-    header.innerHTML = `<div class="nav-links"><button class="text-button ${screen === 'progress' ? 'nav-active' : ''}" data-action="progress">Tiến độ</button><button class="text-button ${screen === 'review' ? 'nav-active' : ''}" data-action="review">Ôn lại</button><button class="text-button ${screen === 'summary' ? 'nav-active' : ''}" data-action="summary">Tóm tắt</button></div>${resumeButton}`;
+    header.innerHTML = `<div class="nav-links"><button class="text-button ${screen === 'progress' ? 'nav-active' : ''}" data-action="progress">Tiến độ</button><button class="text-button ${screen === 'summary' ? 'nav-active' : ''}" data-action="summary">Tóm tắt</button></div>${resumeButton}`;
   }
   function home() {
     return `<div class="home"><p class="eyebrow">Lịch sử Đảng Cộng sản Việt Nam</p><h1>Ôn tập</h1><div class="modes">

@@ -8,6 +8,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(process.env.BASE_URL||'http://127.0.0.1:4173');
   const click=action=>page.locator(`[data-action="${action}"]`).first().click();
+ const openReview=async()=>{await page.locator('.brand').click();await click('review-saved');};
   const card=page.locator('.flashcard');
   const session=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('lsd-study-v1')));
   const learning=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('lsd-learning-v1')));
@@ -17,7 +18,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
    assert.equal(await page.locator('.flashcard-back').getAttribute('aria-hidden'),String(!back));
    assert.equal(await page.locator('.flashcard-details').isVisible(),back);
   };
-  await click('review');await page.locator('[data-review="cards"]').click();await click('start-review');
+  await openReview();await page.locator('[data-review="cards"]').click();await click('start-review');
   const initial=await session(),id=initial.ids[0];
   const q=await page.evaluate(id=>window.QUESTION_BANK.questions.find(q=>q.id===id),id);
   assert.equal(await page.locator('.flashcard-question').textContent(),q.question);

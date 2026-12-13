@@ -11,6 +11,7 @@ Web ôn tập học phần ML019, cập nhật kiến thức đến Đại hội
 - Bảng số câu gồm 5 cột, có thể thu gọn; nhấn số để chuyển câu. Gắn cờ trong cả ôn luyện và thi thử.
 - Tiến độ theo chủ đề và từng đại hội: số câu đã học, tỉ lệ đúng trắc nghiệm, số thẻ đã thuộc.
 - Ôn lại câu sai ở lần gần nhất, câu sai từ hai lần trở lên, câu gắn cờ và thẻ đến hạn.
+- Flashcard lật hai mặt: nhấn thẻ (hoặc Enter/Space khi chọn thẻ) để chuyển giữa câu hỏi và đáp án. Mặt đang xem được lưu khi tải lại; lật thẻ không tự chấm điểm.
 - Flashcard có ba mức: Chưa thuộc (10 phút), Còn mơ hồ (1 ngày), Đã thuộc (3 ngày). Nhớ liên tiếp tăng khoảng ôn lên khoảng 2,3 lần, tối đa 90 ngày; quên sẽ đặt lại lịch.
 - Dòng thời gian với các mốc 1930, 1945, 1954, 1975, 1986, 2026 và luyện câu liên quan.
 - Giao diện nền xanh, hỗ trợ máy tính và điện thoại.

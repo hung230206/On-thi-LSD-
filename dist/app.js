@@ -237,11 +237,16 @@
     const flag = isFlagged(q.id);
     let content;
     if (q.kind === 'choice') content = choices(q) + (!isExam && answered(q.id) ? explanation(q) : '');
-    else content = `<span class="card-label">Thẻ ghi nhớ</span>${revealed
-      ? `<div class="feedback"><h3>Đáp án</h3><p class="memory-answer">${esc(q.textAnswer)}</p>${q.explanation !== q.textAnswer ? `<h3>Giải thích</h3><p>${esc(q.explanation)}</p>` : ''}${sourceMarkup(q)}</div>${ratingButtons(q)}`
-      : '<div><button class="button quiet reveal" data-action="reveal">Xem đáp án</button></div>'}`;
+    else content = `<span class="card-label">Thẻ ghi nhớ</span>
+      <button type="button" class="flashcard ${revealed ? 'is-flipped' : ''}" data-action="reveal" aria-label="Lật thẻ" aria-describedby="${revealed ? 'flashcard-back-content' : 'flashcard-front-content'}" aria-pressed="${!!revealed}" title="${revealed ? 'Xem câu hỏi' : 'Xem đáp án'}">
+        <span class="flashcard-inner">
+          <span class="flashcard-face flashcard-front" id="flashcard-front-content" aria-hidden="${!!revealed}"><span class="flashcard-label">Câu hỏi</span><span class="flashcard-question">${esc(q.question)}</span><span class="flashcard-hint">${svg('mix')} Lật thẻ</span></span>
+          <span class="flashcard-face flashcard-back" id="flashcard-back-content" aria-hidden="${!revealed}"><span class="flashcard-label">Đáp án</span><span class="memory-answer">${esc(q.textAnswer)}</span><span class="flashcard-hint">${svg('mix')} Lật thẻ</span></span>
+        </span>
+      </button>
+      <div class="flashcard-details" ${revealed ? '' : 'hidden'}><div class="feedback">${q.explanation !== q.textAnswer ? `<h3>Giải thích</h3><p>${esc(q.explanation)}</p>` : ''}${sourceMarkup(q)}</div>${ratingButtons(q)}</div>`;
     return `<article class="question-panel"><div class="question-top"><span class="question-count">Câu ${state.index + 1} / ${state.ids.length}</span><button class="flag-button ${flag ? 'active' : ''}" data-action="flag" aria-pressed="${flag}">${svg('flag')}<span>${flag ? 'Bỏ cờ' : 'Gắn cờ'}</span></button></div>
-      <div class="question-content"><h2 class="question-text">${esc(q.question)}</h2>${content}</div><div class="progress-track"><span style="width:${(state.index + 1) / state.ids.length * 100}%"></span></div>
+      <div class="question-content">${q.kind === 'choice' ? `<h2 class="question-text">${esc(q.question)}</h2>` : ''}${content}</div><div class="progress-track"><span style="width:${(state.index + 1) / state.ids.length * 100}%"></span></div>
       <div class="question-footer"><button class="button secondary" data-action="prev" ${state.index === 0 ? 'disabled' : ''}>Câu trước</button><button class="button primary" data-action="next">${state.index === state.ids.length - 1 ? isExam ? 'Nộp bài' : 'Kết quả' : 'Câu tiếp'}</button></div></article>`;
   }
   function sidebar() {
@@ -358,7 +363,18 @@
     if (action === 'next') move(1);
     if (action === 'prev') move(-1);
     if (action === 'submit') askSubmit();
-    if (action === 'reveal') { const q = current(); state.revealed[q.id] = true; save(); render(); }
+    if (action === 'reveal' && screen === 'session' && state?.status === 'active') {
+      const q = current(); if (q.kind !== 'card' || checkDeadline()) return;
+      const back = !state.revealed[q.id]; state.revealed[q.id] = back; save();
+      // Keep the card mounted so the flip animates and keyboard focus stays on it.
+      el.classList.toggle('is-flipped', back);
+      el.setAttribute('aria-pressed', String(back));
+      el.setAttribute('aria-describedby', back ? 'flashcard-back-content' : 'flashcard-front-content');
+      el.title = back ? 'Xem câu hỏi' : 'Xem đáp án';
+      el.querySelector('.flashcard-front').setAttribute('aria-hidden', String(back));
+      el.querySelector('.flashcard-back').setAttribute('aria-hidden', String(!back));
+      app.querySelector('.flashcard-details').hidden = !back;
+    }
     if (action === 'flag') toggleFlag(current().id);
   });
   document.addEventListener('toggle', event => {

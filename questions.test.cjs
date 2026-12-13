@@ -119,3 +119,31 @@ test('corrected option text, inline option order and malformed sources survive i
     assert.doesNotMatch(q.question+JSON.stringify(q.options||[]),/GỢI Ý ÔN TẬP|Downloaded by|studocu\.com|Câu \d+:/i,q.id);
   }
 });
+
+
+test('study summaries cover existing topics and all fourteen congresses with source references',()=>{
+  vm.runInNewContext(fs.readFileSync('dist/summaries.js','utf8'),context);
+  const notes=JSON.parse(JSON.stringify(context.window.STUDY_SUMMARIES));
+  assert.equal(notes.stages.length,11);
+  assert.deepEqual(notes.congresses.map(s=>s.id),bank.congresses);
+  assert.deepEqual(new Set(notes.stages.map(s=>s.topic)),new Set(bank.topics.filter(t=>t.id!=='dai-hoi').map(t=>t.id)));
+  for(const group of Object.values(notes)){
+    assert.equal(new Set(group.map(s=>s.id)).size,group.length);
+    for(const item of group){
+      assert.ok(item.title&&item.period&&item.compare,item.id);
+      assert.equal(item.points.length,3,item.id);
+      assert.ok(item.keywords.length>0,item.id);
+      assert.ok(item.references.length>0,item.id);
+      for(const [label,url] of item.references){assert.ok(label);assert.equal(new URL(url).protocol,'https:');}
+      assert.ok(bank.questions.some(q=>q.topic===item.topic&&(!item.congress||q.congresses.includes(item.congress))),item.id);
+    }
+  }
+  const get=id=>notes.congresses.find(s=>s.id===id);
+  assert.match(get('III').points.join(' '),/miền Bắc:.*quyết định nhất/i);
+  assert.match(get('III').points.join(' '),/miền Nam:.*quyết định trực tiếp/i);
+  assert.match(get('VI').points.join(' '),/lương thực.*hàng tiêu dùng.*hàng xuất khẩu/);
+  assert.match(get('VII').points.join(' '),/6 đặc trưng/);
+  assert.match(get('XI').points.join(' '),/8 đặc trưng/);
+  const xiv=get('XIV');assert.match(xiv.points.join(' '),/Mục tiêu.*10%.*8.500 USD.*30% GDP/);
+  assert.match(xiv.compare,/mục tiêu/);
+});

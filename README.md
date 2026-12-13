@@ -14,7 +14,7 @@ Web ôn tập học phần ML019, cập nhật kiến thức đến Đại hội
 - Ôn lại câu sai ở lần gần nhất, câu sai từ hai lần trở lên, câu đánh dấu sao và thẻ đến hạn.
 - Flashcard lật hai mặt: nhấn thẻ (hoặc Enter/Space khi chọn thẻ) để chuyển giữa câu hỏi và đáp án. Mặt đang xem được lưu khi tải lại; lật thẻ không tự chấm điểm.
 - Flashcard có ba mức: Chưa thuộc (10 phút), Còn mơ hồ (1 ngày), Đã thuộc (3 ngày). Nhớ liên tiếp tăng khoảng ôn lên khoảng 2,3 lần, tối đa 90 ngày; quên sẽ đặt lại lịch.
-- Dòng thời gian với các mốc 1930, 1945, 1954, 1975, 1986, 2026 và luyện câu liên quan.
+- Tóm tắt: 11 mục theo giai đoạn và 14 mục Đại hội I–XIV. Mỗi mục có từ khóa, ba ý chính, điểm phân biệt, nguồn đối chiếu và liên kết luyện chủ đề/đại hội.
 - Giao diện nền xanh, hỗ trợ máy tính và điện thoại.
 
 Ngân hàng hiện có 856 mục: 682 câu trắc nghiệm và 174 thẻ ghi nhớ. Đề thi thử chỉ lấy câu có đầy đủ bốn phương án; các câu mơ hồ hoặc thiếu lựa chọn không được đưa vào đề thi.
@@ -43,6 +43,7 @@ dist/
   learning.js     Lịch sử học, hàng đợi ôn lại và lịch flashcard
   learning.css    Giao diện tiến độ, ôn lại, dòng thời gian và bảng số câu
   questions.js    Ngân hàng câu hỏi, đáp án, giải thích và nguồn
+  summaries.js    Tóm tắt giai đoạn và các đại hội, kèm nguồn đối chiếu
   favicon.svg
 serve.cjs         Máy chủ local
 qa.cjs            Kiểm tra luồng học và thi bằng Playwright
@@ -70,7 +71,7 @@ Khởi động web bằng `npm start`, sau đó chạy trong terminal khác:
 npm test
 ```
 
-Bộ kiểm tra gồm lọc từng đại hội, học trộn, phản hồi đáp án, lấy 50 câu không trùng, đồng hồ 50 phút, tiếp tục bài sau tải lại hoặc chuyển chế độ, chấm điểm, tự nộp bài, bảng số câu và sao, thống kê không cộng trùng, lịch flashcard, ôn lại và dòng thời gian. Giao diện được kiểm tra ở các chiều rộng 320, 390, 768 và 1440 px. Ảnh kiểm tra được lưu trong thư mục `qa/` và không đưa vào Git.
+Bộ kiểm tra gồm lọc từng đại hội, học trộn, phản hồi đáp án, lấy 50 câu không trùng, đồng hồ 50 phút, tiếp tục bài sau tải lại hoặc chuyển chế độ, chấm điểm, tự nộp bài, bảng số câu và sao, thống kê không cộng trùng, lịch flashcard, ôn lại và tóm tắt. Giao diện được kiểm tra ở các chiều rộng 320, 390, 768 và 1440 px. Ảnh kiểm tra được lưu trong thư mục `qa/` và không đưa vào Git.
 
 ## GitHub Pages
 

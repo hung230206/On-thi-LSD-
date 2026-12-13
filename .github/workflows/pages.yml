@@ -29,6 +29,7 @@ jobs:
           node --check dist/app.js
           node --check dist/learning.js
           node --check dist/questions.js
+          node --check dist/summaries.js
           node --test learning.test.cjs questions.test.cjs
 
       - name: Configure Pages

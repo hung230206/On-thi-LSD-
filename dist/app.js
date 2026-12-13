@@ -11,14 +11,6 @@
   const EXAM_MS = 50 * 60 * 1000;
   const learning = window.LearningStore.create({ getItem: key => { try { return localStorage.getItem(key); } catch { return null; } }, setItem: (key, value) => localStorage.setItem(key, value) }, questions);
   const reviewNames = { 'wrong-starred': 'Câu sai và có sao', wrong: 'Câu sai', frequent: 'Sai nhiều lần', flagged: 'Đã đánh dấu sao', due: 'Thẻ đến hạn', cards: 'Flashcard' };
-  const milestones = [
-    { year: 1930, title: 'Thành lập Đảng Cộng sản Việt Nam', detail: 'Ngày 3/2/1930 là ngày kỷ niệm thành lập Đảng Cộng sản Việt Nam.', topic: 'thanh-lap' },
-    { year: 1945, title: 'Cách mạng Tháng Tám', detail: 'Cách mạng Tháng Tám giành chính quyền. Ngày 2/9/1945, nước Việt Nam Dân chủ Cộng hòa ra đời.', topic: '1930-1945' },
-    { year: 1954, title: 'Chiến thắng Điện Biên Phủ', detail: 'Ngày 7/5/1954, chiến dịch Điện Biên Phủ kết thúc thắng lợi.', topic: '1946-1954' },
-    { year: 1975, title: 'Giải phóng miền Nam, thống nhất đất nước', detail: 'Ngày 30/4/1975, cuộc kháng chiến chống Mỹ, cứu nước kết thúc thắng lợi.', topic: '1954-1975' },
-    { year: 1986, title: 'Đại hội VI – Đổi mới', detail: 'Đại hội VI tháng 12/1986 đề ra đường lối đổi mới toàn diện đất nước.', congress: 'VI' },
-    { year: 2026, title: 'Đại hội XIV', detail: 'Đại hội XIV diễn ra từ ngày 19 đến ngày 23/1/2026 tại Hà Nội.', congress: 'XIV' }
-  ];
   const icons = {
     topics: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
     mix: '<path d="M4 6h3c5 0 5 12 10 12h3M4 18h3c2.4 0 3.5-2.6 4.5-5M14 8c1-1.3 1.8-2 3-2h3"/><path d="m17 3 3 3-3 3m0 6 3 3-3 3"/>',
@@ -38,7 +30,7 @@
   let screen = 'home';
   let reviewFilter = 'all';
   let reviewMode = 'wrong';
-  let timelineYear = 1930;
+  let summaryTab = 'stages';
   let navOpen = window.matchMedia('(min-width: 951px)').matches;
   try { const pref = JSON.parse(localStorage.getItem('lsd-ui-v1')); if (typeof pref?.navOpen === 'boolean') navOpen = pref.navOpen; } catch {}
   let tickHandle;
@@ -164,7 +156,7 @@
     const resumeButton = screen === 'home'
       ? ongoingExam?.status === 'active' ? '<button class="resume-button" data-action="resume-exam">Tiếp tục thi thử</button>' : state?.status === 'active' ? '<button class="resume-button" data-action="resume">Tiếp tục</button>' : ''
       : `<button class="text-button" data-action="home">${svg('home')}<span>Trang chủ</span></button>`;
-    header.innerHTML = `<div class="nav-links"><button class="text-button ${screen === 'progress' ? 'nav-active' : ''}" data-action="progress">Tiến độ</button><button class="text-button ${screen === 'review' ? 'nav-active' : ''}" data-action="review">Ôn lại</button><button class="text-button ${screen === 'timeline' ? 'nav-active' : ''}" data-action="timeline">Dòng thời gian</button></div>${resumeButton}`;
+    header.innerHTML = `<div class="nav-links"><button class="text-button ${screen === 'progress' ? 'nav-active' : ''}" data-action="progress">Tiến độ</button><button class="text-button ${screen === 'review' ? 'nav-active' : ''}" data-action="review">Ôn lại</button><button class="text-button ${screen === 'summary' ? 'nav-active' : ''}" data-action="summary">Tóm tắt</button></div>${resumeButton}`;
   }
   function home() {
     return `<div class="home"><p class="eyebrow">Lịch sử Đảng Cộng sản Việt Nam</p><h1>Ôn tập</h1><div class="modes">
@@ -215,10 +207,18 @@
       return `<div class="saved-question"><button class="saved-open" data-review-index="${i}"><span class="small-muted">${esc(topicName(q.topic))}${q.kind === 'card' ? ' · Thẻ ghi nhớ' : ''}</span><span>${esc(q.question)}</span><small>${reviewMode === 'cards' || reviewMode === 'due' ? r.dueAt ? `Ôn lại: ${esc(new Date(r.dueAt).toLocaleString('vi-VN'))}` : 'Chưa học' : `${r.wrong || 0} lần sai`}</small></button><button class="flag-button ${r.flagged ? 'active' : ''}" data-toggle-flag="${q.id}" aria-label="${r.flagged ? 'Bỏ sao' : 'Đánh dấu sao'}" aria-pressed="${!!r.flagged}">${svg('flag')}</button></div>`;
     }).join('')}</div>` : '<p class="empty">0 câu</p>'}`;
   }
-  function relatedQuestions(m) { return questions.filter(q => m.congress ? q.topic === 'dai-hoi' && q.congresses.includes(m.congress) : q.topic === m.topic); }
-  function timelinePage() {
-    const m = milestones.find(m => m.year === timelineYear);
-    return `<div class="page-head"><h1>Dòng thời gian</h1></div><div class="timeline-years">${milestones.map(m => `<button class="filter ${m.year === timelineYear ? 'active' : ''}" data-year="${m.year}">${m.year}</button>`).join('')}</div><section class="timeline-detail"><span class="timeline-year">${m.year}</span><h2>${esc(m.title)}</h2><p>${esc(m.detail)}</p><button class="button primary" data-action="timeline-practice">Luyện câu liên quan · ${relatedQuestions(m).length} câu</button></section>`;
+  function summaryPage() {
+    const items = window.STUDY_SUMMARIES[summaryTab];
+    return `<div class="page-head"><h1>Tóm tắt</h1></div>
+      <div class="summary-tabs" role="group" aria-label="Nội dung tóm tắt">${[['stages', 'Giai đoạn'], ['congresses', 'Đại hội Đảng']].map(([id, name]) => `<button class="filter ${summaryTab === id ? 'active' : ''}" data-summary-tab="${id}" aria-pressed="${summaryTab === id}">${name}</button>`).join('')}</div>
+      <div class="summary-grid">${items.map(item => `<article class="summary-card" data-summary-id="${esc(item.id)}">
+        <div class="summary-heading"><h2>${esc(item.title)}</h2><span>${esc(item.period)}</span></div>
+        ${item.subtitle ? `<p class="summary-subtitle">${esc(item.subtitle)}</p>` : ''}
+        <div class="summary-keywords">${item.keywords.map(word => `<span>${esc(word)}</span>`).join('')}</div>
+        <ul>${item.points.map(point => `<li>${esc(point)}</li>`).join('')}</ul>
+        <p class="summary-compare"><strong>Phân biệt</strong>${esc(item.compare)}</p>
+        <div class="summary-footer"><button class="text-button" data-summary-practice="${esc(item.id)}">${item.congress ? `Luyện Đại hội ${esc(item.congress)}` : `Luyện chủ đề · ${esc(topicName(item.topic))}`}</button><details class="summary-sources"><summary>Nguồn</summary>${item.references.map(([label, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`).join('')}</details></div>
+      </article>`).join('')}</div>`;
   }
   function isFlagged(id) { return !!learning.get(id).flagged; }
   function toggleFlag(id) {
@@ -290,7 +290,7 @@
   function render() {
     clearInterval(tickHandle);
     if (!state && ['session', 'complete', 'result'].includes(screen)) screen = 'home';
-    const views = { home, topics: topicsPage, congresses: congressPage, 'exam-setup': examSetup, session, result: resultsPage, complete: completePage, progress: progressPage, review: reviewPage, timeline: timelinePage };
+    const views = { home, topics: topicsPage, congresses: congressPage, 'exam-setup': examSetup, session, result: resultsPage, complete: completePage, progress: progressPage, review: reviewPage, summary: summaryPage };
     renderHeader(); app.innerHTML = (views[screen] || home)();
     const grid = app.querySelector('.number-grid'), active = grid?.querySelector('.current');
     if (grid && active && navOpen) grid.scrollTop = Math.max(0, active.offsetTop - grid.offsetTop - grid.clientHeight / 2 + active.clientHeight / 2);
@@ -347,13 +347,16 @@
     if (el.dataset.review) { reviewMode = el.dataset.review; render(); return; }
     if (el.hasAttribute('data-review-index')) { startPractice(null, null, learning.pool(reviewMode), reviewNames[reviewMode], Number(el.dataset.reviewIndex)); return; }
     if (el.dataset.toggleFlag) { toggleFlag(el.dataset.toggleFlag); return; }
-    if (el.dataset.year) { timelineYear = Number(el.dataset.year); render(); return; }
+    if (el.dataset.summaryTab && Object.hasOwn(window.STUDY_SUMMARIES, el.dataset.summaryTab)) { summaryTab = el.dataset.summaryTab; render(); return; }
+    if (el.dataset.summaryPractice) {
+      const item = window.STUDY_SUMMARIES[summaryTab].find(item => item.id === el.dataset.summaryPractice);
+      if (item) startPractice(item.topic, item.congress || null); return;
+    }
     const action = el.dataset.action;
-    if (['progress', 'review', 'timeline'].includes(action)) { learning.refresh(); screen = action; render(); window.scrollTo(0, 0); }
+    if (['progress', 'review', 'summary'].includes(action)) { learning.refresh(); screen = action; render(); window.scrollTo(0, 0); }
     if (action === 'review-saved') { learning.refresh(); reviewMode = 'wrong-starred'; screen = 'review'; render(); window.scrollTo(0, 0); }
     if (action === 'start-review') startPractice(null, null, learning.pool(reviewMode), reviewNames[reviewMode]);
     if (action === 'session-wrong') startPractice(null, null, sessionWrong(), 'Câu sai');
-    if (action === 'timeline-practice') { const m = milestones.find(m => m.year === timelineYear); startPractice(null, null, shuffled(relatedQuestions(m)), m.title); }
     if (action === 'home') goHome();
     if (action === 'topics') { screen = 'topics'; render(); window.scrollTo(0, 0); }
     if (action === 'mixed') startPractice();

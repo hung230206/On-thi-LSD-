@@ -31,6 +31,7 @@
   let reviewFilter = 'all';
   let reviewMode = 'wrong';
   let summaryTab = 'stages';
+  const summaryDetailsOpen = new Set(Object.entries(window.STUDY_SUMMARIES).flatMap(([tab, items]) => items.map(item => `${tab}:${item.id}`)));
   let navOpen = window.matchMedia('(min-width: 951px)').matches;
   try { const pref = JSON.parse(localStorage.getItem('lsd-ui-v1')); if (typeof pref?.navOpen === 'boolean') navOpen = pref.navOpen; } catch {}
   let tickHandle;
@@ -209,13 +210,15 @@
   }
   function summaryPage() {
     const items = window.STUDY_SUMMARIES[summaryTab];
-    return `<div class="page-head"><h1>Tóm tắt</h1></div>
+    const allOpen = items.every(item => summaryDetailsOpen.has(`${summaryTab}:${item.id}`));
+    return `<div class="page-head summary-page-head"><h1>Tóm tắt</h1><button class="text-button" data-action="summary-expand" aria-expanded="${allOpen}">${allOpen ? 'Thu gọn tất cả' : 'Mở rộng tất cả'}</button></div>
       <div class="summary-tabs" role="group" aria-label="Nội dung tóm tắt">${[['stages', 'Giai đoạn'], ['congresses', 'Đại hội Đảng']].map(([id, name]) => `<button class="filter ${summaryTab === id ? 'active' : ''}" data-summary-tab="${id}" aria-pressed="${summaryTab === id}">${name}</button>`).join('')}</div>
       <div class="summary-grid">${items.map(item => `<article class="summary-card" data-summary-id="${esc(item.id)}">
         <div class="summary-heading"><h2>${esc(item.title)}</h2><span>${esc(item.period)}</span></div>
         ${item.subtitle ? `<p class="summary-subtitle">${esc(item.subtitle)}</p>` : ''}
         <div class="summary-keywords">${item.keywords.map(word => `<span>${esc(word)}</span>`).join('')}</div>
         <ul>${item.points.map(point => `<li>${esc(point)}</li>`).join('')}</ul>
+        <details class="summary-details" data-summary-detail="${summaryTab}:${esc(item.id)}" ${summaryDetailsOpen.has(`${summaryTab}:${item.id}`) ? 'open' : ''}><summary>Nội dung chi tiết</summary><div class="summary-detail-body">${item.details.map(section => `<section><h3>${esc(section.heading)}</h3><ul>${section.items.map(point => `<li>${esc(point)}</li>`).join('')}</ul></section>`).join('')}</div></details>
         <p class="summary-compare"><strong>Phân biệt</strong>${esc(item.compare)}</p>
         <div class="summary-footer"><button class="text-button" data-summary-practice="${esc(item.id)}">${item.congress ? `Luyện Đại hội ${esc(item.congress)}` : `Luyện chủ đề · ${esc(topicName(item.topic))}`}</button><details class="summary-sources"><summary>Nguồn</summary>${item.references.map(([label, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`).join('')}</details></div>
       </article>`).join('')}</div>`;
@@ -353,6 +356,12 @@
       if (item) startPractice(item.topic, item.congress || null); return;
     }
     const action = el.dataset.action;
+    if (action === 'summary-expand' && screen === 'summary') {
+      const keys = window.STUDY_SUMMARIES[summaryTab].map(item => `${summaryTab}:${item.id}`);
+      const close = keys.every(key => summaryDetailsOpen.has(key));
+      keys.forEach(key => close ? summaryDetailsOpen.delete(key) : summaryDetailsOpen.add(key));
+      render();
+    }
     if (['progress', 'review', 'summary'].includes(action)) { learning.refresh(); screen = action; render(); window.scrollTo(0, 0); }
     if (action === 'review-saved') { learning.refresh(); reviewMode = 'wrong-starred'; screen = 'review'; render(); window.scrollTo(0, 0); }
     if (action === 'start-review') startPractice(null, null, learning.pool(reviewMode), reviewNames[reviewMode]);
@@ -383,6 +392,18 @@
     if (action === 'flag') toggleFlag(current().id);
   });
   document.addEventListener('toggle', event => {
+    if (!event.target.isConnected) return;
+    if (event.target.matches('.summary-details')) {
+      const key = event.target.dataset.summaryDetail;
+      event.target.open ? summaryDetailsOpen.add(key) : summaryDetailsOpen.delete(key);
+      const allOpen = window.STUDY_SUMMARIES[summaryTab].every(item => summaryDetailsOpen.has(`${summaryTab}:${item.id}`));
+      const button = app.querySelector('[data-action="summary-expand"]');
+      if (button) {
+        button.textContent = allOpen ? 'Thu gọn tất cả' : 'Mở rộng tất cả';
+        button.setAttribute('aria-expanded', String(allOpen));
+      }
+      return;
+    }
     if (!event.target.matches('.question-map') || !event.target.isConnected) return;
     navOpen = event.target.open;
     try { localStorage.setItem('lsd-ui-v1', JSON.stringify({ navOpen })); } catch {}

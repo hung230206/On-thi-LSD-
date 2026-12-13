@@ -19,6 +19,14 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
   await page.locator(`[data-jump="${info.index}"]`).click();await page.locator(`[data-answer="${info.answer}"]`).click();await click('flag');
   const before=await snapshot();await click('summary');
   assert.equal(await page.locator('.summary-card').count(),11);
+  assert.equal(await page.locator('.summary-details[open]').count(),11);
+  const firstDetail=page.locator('.summary-details').first();
+  await firstDetail.locator('summary').focus();await page.keyboard.press('Enter');
+  assert.equal(await firstDetail.getAttribute('open'),null);
+  await page.waitForFunction(()=>document.querySelector('[data-action="summary-expand"]').getAttribute('aria-expanded')==='false');
+  await click('summary-expand');assert.equal(await page.locator('.summary-details[open]').count(),11);
+  await click('summary-expand');assert.equal(await page.locator('.summary-details[open]').count(),0);
+  await click('summary-expand');assert.equal(await page.locator('.summary-details[open]').count(),11);
   assert.equal(await page.locator('[data-summary-tab="stages"]').getAttribute('aria-pressed'),'true');
   await page.locator('[data-summary-tab="congresses"]').focus();await page.keyboard.press('Enter');
   assert.equal(await page.locator('.summary-card').count(),14);
@@ -29,6 +37,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
    await page.locator(`[data-summary-tab="${tab}"]`).click();
    const items=await page.evaluate(tab=>window.STUDY_SUMMARIES[tab],tab);
    for(const item of items){
+    assert.ok(item.details.length>=4,item.id);
+    const detail=page.locator(`[data-summary-detail="${tab}:${item.id}"]`);
+    assert.equal(await detail.locator('.summary-detail-body section').count(),item.details.length);
     await page.locator(`[data-summary-practice="${item.id}"]`).click();
     const pool=await page.evaluate(()=>{
      const s=JSON.parse(localStorage.getItem('lsd-study-v1'));
@@ -45,6 +56,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
    for(const tab of ['stages','congresses']){
     await page.locator(`[data-summary-tab="${tab}"]`).click();
     await page.locator('.summary-sources > summary').first().click();
+    await click('summary-expand');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+    await click('summary-expand');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
     assert.equal(await page.locator('.summary-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),width<=800?1:2);
     const links=await page.locator('.summary-sources a').evaluateAll(els=>els.every(el=>el.href.startsWith('https://')&&el.target==='_blank'&&el.rel.includes('noopener')));
@@ -62,6 +76,6 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
   await click('home');await click('resume-exam');
   assert.equal(await page.locator('.number-button').count(),50);
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({passed:true,url:process.env.BASE_URL||'local',checks:['timeline removed','11 stage summaries','all 14 congresses','keyboard tab switch','reading keeps progress and stars','all 25 practice links','sources available','goals labeled as goals','320/390/768/1440 responsive','active exam preserved','no browser errors']}));
+  console.log(JSON.stringify({passed:true,url:process.env.BASE_URL||'local',checks:['timeline removed','11 stage summaries','all 14 congresses','keyboard tab switch','reading keeps progress and stars','all 25 practice links','sources available','101 detailed sections','individual keyboard collapse','expand and collapse all','expanded and collapsed responsive','goals labeled as goals','320/390/768/1440 responsive','active exam preserved','no browser errors']}));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

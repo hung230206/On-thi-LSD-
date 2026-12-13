@@ -14,7 +14,7 @@ Web ôn tập học phần ML019, cập nhật kiến thức đến Đại hội
 - Ôn lại câu sai ở lần gần nhất, câu sai từ hai lần trở lên, câu đánh dấu sao và thẻ đến hạn.
 - Flashcard lật hai mặt: nhấn thẻ (hoặc Enter/Space khi chọn thẻ) để chuyển giữa câu hỏi và đáp án. Mặt đang xem được lưu khi tải lại; lật thẻ không tự chấm điểm.
 - Flashcard có ba mức: Chưa thuộc (10 phút), Còn mơ hồ (1 ngày), Đã thuộc (3 ngày). Nhớ liên tiếp tăng khoảng ôn lên khoảng 2,3 lần, tối đa 90 ngày; quên sẽ đặt lại lịch.
-- Tóm tắt: 11 mục theo giai đoạn và 14 mục Đại hội I–XIV. Mỗi mục có từ khóa, ba ý chính, điểm phân biệt, nguồn đối chiếu và liên kết luyện chủ đề/đại hội.
+- Tóm tắt: 11 mục theo giai đoạn và 14 mục Đại hội I–XIV. Mỗi mục có từ khóa, ba ý chính, 4–5 phần chi tiết (bối cảnh, nhiệm vụ/chủ trương, kết quả/ý nghĩa, mốc và điểm dễ nhầm), nguồn đối chiếu và liên kết luyện chủ đề/đại hội. Có thể mở/thu gọn từng mục hoặc toàn bộ; các phần chi tiết được mở sẵn.
 - Giao diện nền xanh, hỗ trợ máy tính và điện thoại.
 
 Ngân hàng hiện có 856 mục: 682 câu trắc nghiệm và 174 thẻ ghi nhớ. Đề thi thử chỉ lấy câu có đầy đủ bốn phương án; các câu mơ hồ hoặc thiếu lựa chọn không được đưa vào đề thi.

@@ -132,6 +132,9 @@ test('study summaries cover existing topics and all fourteen congresses with sou
     for(const item of group){
       assert.ok(item.title&&item.period&&item.compare,item.id);
       assert.equal(item.points.length,3,item.id);
+      assert.ok(item.details.length>=4,item.id);
+      assert.equal(new Set(item.details.map(s=>s.heading)).size,item.details.length,item.id);
+      assert.ok(item.details.every(s=>s.heading.trim()&&s.items.length>=2&&s.items.every(p=>p.trim().length>10)),item.id);
       assert.ok(item.keywords.length>0,item.id);
       assert.ok(item.references.length>0,item.id);
       for(const [label,url] of item.references){assert.ok(label);assert.equal(new URL(url).protocol,'https:');}
@@ -144,6 +147,9 @@ test('study summaries cover existing topics and all fourteen congresses with sou
   assert.match(get('VI').points.join(' '),/lương thực.*hàng tiêu dùng.*hàng xuất khẩu/);
   assert.match(get('VII').points.join(' '),/6 đặc trưng/);
   assert.match(get('XI').points.join(' '),/8 đặc trưng/);
+  assert.equal(get('VII').details.find(s=>s.heading.startsWith('Sáu đặc trưng')).items.length,6);
+  assert.equal(get('XI').details.find(s=>s.heading.startsWith('Tám đặc trưng')).items.length,8);
   const xiv=get('XIV');assert.match(xiv.points.join(' '),/Mục tiêu.*10%.*8.500 USD.*30% GDP/);
   assert.match(xiv.compare,/mục tiêu/);
+  assert.match(xiv.details.map(s=>s.items.join(' ')).join(' '),/Không bổ sung, sửa đổi Điều lệ.*Đại hội XV/);
 });

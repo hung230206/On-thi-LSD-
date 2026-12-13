@@ -5,12 +5,14 @@ const vm=require('node:vm');
 const context={window:{}};
 vm.runInNewContext(fs.readFileSync('dist/questions.js','utf8'),context);
 const bank=JSON.parse(JSON.stringify(context.window.QUESTION_BANK));
+const audit=JSON.parse(fs.readFileSync('docs/question-import-2026-12-13.json','utf8'));
+const imported=uid=>get(audit.imports.find(x=>x.sourceUid===uid).targetId);
 const get=id=>{const q=bank.questions.find(q=>q.id===id);assert.ok(q,id);return q;};
 
 test('bank has unique persistent IDs, valid choices and nonempty card answers',()=>{
-  assert.equal(bank.questions.length,300);
-  assert.equal(new Set(bank.questions.map(q=>q.id)).size,300);
-  assert.equal(bank.questions.filter(q=>q.kind==='choice').length,130);
+  assert.equal(bank.questions.length,audit.summary.total);
+  assert.equal(new Set(bank.questions.map(q=>q.id)).size,audit.summary.total);
+  assert.equal(bank.questions.filter(q=>q.kind==='choice').length,audit.summary.multipleChoice);
   const topics=new Set(bank.topics.map(t=>t.id));
   for(const q of bank.questions){
     assert.ok(q.question.trim(),q.id);
@@ -73,4 +75,47 @@ test('XIV cards distinguish dated events, future targets and the decision on Par
   assert.match(get('c570f9e5590f').textAnswer,/Đại hội XV/);
   assert.match(get('caf226f24dbe').question,/18\/1\/2026/);
   assert.match(get('caf226f24dbe').textAnswer,/194.*42/);
+});
+
+
+test('reviewed source import covers all 665 occurrences without losing old IDs or topics',()=>{
+  assert.deepEqual([audit.summary.added,audit.summary.merged,audit.summary.total],[556,109,856]);
+  assert.equal(audit.imports.length,665);
+  assert.equal(new Set(audit.imports.map(x=>x.sourceUid)).size,665);
+  assert.equal(audit.preservedIds.length,300);
+  assert.deepEqual(bank.questions.slice(0,300).map(q=>q.id),audit.preservedIds);
+  assert.equal(bank.topics.length,9);
+  for(const row of audit.imports){
+    const q=get(row.targetId);
+    assert.ok(q.sources.some(s=>s.sourceUid===row.sourceUid),row.sourceUid);
+    assert.ok(q.explanation.trim(),row.sourceUid);
+  }
+  for(let n=1;n<=100;n++)assert.equal(imported(`docx100-${n}-${n}`).id,imported(`pdf100-${n}-${n}`).id);
+});
+
+test('reviewed answer letters are imported into the actual MC answer fields',()=>{
+  const keys={'doc150-6-6':'D','doc150-15-15':'C','doc150-33-33':'B','doc150-35-35':'A','doc150-96-97':'B','doc150-130-131':'B','doc150-133-134':'C','doc150-140-142':'A','doc150-159-161':'D','doc150-170-172':'C','doc150-171-173':'D','doc150-174-176':'D','doc150-176-178':'A','doc150-195-197':'D','pdf100-6-6':'A','doc150-55-55':'D'};
+  for(const [uid,letter] of Object.entries(keys))assert.equal(imported(uid).answer,'ABCD'.indexOf(letter),uid);
+  assert.match(imported('pdf100-6-6').options[0],/1\/9\/1858/);
+  assert.match(imported('doc150-170-172').options[0],/can thiệp Mỹ/);
+  const foreign=imported('doc150-55-55');assert.equal(foreign.topic,'1930-1945');assert.deepEqual(foreign.congresses,[]);
+});
+
+test('corrected option text, inline option order and malformed sources survive import',()=>{
+  const answer=uid=>{const q=imported(uid);return q.kind==='choice'?q.options[q.answer]:q.textAnswer;};
+  assert.match(answer('pdf100-52-52'),/Hương Cảng/);
+  assert.match(imported('pdf100-28-28').question,/11\/1929/);
+  assert.match(answer('pdf200-32-32'),/Tịch thu ruộng đất của đế quốc/);
+  assert.match(answer('pdf200-58-58'),/phản động thuộc địa và tay sai/);
+  assert.match(answer('pdf200-131-131'),/thân sĩ yêu nước/);
+  assert.match(answer('pdf200-200-200'),/Hai miền/);
+  assert.match(answer('doc150-77-77'),/Trường Chinh/);
+  assert.match(answer('doc150-78-78'),/Cao Bằng/);
+  for(const uid of ['doc150-19-19','doc150-22-22','doc150-103-104','doc150-221-223'])assert.equal(imported(uid).kind,'card',uid);
+  assert.match(answer('doc150-19-19'),/Phạm Tuấn Tài; Nguyễn Thái Học/);
+  assert.equal(answer('doc150-22-22'),'Tháng 3/1929.');
+  assert.match(answer('doc150-221-223'),/16\/5\/1955.*Cát Bà - Cát Hải/);
+  for(const q of bank.questions.slice(300)){
+    assert.doesNotMatch(q.question+JSON.stringify(q.options||[]),/GỢI Ý ÔN TẬP|Downloaded by|studocu\.com|Câu \d+:/i,q.id);
+  }
 });

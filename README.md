@@ -15,9 +15,11 @@ Web ôn tập học phần ML019, cập nhật kiến thức đến Đại hội
 - Dòng thời gian với các mốc 1930, 1945, 1954, 1975, 1986, 2026 và luyện câu liên quan.
 - Giao diện nền xanh, hỗ trợ máy tính và điện thoại.
 
-Ngân hàng hiện có 300 mục: 130 câu trắc nghiệm và 170 thẻ ghi nhớ. Đề thi thử chỉ lấy câu có đầy đủ bốn phương án; các câu mơ hồ hoặc thiếu lựa chọn không được đưa vào đề thi.
+Ngân hàng hiện có 856 mục: 682 câu trắc nghiệm và 174 thẻ ghi nhớ. Đề thi thử chỉ lấy câu có đầy đủ bốn phương án; các câu mơ hồ hoặc thiếu lựa chọn không được đưa vào đề thi.
 
 Đáp án được rà soát ngày 13/12/2026, đối chiếu đến Đại hội XIV tháng 1/2026. Câu hỏi về từng văn kiện giữ đúng mốc lịch sử; phân biệt cách diễn đạt năm 2017 với Nghị quyết 68 năm 2025. Xem [nội dung sửa và nguồn đối chiếu](docs/answer-audit-2026-12-13.md), gồm cả thay đổi ở trường đáp án. Mã câu hỏi được giữ nguyên để bảo toàn bài đang lưu và tiến độ.
+
+Đã nhập bốn tài liệu bổ sung: 665 lượt câu nguồn, gộp 109 lượt trùng và thêm 556 mục vào đúng 9 chủ đề hiện có. Bốn câu thiếu lựa chọn, có nhiều đáp án đúng hoặc lựa chọn chưa đủ chính xác được giữ dưới dạng thẻ ôn; không lấy vào thi thử. Xem [báo cáo nhập câu hỏi](docs/question-import-2026-12-13.md) và [bảng đối chiếu từng câu nguồn](docs/question-import-2026-12-13.json).
 
 ## Chạy local
 

@@ -1,0 +1,1202 @@
+{
+  "reviewDate": "2026-12-13",
+  "baseline": "2a406ef87e63d1c194ab5ba5fff08569140966cf",
+  "changes": [
+    {
+      "id": "20b619c567b2",
+      "kind": "choice",
+      "source": "Đề số 1 + 2 LSĐ cô Phương Anh.docx",
+      "sourceQuestion": 26,
+      "fields": [
+        "question"
+      ],
+      "before": {
+        "question": "Âm mưu cứu đế quốc Mỹ tại miền Nam là gì?"
+      },
+      "after": {
+        "question": "Âm mưu của đế quốc Mỹ tại miền Nam là gì?"
+      }
+    },
+    {
+      "id": "c96fd4a407a2",
+      "kind": "choice",
+      "source": "Đề số 1 + 2 LSĐ cô Phương Anh.docx",
+      "sourceQuestion": 32,
+      "fields": [
+        "options"
+      ],
+      "before": {
+        "options": [
+          "Chưa tổng kết kinh nghiệm 21 năm xây dựng CNXH ở miền Bắc",
+          "Chưa phát hiện nhwuxng khuyết tật của mô hình chủ nghĩa xã hội đã bộc lộ rõ sau chiến tranh",
+          "Dự kiến khoảng thời gian kết thúc thời kỳ quá độ và đề ra các chủ trương nóng vội, không phù hợp thực tế đất nước",
+          "Tất cả a, b, c"
+        ]
+      },
+      "after": {
+        "options": [
+          "Chưa tổng kết kinh nghiệm 21 năm xây dựng CNXH ở miền Bắc",
+          "Chưa phát hiện những khuyết tật của mô hình chủ nghĩa xã hội đã bộc lộ rõ sau chiến tranh",
+          "Dự kiến khoảng thời gian kết thúc thời kỳ quá độ và đề ra các chủ trương nóng vội, không phù hợp thực tế đất nước",
+          "Tất cả a, b, c"
+        ]
+      }
+    },
+    {
+      "id": "de53e2800785",
+      "kind": "choice",
+      "source": "Đề số 3 + 4 LSĐ cô Phương Anh.docx",
+      "sourceQuestion": 20,
+      "fields": [
+        "question"
+      ],
+      "before": {
+        "question": "Tại Đại hội nào, lầm đầu tiên Đảng giương cao ngọn cờ tư tưởng Hồ Chí Minh và khẳng định: “Đảng Cộng sản Việt Nam lấy chủ nghĩa Mác – Lênin và tư tưởng Hồ Chí Minh làm nền tảng tư tưởng và kim chỉ nam cho hành động?"
+      },
+      "after": {
+        "question": "Tại Đại hội nào, lần đầu tiên Đảng giương cao ngọn cờ tư tưởng Hồ Chí Minh và khẳng định: “Đảng Cộng sản Việt Nam lấy chủ nghĩa Mác – Lênin và tư tưởng Hồ Chí Minh làm nền tảng tư tưởng và kim chỉ nam cho hành động?"
+      }
+    },
+    {
+      "id": "9a718e6ee111",
+      "kind": "choice",
+      "source": "Đề số 3 + 4 LSĐ cô Phương Anh.docx",
+      "sourceQuestion": 35,
+      "fields": [
+        "options"
+      ],
+      "before": {
+        "options": [
+          "Xóa bỏ quan liêu bao cáp trong giá và lương",
+          "Chuyển đổi cơ cấu kinh tế",
+          "Đưa nông nghiệp lên mặt trận hàng đầu",
+          "Cái cách trong công nghiệp nhẹ"
+        ]
+      },
+      "after": {
+        "options": [
+          "Xóa bỏ quan liêu, bao cấp trong giá và lương",
+          "Chuyển đổi cơ cấu kinh tế",
+          "Đưa nông nghiệp lên mặt trận hàng đầu",
+          "Cải cách trong công nghiệp nhẹ"
+        ]
+      }
+    },
+    {
+      "id": "5191f4502fd8",
+      "kind": "choice",
+      "source": "on-tap-lich-su-dang-cuoi-ki-de-thi-tham-khao.pdf",
+      "sourceQuestion": 12,
+      "fields": [
+        "question",
+        "references"
+      ],
+      "before": {
+        "question": "Cách diễn đạt nào là đúng về mục tiêu phấn đấu của Việt Nam hiện nay?",
+        "references": []
+      },
+      "after": {
+        "question": "Theo Cương lĩnh bổ sung, phát triển năm 2011, cách diễn đạt nào đúng về mục tiêu của xã hội xã hội chủ nghĩa mà nhân dân ta xây dựng?",
+        "references": [
+          [
+            "Những bổ sung, phát triển của Cương lĩnh 2011",
+            "https://tulieuvankien.dangcongsan.vn/van-kien-tu-lieu-ve-dang/gioi-thieu-van-kien-dang/nhung-bo-sung-phat-trien-chu-yeu-ve-cuong-linh-xay-dung-dat-nuoc-trong-thoi-ky-qua-do-len-chu-nghia-xa-hoi-954"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "a22bd2b864f9",
+      "kind": "choice",
+      "source": "on-tap-lich-su-dang-cuoi-ki-de-thi-tham-khao.pdf",
+      "sourceQuestion": 40,
+      "fields": [
+        "question",
+        "references"
+      ],
+      "before": {
+        "question": "Nòng cốt để phát triển nền kinh tế Việt Nam độc lập, tự chủ hiện nay là các thành phần kinh tế:",
+        "references": []
+      },
+      "after": {
+        "question": "Theo Nghị quyết Trung ương 5 khóa XII (2017) về phát triển kinh tế tư nhân, những thành phần kinh tế nào là nòng cốt xây dựng nền kinh tế độc lập, tự chủ?",
+        "references": [
+          [
+            "Nghị quyết 10-NQ/TW ngày 3/6/2017",
+            "https://baochinhphu.vn/nghi-quyet-trung-uong-5-ve-phat-trien-kinh-te-tu-nhan-102222246.htm"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "0d8606e6e9a5",
+      "kind": "choice",
+      "source": "LICH SU ĐANG.pdf",
+      "sourceQuestion": 1,
+      "fields": [
+        "options"
+      ],
+      "before": {
+        "options": [
+          "Cao Bằng, Bắc Cạn, Lạng Sơn, Tuyên Quang",
+          "Bắc Giang, Hải Dương, Bắc Pó, Lạng Sơn",
+          "Hải Dương, Bắc Giang, Hà Tỉnh, Quảng Nam",
+          "Cao Bằng, Bắc Cạn, Thái Nguyên, Yến Bái"
+        ]
+      },
+      "after": {
+        "options": [
+          "Cao Bằng, Bắc Cạn, Lạng Sơn, Tuyên Quang",
+          "Bắc Giang, Hải Dương, Bắc Pó, Lạng Sơn",
+          "Hải Dương, Bắc Giang, Hà Tĩnh, Quảng Nam",
+          "Cao Bằng, Bắc Cạn, Thái Nguyên, Yến Bái"
+        ]
+      }
+    },
+    {
+      "id": "6ddf0248afb3",
+      "kind": "choice",
+      "source": "LICH SU ĐANG.pdf",
+      "sourceQuestion": 3,
+      "fields": [
+        "options"
+      ],
+      "before": {
+        "options": [
+          "Vua Hàm Nghi",
+          "Tôn Thất Thuyết",
+          "Phan ĐÌnh Phùng",
+          "Hoàng Hoa Thám"
+        ]
+      },
+      "after": {
+        "options": [
+          "Vua Hàm Nghi",
+          "Tôn Thất Thuyết",
+          "Phan Đình Phùng",
+          "Hoàng Hoa Thám"
+        ]
+      }
+    },
+    {
+      "id": "0315ab3f6351",
+      "kind": "choice",
+      "source": "LICH SU ĐANG.pdf",
+      "sourceQuestion": 24,
+      "fields": [
+        "options"
+      ],
+      "before": {
+        "options": [
+          "Chính cương vắn tắt, sách lược vắn tắt (2/1930)",
+          "Luận cương chính trị tháng 10/1930",
+          "Chỉ thị thành lập hội phản đề đồng minh (18/11/1930)",
+          "Chung quanh vấn đề chính sách mới của Đảng (10/1936)"
+        ]
+      },
+      "after": {
+        "options": [
+          "Chính cương vắn tắt, sách lược vắn tắt (2/1930)",
+          "Luận cương chính trị tháng 10/1930",
+          "Chỉ thị thành lập Hội Phản đế đồng minh (18/11/1930)",
+          "Chung quanh vấn đề chiến sách mới của Đảng (10/1936)"
+        ]
+      }
+    },
+    {
+      "id": "ecfb9a7ac4da",
+      "kind": "choice",
+      "source": "ĐỀ ÔN LỊCH SỬ ĐẢNG.pdf",
+      "sourceQuestion": 18,
+      "fields": [
+        "question"
+      ],
+      "before": {
+        "question": "Nghị quyết nào ra đời đã chuyển cách mạng miền Nam từ thế giữ gìn lực lượng sang thế tiến công trong cuộc kháng chiến chống Mỹ ( giai đoạn 1954- 1965)."
+      },
+      "after": {
+        "question": "Nghị quyết nào mở đường cho phong trào Đồng Khởi, góp phần đưa cách mạng miền Nam từ thế giữ gìn lực lượng sang thế tiến công?"
+      }
+    },
+    {
+      "id": "d3d2671ee7aa",
+      "kind": "card",
+      "source": "ÔN TẬP LỊCH SỬ ĐẢNG.docx",
+      "sourceQuestion": 26,
+      "fields": [
+        "question",
+        "textAnswer",
+        "explanation"
+      ],
+      "before": {
+        "question": "Hiện nay, nền kinh tế thị trường hướng XHCN VN có nhiều thành phần kinh tế, trong đó thành phần kinh tế nào được xác định giữ vai trò là động lực quan trọng của nền kinh tế?",
+        "textAnswer": "Kinh tế tư nhân. Theo Nghị quyết 68-NQ/TW năm 2025: một động lực quan trọng nhất.",
+        "explanation": "Giữ cách diễn đạt cũ nếu đề hỏi Nghị quyết năm 2017; cập nhật khi đề hỏi hiện nay."
+      },
+      "after": {
+        "question": "Theo Nghị quyết 68-NQ/TW ngày 4/5/2025, kinh tế tư nhân có vai trò gì trong nền kinh tế quốc gia?",
+        "textAnswer": "Một động lực quan trọng nhất của nền kinh tế quốc gia.",
+        "explanation": "Mốc 2025 dùng cụm “một động lực quan trọng nhất”. Khi câu hỏi chỉ rõ Nghị quyết Trung ương 5 khóa XII năm 2017, đáp án là “một động lực quan trọng”."
+      }
+    },
+    {
+      "id": "0250affc2253",
+      "kind": "card",
+      "source": "ÔN TẬP LỊCH SỬ ĐẢNG.docx",
+      "sourceQuestion": 43,
+      "fields": [
+        "question",
+        "textAnswer",
+        "explanation"
+      ],
+      "before": {
+        "question": "Đại hội nào của Đảng chủ trương “Hội nhập quốc tế”?",
+        "textAnswer": "Đại hội XI (2011) Hội nhập KTQT (ĐH 9/2001)",
+        "explanation": "Đại hội XI (2011) Hội nhập KTQT (ĐH 9/2001)"
+      },
+      "after": {
+        "question": "Đại hội nào của Đảng đề ra chủ trương chủ động và tích cực hội nhập quốc tế?",
+        "textAnswer": "Đại hội XI (2011).",
+        "explanation": "Phân biệt: Đại hội IX (2001) chủ trương chủ động hội nhập kinh tế quốc tế; Đại hội XI (2011) mở rộng sang chủ động và tích cực hội nhập quốc tế."
+      }
+    },
+    {
+      "id": "a5257d139a8a",
+      "kind": "card",
+      "source": "ÔN TẬP LỊCH SỬ ĐẢNG.docx",
+      "sourceQuestion": 61,
+      "fields": [
+        "textAnswer",
+        "explanation",
+        "references"
+      ],
+      "before": {
+        "textAnswer": "Vai trò lãnh đạo Cách mạng",
+        "explanation": "Vai trò lãnh đạo Cách mạng",
+        "references": []
+      },
+      "after": {
+        "textAnswer": "Vị trí của hai nhiệm vụ dân tộc và dân chủ; chủ trương tập hợp lực lượng cách mạng.",
+        "explanation": "Cương lĩnh đầu tiên đặt nhiệm vụ giải phóng dân tộc lên hàng đầu và chủ trương đoàn kết rộng rãi. Luận cương tháng 10/1930 nặng về đấu tranh giai cấp, cách mạng ruộng đất và đánh giá chưa đầy đủ các lực lượng ngoài công, nông. Cả hai đều xác định vai trò lãnh đạo của giai cấp công nhân thông qua Đảng.",
+        "references": [
+          [
+            "Đường lối cách mạng giải phóng dân tộc 1930–1945",
+            "https://baochinhphu.vn/su-hinh-thanh-phat-trien-hoan-thien-duong-loi-chien-luoc-cach-mang-giai-phong-dan-toc-cua-dang-thoi-ky-1930-1945-102299495.htm"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "b5991cf370f7",
+      "kind": "card",
+      "source": "ÔN TẬP LỊCH SỬ ĐẢNG.docx",
+      "sourceQuestion": 82,
+      "fields": [
+        "question",
+        "textAnswer",
+        "explanation"
+      ],
+      "before": {
+        "question": "Khi rút vào hoạt động bí mật 11/1945, Đảng đã lấy tên gì?",
+        "textAnswer": "Hội Nghiên cứu chủ nghĩa Mác ở Đông Dương là tổ chức công khai; Đảng hoạt động bí mật.",
+        "explanation": "Tên Đảng Lao động Việt Nam được sử dụng từ Đại hội II năm 1951."
+      },
+      "after": {
+        "question": "Khi Đảng rút vào hoạt động bí mật tháng 11/1945, tổ chức công khai nào được duy trì để tuyên truyền chủ nghĩa Mác?",
+        "textAnswer": "Hội Nghiên cứu chủ nghĩa Mác ở Đông Dương.",
+        "explanation": "Đây là tổ chức hoạt động công khai; Đảng vẫn tồn tại và lãnh đạo bí mật. Không phải Đảng đổi tên thành Hội."
+      }
+    },
+    {
+      "id": "e130cb30aa00",
+      "kind": "card",
+      "source": "ÔN TẬP LỊCH SỬ ĐẢNG.docx",
+      "sourceQuestion": 107,
+      "fields": [
+        "question"
+      ],
+      "before": {
+        "question": "Giai cấp nào bị áp bức nhiều nhất?"
+      },
+      "after": {
+        "question": "Trong xã hội Việt Nam thuộc địa, giai cấp chiếm số đông và bị thực dân, phong kiến bóc lột nặng nề là giai cấp nào?"
+      }
+    },
+    {
+      "id": "4eb65685dca2",
+      "kind": "card",
+      "source": "ÔN TẬP LỊCH SỬ ĐẢNG.docx",
+      "sourceQuestion": 123,
+      "fields": [
+        "question",
+        "references"
+      ],
+      "before": {
+        "question": "Chính cương xác định đối tượng Cách mạng là ai?",
+        "references": [
+          [
+            "Chính cương Đảng Lao động Việt Nam",
+            "https://tulieuvankien.dangcongsan.vn/ban-chap-hanh-trung-uong-dang/dai-hoi-dang/lan-thu-ii/chinh-cuong-dang-lao-dong-viet-nam-1448"
+          ]
+        ]
+      },
+      "after": {
+        "question": "Theo Chính cương Đảng Lao động Việt Nam (1951), đối tượng của cách mạng Việt Nam là gì?",
+        "references": [
+          [
+            "Chính cương Đảng Lao động Việt Nam (1951)",
+            "https://tulieuvankien.dangcongsan.vn/ban-chap-hanh-trung-uong-dang/dai-hoi-dang/lan-thu-ii/chinh-cuong-dang-lao-dong-viet-nam-1448"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "54a074befc85",
+      "kind": "card",
+      "source": "ÔN TẬP LỊCH SỬ ĐẢNG.docx",
+      "sourceQuestion": 124,
+      "fields": [
+        "question",
+        "references"
+      ],
+      "before": {
+        "question": "Nhiệm vụ của Cách mạng quan trọng nhất là gì?",
+        "references": []
+      },
+      "after": {
+        "question": "Theo Chính cương Đảng Lao động Việt Nam (1951), nhiệm vụ chính trước mắt của cách mạng là gì?",
+        "references": [
+          [
+            "Chính cương Đảng Lao động Việt Nam (1951)",
+            "https://tulieuvankien.dangcongsan.vn/ban-chap-hanh-trung-uong-dang/dai-hoi-dang/lan-thu-ii/chinh-cuong-dang-lao-dong-viet-nam-1448"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "998620c1e24f",
+      "kind": "card",
+      "source": "ÔN TẬP LỊCH SỬ ĐẢNG.docx",
+      "sourceQuestion": 125,
+      "fields": [
+        "question",
+        "references"
+      ],
+      "before": {
+        "question": "Động lực chính của Cách mạng?",
+        "references": [
+          [
+            "Chính cương Đảng Lao động Việt Nam",
+            "https://tulieuvankien.dangcongsan.vn/ban-chap-hanh-trung-uong-dang/dai-hoi-dang/lan-thu-ii/chinh-cuong-dang-lao-dong-viet-nam-1448"
+          ]
+        ]
+      },
+      "after": {
+        "question": "Theo Chính cương Đảng Lao động Việt Nam (1951), động lực và nền tảng của cách mạng gồm những lực lượng nào?",
+        "references": [
+          [
+            "Chính cương Đảng Lao động Việt Nam (1951)",
+            "https://tulieuvankien.dangcongsan.vn/ban-chap-hanh-trung-uong-dang/dai-hoi-dang/lan-thu-ii/chinh-cuong-dang-lao-dong-viet-nam-1448"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "b81b2671b99d",
+      "kind": "card",
+      "source": "ÔN TẬP LỊCH SỬ ĐẢNG.docx",
+      "sourceQuestion": 126,
+      "fields": [
+        "question",
+        "references"
+      ],
+      "before": {
+        "question": "Chính sách của Đảng gồm có bao nhiêu chính sách?",
+        "references": []
+      },
+      "after": {
+        "question": "Chính cương Đảng Lao động Việt Nam (1951) nêu bao nhiêu chính sách lớn?",
+        "references": [
+          [
+            "Chính cương Đảng Lao động Việt Nam (1951)",
+            "https://tulieuvankien.dangcongsan.vn/ban-chap-hanh-trung-uong-dang/dai-hoi-dang/lan-thu-ii/chinh-cuong-dang-lao-dong-viet-nam-1448"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "53745e30d40d",
+      "kind": "card",
+      "source": "ÔN TẬP LỊCH SỬ ĐẢNG.docx",
+      "sourceQuestion": 127,
+      "fields": [
+        "question",
+        "textAnswer",
+        "explanation",
+        "references"
+      ],
+      "before": {
+        "question": "15 chính sách của Đảng có ý nghĩa gì?",
+        "textAnswer": "Nhằm đặt cơ sở kiến thiết quốc gia, tạo tiền đề để tiến lên CNXH",
+        "explanation": "Nhằm đặt cơ sở kiến thiết quốc gia, tạo tiền đề để tiến lên CNXH",
+        "references": []
+      },
+      "after": {
+        "question": "15 chính sách trong Chính cương Đảng Lao động Việt Nam (1951) nhằm mục đích gì?",
+        "textAnswer": "Đẩy mạnh kháng chiến đến thắng lợi và đặt cơ sở kiến thiết quốc gia.",
+        "explanation": "Đẩy mạnh kháng chiến đến thắng lợi và đặt cơ sở kiến thiết quốc gia.",
+        "references": [
+          [
+            "Chính cương Đảng Lao động Việt Nam (1951)",
+            "https://tulieuvankien.dangcongsan.vn/ban-chap-hanh-trung-uong-dang/dai-hoi-dang/lan-thu-ii/chinh-cuong-dang-lao-dong-viet-nam-1448"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ccdb39dd739a",
+      "kind": "card",
+      "source": "ÔN TẬP LỊCH SỬ ĐẢNG.docx",
+      "sourceQuestion": 128,
+      "fields": [
+        "question",
+        "textAnswer",
+        "explanation"
+      ],
+      "before": {
+        "question": "Người đại diện kí hiệp định Giơ-ne-vơ?",
+        "textAnswer": "Tạ Quang Bửu – dấu ấn ngoại giao",
+        "explanation": "Tạ Quang Bửu – dấu ấn ngoại giao"
+      },
+      "after": {
+        "question": "Ai thay mặt Tổng Tư lệnh Quân đội nhân dân Việt Nam ký Hiệp định đình chỉ chiến sự ở Việt Nam tại Giơ-ne-vơ ngày 20/7/1954?",
+        "textAnswer": "Tạ Quang Bửu.",
+        "explanation": "Phân biệt Hiệp định đình chỉ chiến sự ở Việt Nam ký ngày 20/7 với Tuyên bố cuối cùng của Hội nghị Giơ-ne-vơ ngày 21/7/1954."
+      }
+    },
+    {
+      "id": "2ee459b3b9d7",
+      "kind": "card",
+      "source": "ÔN TẬP LỊCH SỬ ĐẢNG.docx",
+      "sourceQuestion": 138,
+      "fields": [
+        "question",
+        "textAnswer",
+        "explanation"
+      ],
+      "before": {
+        "question": "Ý nghĩa của Đại hội VI?",
+        "textAnswer": "Lần đầu tiên nâng vấn đề xã hội lên tầm chính sách",
+        "explanation": "Lần đầu tiên nâng vấn đề xã hội lên tầm chính sách"
+      },
+      "after": {
+        "question": "Đại hội VI (1986) lần đầu tiên nâng các vấn đề xã hội lên tầm nào?",
+        "textAnswer": "Chính sách xã hội.",
+        "explanation": "Đại hội VI khởi xướng đường lối đổi mới toàn diện; về lĩnh vực xã hội, lần đầu tiên nâng các vấn đề xã hội lên tầm chính sách xã hội."
+      }
+    },
+    {
+      "id": "6dfbca74bc73",
+      "kind": "card",
+      "source": "ÔN TẬP LỊCH SỬ ĐẢNG.docx",
+      "sourceQuestion": 144,
+      "fields": [
+        "question",
+        "textAnswer",
+        "explanation",
+        "references"
+      ],
+      "before": {
+        "question": "Ý nghĩa của Đại hội VII?",
+        "textAnswer": "Lần đầu tiên nêu lên đặc trưng của nền văn hóa VN là tiên tiến, đậm đà bản sắc dân tộc",
+        "explanation": "Lần đầu tiên nêu lên đặc trưng của nền văn hóa VN là tiên tiến, đậm đà bản sắc dân tộc",
+        "references": []
+      },
+      "after": {
+        "question": "Cương lĩnh 1991, được Đại hội VII thông qua, xác định đặc trưng của nền văn hóa Việt Nam là gì?",
+        "textAnswer": "Tiên tiến, đậm đà bản sắc dân tộc.",
+        "explanation": "Tiên tiến, đậm đà bản sắc dân tộc.",
+        "references": [
+          [
+            "Các Cương lĩnh của Đảng",
+            "https://hvcsnd.bocongan.gov.vn/cac-cuong-linh-cua-dang-cong-san-viet-nam-9507"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "da981418cb2b",
+      "kind": "card",
+      "source": "ÔN TẬP LỊCH SỬ ĐẢNG.docx",
+      "sourceQuestion": 149,
+      "fields": [
+        "question"
+      ],
+      "before": {
+        "question": "Bài học quan trọng là bài học gì?"
+      },
+      "after": {
+        "question": "Trong các bài học đổi mới được Đại hội VIII (1996) tổng kết, bài học về quan hệ giữa đổi mới kinh tế và đổi mới chính trị là gì?"
+      }
+    },
+    {
+      "id": "563a990e33e6",
+      "kind": "card",
+      "source": "ÔN TẬP LỊCH SỬ ĐẢNG.docx",
+      "sourceQuestion": 152,
+      "fields": [
+        "question",
+        "textAnswer",
+        "explanation",
+        "references"
+      ],
+      "before": {
+        "question": "Đại hội IX lần đầu tiên đưa ra mô hình gì?",
+        "textAnswer": "Mô hình kinh tế tổng quát",
+        "explanation": "Mô hình kinh tế tổng quát",
+        "references": []
+      },
+      "after": {
+        "question": "Đại hội IX (2001) xác định mô hình kinh tế tổng quát của Việt Nam trong thời kỳ quá độ lên chủ nghĩa xã hội là gì?",
+        "textAnswer": "Kinh tế thị trường định hướng xã hội chủ nghĩa.",
+        "explanation": "Đại hội IX xác định đây là mô hình kinh tế tổng quát trong thời kỳ quá độ lên chủ nghĩa xã hội.",
+        "references": [
+          [
+            "Đại hội đại biểu toàn quốc lần thứ IX",
+            "https://tulieuvankien.dangcongsan.vn/ban-chap-hanh-trung-uong-dang/dai-hoi-dang/lan-thu-ix/dai-hoi-dai-bieu-toan-quoc-lan-thu-ix-cua-dang-11"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ba12d79bcb20",
+      "kind": "card",
+      "source": "ÔN TẬP LỊCH SỬ ĐẢNG.docx",
+      "sourceQuestion": 154,
+      "fields": [
+        "question",
+        "textAnswer",
+        "explanation",
+        "references"
+      ],
+      "before": {
+        "question": "Nền kinh tế thị trường tồn tại 4 hình thức phân phối nào?",
+        "textAnswer": "Chủ yếu theo lao động và hiệu quả kinh tế; đồng thời theo đóng góp vốn, nguồn lực khác và qua phúc lợi xã hội.",
+        "explanation": "Số nhóm phụ thuộc cách tách ý; không nên học cứng con số 4.",
+        "references": [
+          [
+            "Đại hội đại biểu toàn quốc lần thứ IX",
+            "https://tulieuvankien.dangcongsan.vn/ban-chap-hanh-trung-uong-dang/dai-hoi-dang/lan-thu-ix/dai-hoi-dai-bieu-toan-quoc-lan-thu-ix-cua-dang-11"
+          ]
+        ]
+      },
+      "after": {
+        "question": "Theo Cương lĩnh 2011, chế độ phân phối trong nền kinh tế thị trường định hướng xã hội chủ nghĩa được thực hiện như thế nào?",
+        "textAnswer": "Chủ yếu theo kết quả lao động, hiệu quả kinh tế; đồng thời theo mức đóng góp vốn cùng các nguồn lực khác và qua hệ thống an sinh xã hội, phúc lợi xã hội.",
+        "explanation": "Học nội dung các hình thức phân phối; không cố định số nhóm theo cách tách ý.",
+        "references": [
+          [
+            "Những bổ sung, phát triển của Cương lĩnh 2011",
+            "https://tulieuvankien.dangcongsan.vn/van-kien-tu-lieu-ve-dang/gioi-thieu-van-kien-dang/nhung-bo-sung-phat-trien-chu-yeu-ve-cuong-linh-xay-dung-dat-nuoc-trong-thoi-ky-qua-do-len-chu-nghia-xa-hoi-954"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "3817b332fdc3",
+      "kind": "card",
+      "source": "ÔN TẬP LỊCH SỬ ĐẢNG.docx",
+      "sourceQuestion": 163,
+      "fields": [
+        "question",
+        "textAnswer",
+        "explanation",
+        "references"
+      ],
+      "before": {
+        "question": "So sánh Cương lĩnh 1991 và Cương lĩnh 2011?",
+        "textAnswer": "- Cương lĩnh 1991: Cơ sở kinh tế, phồn vinh - Cương lĩnh 2011: Nền tảng kinh tế, hạnh phúc",
+        "explanation": "- Cương lĩnh 1991: Cơ sở kinh tế, phồn vinh - Cương lĩnh 2011: Nền tảng kinh tế, hạnh phúc",
+        "references": []
+      },
+      "after": {
+        "question": "So sánh từ khóa về mục tiêu khi kết thúc thời kỳ quá độ trong Cương lĩnh 1991 và Cương lĩnh 2011?",
+        "textAnswer": "1991: những cơ sở kinh tế; nước xã hội chủ nghĩa phồn vinh. 2011: nền tảng kinh tế; nước xã hội chủ nghĩa ngày càng phồn vinh, hạnh phúc.",
+        "explanation": "Cương lĩnh 2011 bổ sung, phát triển Cương lĩnh 1991. Các từ khóa này chỉ so sánh mục tiêu khi kết thúc thời kỳ quá độ, không phải toàn bộ nội dung hai Cương lĩnh.",
+        "references": [
+          [
+            "Các Cương lĩnh của Đảng",
+            "https://hvcsnd.bocongan.gov.vn/cac-cuong-linh-cua-dang-cong-san-viet-nam-9507"
+          ],
+          [
+            "Báo cáo tổng kết 40 năm đổi mới (2026)",
+            "https://dangbo.mae.gov.vn/Uploads/ajaxUpload/8d77cfd1-a778-4614-831b-49e45361304dbao-cao-tong-ket-40-nam.pdf"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "c371effda7d2",
+      "kind": "card",
+      "source": "ÔN TẬP LỊCH SỬ ĐẢNG.docx",
+      "sourceQuestion": 170,
+      "fields": [
+        "references"
+      ],
+      "before": {
+        "references": []
+      },
+      "after": {
+        "references": [
+          [
+            "Nghị quyết 10-NQ/TW ngày 3/6/2017",
+            "https://baochinhphu.vn/nghi-quyet-trung-uong-5-ve-phat-trien-kinh-te-tu-nhan-102222246.htm"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "d733355cafb7",
+      "kind": "card",
+      "source": "ÔN TẬP LỊCH SỬ ĐẢNG.docx",
+      "sourceQuestion": 171,
+      "fields": [
+        "question"
+      ],
+      "before": {
+        "question": "Đại hội XIII có ý nghĩa gì?"
+      },
+      "after": {
+        "question": "Về cách trình bày đường lối, điểm mới của Đại hội XIII (2021) đối với hệ quan điểm chỉ đạo là gì?"
+      }
+    },
+    {
+      "id": "50c5d3c3245f",
+      "kind": "card",
+      "source": "ÔN TẬP LỊCH SỬ ĐẢNG.docx",
+      "sourceQuestion": 177,
+      "fields": [
+        "question"
+      ],
+      "before": {
+        "question": "Tác phẩm nào được xem như văn kiện lý luận?"
+      },
+      "after": {
+        "question": "Tác phẩm nào của Nguyễn Văn Cừ năm 1939 được coi là văn kiện lý luận quan trọng về xây dựng Đảng?"
+      }
+    },
+    {
+      "id": "5c4615c48d00",
+      "kind": "card",
+      "source": "Cập nhật Đại hội XIV năm 2026",
+      "sourceQuestion": null,
+      "fields": [
+        "question",
+        "textAnswer",
+        "explanation",
+        "references"
+      ],
+      "before": {
+        "question": "Đại hội mới nhất trong phạm vi kiểm tra",
+        "textAnswer": "XIV; nhiệm kỳ 2026-2031.",
+        "explanation": "XIV; nhiệm kỳ 2026-2031.",
+        "references": [
+          [
+            "Toàn văn Nghị quyết Đại hội XIV",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ]
+        ]
+      },
+      "after": {
+        "question": "Đại hội đại biểu toàn quốc nào của Đảng diễn ra tháng 1/2026?",
+        "textAnswer": "Đại hội XIV.",
+        "explanation": "Đại hội XIV diễn ra từ ngày 19 đến 23/1/2026 tại Hà Nội.",
+        "references": [
+          [
+            "Nghị quyết Đại hội XIV (2026)",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "3baa165abbc0",
+      "kind": "card",
+      "source": "Cập nhật Đại hội XIV năm 2026",
+      "sourceQuestion": null,
+      "fields": [
+        "question",
+        "references"
+      ],
+      "before": {
+        "question": "Thời gian Đại hội XIV",
+        "references": [
+          [
+            "Toàn văn Nghị quyết Đại hội XIV",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ],
+          [
+            "Diễn văn khai mạc Đại hội XIV",
+            "https://tulieuvankien.dangcongsan.vn/bo-chinh-tri-ban-bi-thu-ban-chap-hanh-trung-uong/dai-hoi-dang/lan-thu-xiv/dien-van-khai-mac-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang.html"
+          ]
+        ]
+      },
+      "after": {
+        "question": "Đại hội XIV diễn ra vào thời gian nào?",
+        "references": [
+          [
+            "Toàn văn Nghị quyết Đại hội XIV",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ],
+          [
+            "Diễn văn khai mạc Đại hội XIV",
+            "https://tulieuvankien.dangcongsan.vn/bo-chinh-tri-ban-bi-thu-ban-chap-hanh-trung-uong/dai-hoi-dang/lan-thu-xiv/dien-van-khai-mac-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang.html"
+          ],
+          [
+            "Nghị quyết Đại hội XIV (2026)",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "4dd1647b8522",
+      "kind": "card",
+      "source": "Cập nhật Đại hội XIV năm 2026",
+      "sourceQuestion": null,
+      "fields": [
+        "question"
+      ],
+      "before": {
+        "question": "Địa điểm"
+      },
+      "after": {
+        "question": "Đại hội XIV được tổ chức ở đâu?"
+      }
+    },
+    {
+      "id": "76b5425dbb57",
+      "kind": "card",
+      "source": "Cập nhật Đại hội XIV năm 2026",
+      "sourceQuestion": null,
+      "fields": [
+        "question"
+      ],
+      "before": {
+        "question": "Số đại biểu"
+      },
+      "after": {
+        "question": "Đại hội XIV có bao nhiêu đại biểu tham dự?"
+      }
+    },
+    {
+      "id": "c04022a24118",
+      "kind": "card",
+      "source": "Cập nhật Đại hội XIV năm 2026",
+      "sourceQuestion": null,
+      "fields": [
+        "question"
+      ],
+      "before": {
+        "question": "Phương châm"
+      },
+      "after": {
+        "question": "Phương châm của Đại hội XIV là gì?"
+      }
+    },
+    {
+      "id": "95563b7420f9",
+      "kind": "card",
+      "source": "Cập nhật Đại hội XIV năm 2026",
+      "sourceQuestion": null,
+      "fields": [
+        "question"
+      ],
+      "before": {
+        "question": "Tổng Bí thư khóa XIV"
+      },
+      "after": {
+        "question": "Ai được bầu làm Tổng Bí thư Ban Chấp hành Trung ương Đảng khóa XIV tại Hội nghị lần thứ nhất ngày 23/1/2026?"
+      }
+    },
+    {
+      "id": "46c5880d9cd8",
+      "kind": "card",
+      "source": "Cập nhật Đại hội XIV năm 2026",
+      "sourceQuestion": null,
+      "fields": [
+        "question",
+        "references"
+      ],
+      "before": {
+        "question": "Trung ương khóa XIV",
+        "references": [
+          [
+            "Diễn văn bế mạc Đại hội XIV",
+            "https://cms.baochinhphu.vn/dien-van-cua-tong-bi-thu-to-lam-tai-phien-be-mac-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-cong-san-viet-nam-10226012316543689.htm"
+          ]
+        ]
+      },
+      "after": {
+        "question": "Ban Chấp hành Trung ương Đảng khóa XIV được Đại hội bầu gồm bao nhiêu ủy viên?",
+        "references": [
+          [
+            "Diễn văn bế mạc Đại hội XIV",
+            "https://cms.baochinhphu.vn/dien-van-cua-tong-bi-thu-to-lam-tai-phien-be-mac-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-cong-san-viet-nam-10226012316543689.htm"
+          ],
+          [
+            "Nghị quyết Đại hội XIV (2026)",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "51e3a30b3627",
+      "kind": "card",
+      "source": "Cập nhật Đại hội XIV năm 2026",
+      "sourceQuestion": null,
+      "fields": [
+        "question",
+        "references"
+      ],
+      "before": {
+        "question": "Tổng kết đổi mới",
+        "references": [
+          [
+            "Toàn văn Nghị quyết Đại hội XIV",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ]
+        ]
+      },
+      "after": {
+        "question": "Đại hội XIV tổng kết bao nhiêu năm thực hiện công cuộc đổi mới?",
+        "references": [
+          [
+            "Toàn văn Nghị quyết Đại hội XIV",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ],
+          [
+            "Nghị quyết Đại hội XIV (2026)",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "0df0fa4d8537",
+      "kind": "card",
+      "source": "Cập nhật Đại hội XIV năm 2026",
+      "sourceQuestion": null,
+      "fields": [
+        "question",
+        "references"
+      ],
+      "before": {
+        "question": "Mục tiêu 2030",
+        "references": [
+          [
+            "Toàn văn Nghị quyết Đại hội XIV",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ]
+        ]
+      },
+      "after": {
+        "question": "Theo Nghị quyết Đại hội XIV, mục tiêu phát triển của Việt Nam đến năm 2030 là gì?",
+        "references": [
+          [
+            "Toàn văn Nghị quyết Đại hội XIV",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ],
+          [
+            "Nghị quyết Đại hội XIV (2026)",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "e042b97ca95c",
+      "kind": "card",
+      "source": "Cập nhật Đại hội XIV năm 2026",
+      "sourceQuestion": null,
+      "fields": [
+        "question",
+        "references"
+      ],
+      "before": {
+        "question": "Tầm nhìn 2045",
+        "references": [
+          [
+            "Toàn văn Nghị quyết Đại hội XIV",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ]
+        ]
+      },
+      "after": {
+        "question": "Theo Nghị quyết Đại hội XIV, tầm nhìn phát triển của Việt Nam đến năm 2045 là gì?",
+        "references": [
+          [
+            "Toàn văn Nghị quyết Đại hội XIV",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ],
+          [
+            "Nghị quyết Đại hội XIV (2026)",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "f7b2c01241c5",
+      "kind": "card",
+      "source": "Cập nhật Đại hội XIV năm 2026",
+      "sourceQuestion": null,
+      "fields": [
+        "question",
+        "references"
+      ],
+      "before": {
+        "question": "Tăng trưởng GDP 2026-2030",
+        "references": [
+          [
+            "Toàn văn Nghị quyết Đại hội XIV",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ]
+        ]
+      },
+      "after": {
+        "question": "Nghị quyết Đại hội XIV đặt mục tiêu tăng trưởng GDP bình quân giai đoạn 2026–2030 ở mức nào?",
+        "references": [
+          [
+            "Toàn văn Nghị quyết Đại hội XIV",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ],
+          [
+            "Nghị quyết Đại hội XIV (2026)",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "7e39c962036a",
+      "kind": "card",
+      "source": "Cập nhật Đại hội XIV năm 2026",
+      "sourceQuestion": null,
+      "fields": [
+        "question",
+        "references"
+      ],
+      "before": {
+        "question": "GDP bình quân đầu người năm 2030",
+        "references": [
+          [
+            "Toàn văn Nghị quyết Đại hội XIV",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ]
+        ]
+      },
+      "after": {
+        "question": "Nghị quyết Đại hội XIV đặt mục tiêu GDP bình quân đầu người đến năm 2030 ở mức nào?",
+        "references": [
+          [
+            "Toàn văn Nghị quyết Đại hội XIV",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ],
+          [
+            "Nghị quyết Đại hội XIV (2026)",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "2f1ab9ce25f2",
+      "kind": "card",
+      "source": "Cập nhật Đại hội XIV năm 2026",
+      "sourceQuestion": null,
+      "fields": [
+        "question",
+        "references"
+      ],
+      "before": {
+        "question": "Kinh tế số năm 2030",
+        "references": [
+          [
+            "Toàn văn Nghị quyết Đại hội XIV",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ]
+        ]
+      },
+      "after": {
+        "question": "Nghị quyết Đại hội XIV đặt mục tiêu tỉ trọng kinh tế số đến năm 2030 ở mức nào?",
+        "references": [
+          [
+            "Toàn văn Nghị quyết Đại hội XIV",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ],
+          [
+            "Nghị quyết Đại hội XIV (2026)",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cef1bcd39199",
+      "kind": "card",
+      "source": "Cập nhật Đại hội XIV năm 2026",
+      "sourceQuestion": null,
+      "fields": [
+        "question",
+        "references"
+      ],
+      "before": {
+        "question": "Ba đột phá chiến lược",
+        "references": [
+          [
+            "Toàn văn Nghị quyết Đại hội XIV",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ]
+        ]
+      },
+      "after": {
+        "question": "Ba đột phá chiến lược trong Nghị quyết Đại hội XIV tập trung vào những lĩnh vực nào?",
+        "references": [
+          [
+            "Toàn văn Nghị quyết Đại hội XIV",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ],
+          [
+            "Nghị quyết Đại hội XIV (2026)",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "4a78f1003e8e",
+      "kind": "card",
+      "source": "Cập nhật Đại hội XIV năm 2026",
+      "sourceQuestion": null,
+      "fields": [
+        "question",
+        "textAnswer",
+        "explanation"
+      ],
+      "before": {
+        "question": "Kinh tế tư nhân",
+        "textAnswer": "Một động lực quan trọng nhất; phân biệt với cách diễn đạt “một động lực quan trọng” năm 2017.",
+        "explanation": "Một động lực quan trọng nhất; phân biệt với cách diễn đạt “một động lực quan trọng” năm 2017."
+      },
+      "after": {
+        "question": "Theo Nghị quyết 68-NQ/TW (2025), trước Đại hội XIV, kinh tế tư nhân được xác định là động lực ở mức nào?",
+        "textAnswer": "Một động lực quan trọng nhất của nền kinh tế quốc gia.",
+        "explanation": "Phân biệt với Nghị quyết Trung ương 5 khóa XII (2017): một động lực quan trọng."
+      }
+    },
+    {
+      "id": "3e4e9e639cb2",
+      "kind": "card",
+      "source": "Cập nhật Đại hội XIV năm 2026",
+      "sourceQuestion": null,
+      "fields": [
+        "question",
+        "references"
+      ],
+      "before": {
+        "question": "Kinh tế nhà nước",
+        "references": [
+          [
+            "Toàn văn Nghị quyết Đại hội XIV",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ]
+        ]
+      },
+      "after": {
+        "question": "Nghị quyết Đại hội XIV tiếp tục xác định vai trò của kinh tế nhà nước như thế nào?",
+        "references": [
+          [
+            "Toàn văn Nghị quyết Đại hội XIV",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ],
+          [
+            "Nghị quyết Đại hội XIV (2026)",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "c570f9e5590f",
+      "kind": "card",
+      "source": "Cập nhật Đại hội XIV năm 2026",
+      "sourceQuestion": null,
+      "fields": [
+        "question",
+        "textAnswer",
+        "explanation",
+        "references"
+      ],
+      "before": {
+        "question": "Cương lĩnh và Điều lệ",
+        "textAnswer": "Chưa thay thế bằng Cương lĩnh mới; định hướng nghiên cứu bổ sung, sửa đổi trình Đại hội XV.",
+        "explanation": "Chưa thay thế bằng Cương lĩnh mới; định hướng nghiên cứu bổ sung, sửa đổi trình Đại hội XV.",
+        "references": [
+          [
+            "Toàn văn Nghị quyết Đại hội XIV",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ]
+        ]
+      },
+      "after": {
+        "question": "Đại hội XIV quyết định thế nào về việc bổ sung, sửa đổi Điều lệ Đảng và Cương lĩnh?",
+        "textAnswer": "Không bổ sung, sửa đổi Điều lệ Đảng hiện hành tại Đại hội XIV; nghiên cứu, đề xuất sửa đổi Điều lệ và Cương lĩnh để trình Đại hội XV.",
+        "explanation": "Nghị quyết Đại hội XIV giao Trung ương khóa XIV nghiên cứu, tổng kết ngay từ đầu nhiệm kỳ; việc đề xuất bổ sung, sửa đổi được báo cáo tại Đại hội XV.",
+        "references": [
+          [
+            "Nghị quyết Đại hội XIV (2026)",
+            "https://baochinhphu.vn/toan-van-nghi-quyet-dai-hoi-dai-bieu-toan-quoc-lan-thu-xiv-cua-dang-102260206211344712.htm"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "caf226f24dbe",
+      "kind": "card",
+      "source": "Cập nhật Đại hội XIV năm 2026",
+      "sourceQuestion": null,
+      "fields": [
+        "question",
+        "textAnswer",
+        "explanation"
+      ],
+      "before": {
+        "question": "Đối ngoại đầu năm 2026",
+        "textAnswer": "194 nước; khuôn khổ đối tác toàn diện trở lên với 42 nước. Không dùng số 2022 như hiện tại.",
+        "explanation": "194 nước; khuôn khổ đối tác toàn diện trở lên với 42 nước. Không dùng số 2022 như hiện tại."
+      },
+      "after": {
+        "question": "Theo tổng kết đối ngoại công bố ngày 18/1/2026, Việt Nam có quan hệ ngoại giao với bao nhiêu nước và quan hệ đối tác toàn diện trở lên với bao nhiêu nước?",
+        "textAnswer": "194 nước; 42 nước có khuôn khổ đối tác toàn diện trở lên.",
+        "explanation": "Đây là số liệu công bố ngày 18/1/2026, không phải con số cố định cho mọi thời điểm."
+      }
+    },
+    {
+      "id": "09dc649b3e64",
+      "kind": "card",
+      "source": "Cập nhật Đại hội XIV năm 2026",
+      "sourceQuestion": null,
+      "fields": [
+        "question"
+      ],
+      "before": {
+        "question": "Ấn Độ"
+      },
+      "after": {
+        "question": "Việt Nam và Ấn Độ nâng quan hệ lên đối tác chiến lược toàn diện từ khi nào?"
+      }
+    }
+  ]
+}

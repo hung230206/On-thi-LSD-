@@ -17,6 +17,8 @@ Web ôn tập học phần ML019, cập nhật kiến thức đến Đại hội
 
 Ngân hàng hiện có 300 mục: 130 câu trắc nghiệm và 170 thẻ ghi nhớ. Đề thi thử chỉ lấy câu có đầy đủ bốn phương án; các câu mơ hồ hoặc thiếu lựa chọn không được đưa vào đề thi.
 
+Đáp án được rà soát ngày 13/12/2026, đối chiếu đến Đại hội XIV tháng 1/2026. Câu hỏi về từng văn kiện giữ đúng mốc lịch sử; phân biệt cách diễn đạt năm 2017 với Nghị quyết 68 năm 2025. Xem [nội dung sửa và nguồn đối chiếu](docs/answer-audit-2026-12-13.md), gồm cả thay đổi ở trường đáp án. Mã câu hỏi được giữ nguyên để bảo toàn bài đang lưu và tiến độ.
+
 ## Chạy local
 
 Cần Node.js 18 trở lên. Web không có bước build và không cần cài thư viện để chạy.
@@ -42,6 +44,7 @@ serve.cjs         Máy chủ local
 qa.cjs            Kiểm tra luồng học và thi bằng Playwright
 qa-learning.cjs   Kiểm tra các tính năng học và điều hướng mới
 learning.test.cjs Kiểm tra thống kê, lịch ôn và chuyển dữ liệu cũ
+questions.test.cjs Kiểm tra cấu trúc ngân hàng và các đáp án đã sửa
 ```
 
 Tiến độ được lưu trong `localStorage` của từng trình duyệt, không đồng bộ giữa các thiết bị. Font Google Fonts có phương án thay thế bằng font hệ thống khi không có kết nối mạng.

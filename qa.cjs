@@ -34,6 +34,13 @@ const qa=path.join(__dirname,'qa');fs.mkdirSync(qa,{recursive:true});
  await page.locator('[data-action="home"]').click();await page.locator('[data-action="mixed"]').click();
  const mixed=await page.evaluate(()=>JSON.parse(localStorage.getItem('lsd-study-v1')));
  const totals=await page.evaluate(()=>({n:window.QUESTION_BANK.questions.length,topics:new Set(window.QUESTION_BANK.questions.map(q=>q.topic)).size}));assert.equal(mixed.ids.length,totals.n);assert.equal(new Set(mixed.ids).size,totals.n);assert.equal(totals.topics,9);
+ // Check the visible answer field, including after resuming an existing session.
+ const correctedIndex=mixed.ids.indexOf('a5257d139a8a');assert.ok(correctedIndex>=0);
+ await page.locator(`[data-jump="${correctedIndex}"]`).click();await page.locator('[data-action="reveal"]').click();
+ assert.match(await page.locator('.memory-answer').textContent(),/hai nhiệm vụ dân tộc và dân chủ/);
+ assert.doesNotMatch(await page.locator('.memory-answer').textContent(),/vai trò lãnh đạo/i);
+ await page.reload();await page.locator('[data-action="resume"]').click();
+ assert.match(await page.locator('.memory-answer').textContent(),/hai nhiệm vụ dân tộc và dân chủ/);
  await page.locator('[data-action="home"]').click();await page.locator('[data-action="exam-setup"]').click();await page.locator('[data-action="start-exam"]').click();
  let exam=await page.evaluate(()=>JSON.parse(localStorage.getItem('lsd-study-v1')));
  assert.equal(exam.ids.length,50);assert.equal(new Set(exam.ids).size,50);assert.equal(exam.deadline-exam.startedAt,3000000);assert.equal(await page.locator('.feedback').count(),0);assert.equal(await page.locator('.number-button').count(),50);

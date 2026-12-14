@@ -1,0 +1,1675 @@
+{
+  "date": "2026-12-14",
+  "summary": {
+    "before": 856,
+    "groups": 120,
+    "removed": 154,
+    "after": 702,
+    "convertedRemaining": 138
+  },
+  "aliases": {
+    "e130cb30aa00": "91bd0a2cd977",
+    "5e6b91d75c8b": "91bd0a2cd977",
+    "08dd55b1f75e": "91bd0a2cd977",
+    "4fb49b6013c4": "6fa3e0d42236",
+    "c4e2801ad3ea": "6fa3e0d42236",
+    "1f8a60762b51": "4a77e8694546",
+    "8a84bb5547b8": "7e2d397735fb",
+    "a713d6f8f240": "7e2d397735fb",
+    "0a9bcc060663": "fc310963aa37",
+    "440a69e3d832": "7697d8912cc3",
+    "0c9e1a3d88a7": "5f6592cde5ce",
+    "fac1ef9bc25b": "029c2809a808",
+    "eb24da86124e": "f153ddbc17de",
+    "46ccbf9a7b9c": "437d8233f325",
+    "7ba689ff58a0": "30bdd8c8af58",
+    "5a558a5173d7": "9f1208557163",
+    "e21a1a6fbea8": "9f1208557163",
+    "c5a66abdd5bc": "371ebfb4f6da",
+    "b74cefc61635": "371ebfb4f6da",
+    "ac51a1b6c39a": "371ebfb4f6da",
+    "a01e2621c638": "15441f97edc4",
+    "e73df46358bd": "f247517f5d92",
+    "2d384e57ed3c": "9f24ebc4f82a",
+    "30483452c779": "9f24ebc4f82a",
+    "6760d5c0914f": "7148567b89ac",
+    "1931235b26c2": "429d086c9f5d",
+    "3467c20d69e7": "c5fadc751424",
+    "8658e4f44d30": "f66757fff9bc",
+    "ddf5174f2c65": "f66757fff9bc",
+    "69bb2587fb37": "b6a00ff43df0",
+    "8020ccb09e8c": "6551adee2d6a",
+    "5ad3efb4ea53": "a9737ec307a7",
+    "045cb15660f4": "bb3c85760bf8",
+    "6bbdc51702b4": "363759fb34b3",
+    "2b2f6f8d5e69": "a5257d139a8a",
+    "6fdff22a19a4": "a5257d139a8a",
+    "f07e6c3102b9": "38861e0db3c5",
+    "faae35509468": "38861e0db3c5",
+    "0d8606e6e9a5": "216393f34949",
+    "8226651d7df9": "129252aa537e",
+    "892539e9fb8a": "50c5d3c3245f",
+    "fc7c8348b54b": "3ffda8de2837",
+    "07826824a313": "0315ab3f6351",
+    "c828a5190cbb": "e403cf61152c",
+    "9077f92bba53": "e162edca0325",
+    "b1715e61b2eb": "362d3d5710b8",
+    "fb2a0e89e8c8": "39195ce1f343",
+    "b3de874d1992": "8e4ae45de4c0",
+    "5f6024e3b63a": "39de3b6a5520",
+    "ca96619ac37d": "39de3b6a5520",
+    "913abb9f5c57": "74d59401c211",
+    "97abf86bb0b3": "827840413e46",
+    "cc1148d5e9bb": "827840413e46",
+    "9297fdfd65c8": "f9ff1b104a27",
+    "d133187cd718": "f9ff1b104a27",
+    "9e4aa14916e1": "e3209d00ec15",
+    "64efa7d7e43e": "e3209d00ec15",
+    "d640250e9559": "9773d206bb1f",
+    "e6f7c4ac7bca": "c2b66ab894fa",
+    "cb59efc051fd": "c577f29fc4b1",
+    "84a2b69429fe": "829bdc1ffa35",
+    "031a85820133": "989d81751689",
+    "dc97c86b0ead": "575690b1d0de",
+    "907495b926f5": "ed6c81a17bbd",
+    "89a50db9266f": "57e640a20d13",
+    "e65aab8a7d61": "e02139ebcbff",
+    "6568335b50d6": "7ea1de228ce2",
+    "d818849a90ef": "f05f8b8e5bdd",
+    "f831ef0b7180": "1f2a4e2b8380",
+    "1b9367c016f0": "1f2a4e2b8380",
+    "b6e206fbdeac": "5a3d732adc4b",
+    "80216affabf8": "e51667a8d8bc",
+    "82aabbfccb52": "e51667a8d8bc",
+    "cdcd430ed834": "ed4d21073b48",
+    "d171bca7674f": "19bfa6ca27be",
+    "d85f91d2ab41": "f9c691c9a21d",
+    "baf5c73f756c": "0e1a618333a5",
+    "9b97251ab7c8": "f9f2e61497b3",
+    "764efe825f8a": "f9f2e61497b3",
+    "939d0aa0c7dc": "750549f9fcca",
+    "f867e2e137da": "04e4117347e2",
+    "04661e7001a1": "3767faed4de1",
+    "1ae568e7dacd": "d9feba7d4189",
+    "6601fe70a426": "d9feba7d4189",
+    "cdf63cb9de3e": "cf3073a3df8f",
+    "9d2a190e3ad7": "cf3073a3df8f",
+    "b9f88d12b7da": "60d986a96ed7",
+    "95dae5d38f98": "7b8df2dd3459",
+    "31f6641c630d": "7b8df2dd3459",
+    "5b370ced6824": "86f90966c587",
+    "74ec02339206": "2e1e95a14725",
+    "4c808e86d604": "89e4181f3a31",
+    "ccd2a57a444f": "8c556b28cbc0",
+    "e904acbe9911": "6005ad5e0503",
+    "61856f5986aa": "bef89d746d78",
+    "81529ad2068d": "bef89d746d78",
+    "4c51e0c12c3e": "bb420f70e5e7",
+    "f673f604462f": "aa42431d0c63",
+    "485324d30e15": "8fec771d6c3f",
+    "905253aebe16": "11c09bf1cad6",
+    "950fe32daccc": "d8177aa4c928",
+    "f988acbb9bef": "d639fe72bc81",
+    "d1899de8f5f0": "bc1338225470",
+    "40497e898801": "f8e0ee429b47",
+    "c5eac4d55221": "5fd5afaf5313",
+    "14a595980bdc": "b5b75a8ac300",
+    "2b4cf28f7785": "7b33b2587095",
+    "30fda2a7cec9": "1d09a34d14d9",
+    "7f1b13bf9cc7": "1d09a34d14d9",
+    "5ec2dbb14b53": "1d09a34d14d9",
+    "35d9494864ef": "bcc7739da517",
+    "3d0316b4dc24": "56133c59346f",
+    "639baafac9e0": "9a718e6ee111",
+    "9ec7cbb2c32d": "9a718e6ee111",
+    "8650ecdb7c9f": "8ed5af343167",
+    "b1ff1b32612f": "5191f4502fd8",
+    "920a98359d38": "db59ce763680",
+    "83a9467e9a2d": "92044504681a",
+    "8526af73d088": "6b1e103884ae",
+    "03328a9bf296": "6b1e103884ae",
+    "a311dbc64288": "38c015ed7ded",
+    "2006b519da98": "3d2b17b6a0f3",
+    "cb41e3d1ac52": "de53e2800785",
+    "8053929efd1f": "de53e2800785",
+    "d92eb3811483": "3f59c62a4836",
+    "da981418cb2b": "6b1e103884ae",
+    "4e1d112e6e75": "f8b4330571b6",
+    "9dacd2b230b3": "f8b4330571b6",
+    "9ac7bf779bf5": "ddc35b93eb1f",
+    "69669470266f": "3fb2d4bc67f0",
+    "eb5c12da4f8f": "3fb2d4bc67f0",
+    "cec339f383d6": "31d16a0c396d",
+    "4e88e411a6d0": "d0fecea94cdc",
+    "8c43b6185b1b": "d0fecea94cdc",
+    "5b25e7f5becd": "3030ec714733",
+    "8a585d59a2bd": "3369d99d02ae",
+    "196b10b0da4e": "54bd184d7605",
+    "d4f4e2ab479e": "6fd4ce214ae6",
+    "19164a297094": "cc58f3af651f",
+    "91e4feb155ec": "08196fb9e0c4",
+    "44b607db2931": "62d0a7b61d48",
+    "5fd8f0e8d5e8": "5191f4502fd8",
+    "7f4147a4d12f": "e72e225792d4",
+    "98af1ab7434d": "866dc9f6ba38",
+    "f0b87a59babd": "ba4c2a85b2ef",
+    "b7df5a86f1f8": "ba4c2a85b2ef",
+    "7770ce48b63e": "4eb65685dca2",
+    "bc5603245c3e": "4eb65685dca2",
+    "8a3d95f83d75": "22cba4445086",
+    "0bef71eedad6": "f06f5a13d499",
+    "6e546cf02b7a": "d33813eb306e",
+    "f9d0754cec11": "cfd1ce754bb4",
+    "4a78f1003e8e": "d3d2671ee7aa",
+    "6c82016daa81": "6c05205baf65"
+  },
+  "groups": [
+    {
+      "keep": "91bd0a2cd977",
+      "question": "Trong xã hội thuộc địa nửa phong kiến, giai cấp nào chiếm số lượng đông đảo nhất, bị phong kiến, thực dân bóc lột nặng nề?",
+      "removed": [
+        {
+          "id": "5e6b91d75c8b",
+          "question": "Dưới chế độ thống trị của Thực dân Pháp, giai cấp nào ở Việt Nam bị bóc lột nặng nề nhất?",
+          "answer": "Nông dân"
+        },
+        {
+          "id": "e130cb30aa00",
+          "question": "Trong xã hội Việt Nam thuộc địa, giai cấp chiếm số đông và bị thực dân, phong kiến bóc lột nặng nề là giai cấp nào?",
+          "answer": "Nông dân"
+        },
+        {
+          "id": "08dd55b1f75e",
+          "question": "Giai cấp nào chiếm số lượng đông đảo nhất và chịu sự bóc lột nặng nề nhất trong xã hội Việt Nam thời kỳ thuộc địa?",
+          "answer": "Giai cấp nông dân"
+        }
+      ]
+    },
+    {
+      "keep": "6fa3e0d42236",
+      "question": "Những năm đầu thế kỷ XX, phong trào yêu nước Việt Nam chịu ảnh hưởng, tác động của trào lưu dân chủ tư sản, tiêu biểu là xu hướng bạo động do ai tổ chức lãnh đạo?",
+      "removed": [
+        {
+          "id": "c4e2801ad3ea",
+          "question": "Trong phong trào yêu nước theo khuynh hướng dân chủ tư sản cuối thế kỷ XIX đầu thế kỷ XX, nhà yêu nước nào đại diện cho xu hướng bạo động để đánh đuổi thực dân Pháp và bọn tay sai?",
+          "answer": "Phan Bội Châu"
+        },
+        {
+          "id": "4fb49b6013c4",
+          "question": "Ai là nhà lãnh tụ cách mạng VN theo xu hướng bạo động vào đầu thế kỷ XX?",
+          "answer": "Phan Bội Châu"
+        }
+      ]
+    },
+    {
+      "keep": "4a77e8694546",
+      "question": "Những năm đầu thế kỷ XX, phong trào yêu nước Việt Nam chịu ảnh hưởng, tác động của trào lưu dân chủ tư sản, tiêu biểu cho xu hướng cải cách do ai tổ chức lãnh đạo?",
+      "removed": [
+        {
+          "id": "1f8a60762b51",
+          "question": "Ai là nhà lãnh tụ cách mạng VN theo xu hướng bất bạo động vào đầu thế kỷ XX?",
+          "answer": "Phan Châu Trinh"
+        }
+      ]
+    },
+    {
+      "keep": "7e2d397735fb",
+      "question": "Mâu thuẫn chủ yếu nhất ở Việt Nam đầu thế kỷ XX là mâu thuẫn nào?",
+      "removed": [
+        {
+          "id": "8a84bb5547b8",
+          "question": "Mâu thuẫn cơ bản và chủ yếu ở Việt Nam đầu thế kỷ XX là mâu thuẫn nào?",
+          "answer": "Mâu thuẫn giữa dân tộc Việt Nam với đế quốc xâm lược và tay sai của chúng"
+        },
+        {
+          "id": "a713d6f8f240",
+          "question": "Mâu thuẫn cơ bản, chủ yếu của xã hội Việt Nam dưới ách thống trị của thực dân Pháp là gì?",
+          "answer": "Mâu thuẫn giữa toàn thể dân tộc Việt Nam với thực dân Pháp và tay sai"
+        }
+      ]
+    },
+    {
+      "keep": "fc310963aa37",
+      "question": "Giai cấp nào ở Việt Nam ra đời trong cuộc khai thác thuộc địa lần thứ nhất của Thực dân Pháp?",
+      "removed": [
+        {
+          "id": "0a9bcc060663",
+          "question": "Trong đợt khai thác thuộc địa lần thứ nhất của thực dân Pháp ở nước ta có giai cấp mới nào được hình thành?",
+          "answer": "Giai cấp công nhân"
+        }
+      ]
+    },
+    {
+      "keep": "7697d8912cc3",
+      "question": "Thực chất của chính sách văn hóa - giáo dục mà thực dân Pháp thi hành ở Việt Nam là gì?",
+      "removed": [
+        {
+          "id": "440a69e3d832",
+          "question": "Chính sách văn hóa – giáo dục của thực dân Pháp chủ yếu nhằm mục đích gì?",
+          "answer": "Nô dịch, ngu dân và phục vụ bộ máy cai trị"
+        }
+      ]
+    },
+    {
+      "keep": "5f6592cde5ce",
+      "question": "Đặc điểm nổi bật của giai cấp công nhân Việt Nam khi mới ra đời là gì?",
+      "removed": [
+        {
+          "id": "0c9e1a3d88a7",
+          "question": "Đặc điểm ra đời của giai cấp công nhân Việt Nam như thế nào?",
+          "answer": "Cả a, b và c"
+        }
+      ]
+    },
+    {
+      "keep": "029c2809a808",
+      "question": "Nhiệm vụ hàng đầu của cách mạng Việt Nam dưới ách thống trị của thực dân Pháp được xác định là gì?",
+      "removed": [
+        {
+          "id": "fac1ef9bc25b",
+          "question": "Nhiệm vụ dân tộc của cách mạng Việt Nam được xác định là gì?",
+          "answer": "Đánh đuổi đế quốc Pháp, giành độc lập dân tộc"
+        }
+      ]
+    },
+    {
+      "keep": "f153ddbc17de",
+      "question": "Nguyên nhân cốt lõi dẫn đến sự thất bại của các phong trào yêu nước cuối thế kỷ XIX - đầu thế kỷ XX là gì?",
+      "removed": [
+        {
+          "id": "eb24da86124e",
+          "question": "Nguyên nhân thất bại của các phong trào yêu nước trước khi Đảng ra đời còn bao gồm yếu tố nào?",
+          "answer": "Thiếu đường lối đúng đắn và tổ chức chặt chẽ"
+        }
+      ]
+    },
+    {
+      "keep": "437d8233f325",
+      "question": "Khi nào phong trào công nhân Việt Nam hoàn toàn trở thành một phong trào tự giác?",
+      "removed": [
+        {
+          "id": "46ccbf9a7b9c",
+          "question": "Khi nào phong trào công nhân Việt Nam trở thành một phong trào tự giác?",
+          "answer": "Năm 1930."
+        }
+      ]
+    },
+    {
+      "keep": "30bdd8c8af58",
+      "question": "Hội Việt Nam Cách mạng Thanh niên tổ chức thực hiện phong trào “vô sản hóa” vào thời gian nào?",
+      "removed": [
+        {
+          "id": "7ba689ff58a0",
+          "question": "Hội Việt Nam Cách mạng Thanh niên thực hiện chủ trương \"vô sản hoá\" khi nào?",
+          "answer": "Cuối năm 1928 đầu năm 1929"
+        }
+      ]
+    },
+    {
+      "keep": "9f1208557163",
+      "question": "Đảng Cộng sản Việt Nam là sự kết hợp giữa các yếu tố?",
+      "removed": [
+        {
+          "id": "e21a1a6fbea8",
+          "question": "Đảng Cộng sản Việt Nam ra đời là kết quả tất yếu của sự kết hợp giữa các yếu tố nào?",
+          "answer": "Chủ nghĩa Mác - Lênin với phong trào công nhân và phong trào yêu nước Việt Nam"
+        },
+        {
+          "id": "5a558a5173d7",
+          "question": "Ba yếu tố kết hợp dẫn tới sự ra đời của Đảng Cộng sản Việt Nam theo bài giảng là gì?",
+          "answer": "Chủ nghĩa Mác – Lênin, phong trào công nhân và phong trào yêu nước"
+        }
+      ]
+    },
+    {
+      "keep": "371ebfb4f6da",
+      "question": "Cương lĩnh đầu tiên của ĐCSVN xác định phương hướng chiến lược của CMVN là? ",
+      "removed": [
+        {
+          "id": "ac51a1b6c39a",
+          "question": "Cương lĩnh chính trị đầu tiên của Đảng Cộng sản Việt Nam xác định phương hướng chiến lược của Cách mạng Việt Nam là?",
+          "answer": "Làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản."
+        },
+        {
+          "id": "b74cefc61635",
+          "question": "Mục tiêu chiến lược của cách mạng Việt Nam được nêu trong Cương lĩnh chính trị đầu tiên (2/1930) là gì?",
+          "answer": "Làm cách mạng tư sản dân quyền và thổ địa cách mạng để đi tới xã hội cộng sản"
+        },
+        {
+          "id": "c5a66abdd5bc",
+          "question": "Cương lĩnh đầu tiên của Đảng đã xác định mục tiêu chiến lược của cách mạng Việt Nam là gì?",
+          "answer": "Làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản."
+        }
+      ]
+    },
+    {
+      "keep": "15441f97edc4",
+      "question": "Các văn kiện được thông qua tại Hội nghị thành lập Đảng CSVN là gì?",
+      "removed": [
+        {
+          "id": "a01e2621c638",
+          "question": "Hội nghị Hợp nhất thành lập Đảng CSVN (3/2/1930) thông qua các văn kiện nào sau đây:",
+          "answer": "Cả A, B và C"
+        }
+      ]
+    },
+    {
+      "keep": "f247517f5d92",
+      "question": "Cương lĩnh chính trị đầu tiên (2/1930) do ai soạn thảo?",
+      "removed": [
+        {
+          "id": "e73df46358bd",
+          "question": "Cương lĩnh chính trị đầu tiên của Đảng do ai trực tiếp soạn thảo và thông qua tại Hội nghị thành lập Đảng?",
+          "answer": "Nguyễn Ái Quốc"
+        }
+      ]
+    },
+    {
+      "keep": "9f24ebc4f82a",
+      "question": "Ngày Đông Dương Cộng sản Liên đoàn được chấp nhận gia nhập Đảng Cộng sản Việt Nam, hoàn thành thống nhất các tổ chức cộng sản, là ngày nào?",
+      "removed": [
+        {
+          "id": "30483452c779",
+          "question": "Đông Dương cộng sản liên đoàn hợp nhất vào Đảng Cộng sản Việt Nam khi nào?",
+          "answer": "24/2/1930"
+        },
+        {
+          "id": "2d384e57ed3c",
+          "question": "Ban Thường vụ Trung ương Đảng ra Quyết nghị chấp nhận Đông Dương cộng sản liên đoàn là một bộ phận của Đảng Cộng sản Việt Nam vào thời gian nào?",
+          "answer": "24-2-1930"
+        }
+      ]
+    },
+    {
+      "keep": "7148567b89ac",
+      "question": "Tác phẩm *Đường Cách mệnh* của Nguyễn Ái Quốc xuất bản năm 1927 có vai trò gì?",
+      "removed": [
+        {
+          "id": "6760d5c0914f",
+          "question": "Tác phẩm Đường cách mệnh có vai trò gì trong quá trình chuẩn bị thành lập Đảng?",
+          "answer": "Truyền bá lý luận cách mạng và chuẩn bị về chính trị, tư tưởng"
+        }
+      ]
+    },
+    {
+      "keep": "429d086c9f5d",
+      "question": "Tổ chức cộng sản nào ra đời đầu tiên ở Việt Nam vào tháng 6/1929 tại Bắc Kỳ?",
+      "removed": [
+        {
+          "id": "1931235b26c2",
+          "question": "Tổ chức cộng sản nào ra đời đầu tiên ở Việt Nam?",
+          "answer": "Đông Dương cộng sản Đảng"
+        }
+      ]
+    },
+    {
+      "keep": "c5fadc751424",
+      "question": "Hội nghị hợp nhất đầu năm 1930 đã quyết định hợp nhất những tổ chức cộng sản nào?",
+      "removed": [
+        {
+          "id": "3467c20d69e7",
+          "question": "Đại biểu các tổ chức cộng sản nào đã tham dự Hội nghị thành lập Đảng đầu năm 1930?",
+          "answer": "Đông Dương cộng sản Đảng và An Nam cộng sản Đảng"
+        }
+      ]
+    },
+    {
+      "keep": "f66757fff9bc",
+      "question": "Theo Cương lĩnh tháng 2/1930, nhiệm vụ trực tiếp về mặt chính trị đối với thực dân Pháp là gì?",
+      "removed": [
+        {
+          "id": "ddf5174f2c65",
+          "question": "Nội dung nào sau đây nằm trong Cương lĩnh đầu tiên của Đảng?",
+          "answer": "Đánh đổ đế quốc chủ nghĩa Pháp và bọn phong kiến, làm cho nước Nam hoàn toàn độc lập."
+        },
+        {
+          "id": "8658e4f44d30",
+          "question": "Nhiệm vụ chính trị nổi bật trong Cương lĩnh đầu tiên là gì?",
+          "answer": "Đánh đổ đế quốc Pháp và phong kiến, làm cho nước Nam hoàn toàn độc lập"
+        }
+      ]
+    },
+    {
+      "keep": "b6a00ff43df0",
+      "question": "Về lực lượng cách mạng, Cương lĩnh tháng 2/1930 chủ trương đoàn kết những lực lượng nào?",
+      "removed": [
+        {
+          "id": "69bb2587fb37",
+          "question": "Cương lĩnh đầu tiên xác định lực lượng cách mạng là ai?",
+          "answer": "Công nhân, nông dân là lực lượng nền tảng, đồng thời tranh thủ các tầng lớp và lực lượng yêu nước khác"
+        }
+      ]
+    },
+    {
+      "keep": "6551adee2d6a",
+      "question": "Cương lĩnh chính trị đầu tiên (2/1930) xác định giai cấp nào giữ vai trò lãnh đạo cách mạng Việt Nam?",
+      "removed": [
+        {
+          "id": "8020ccb09e8c",
+          "question": "Theo Cương lĩnh đầu tiên, nhân tố lãnh đạo cách mạng là lực lượng nào?",
+          "answer": "Đảng Cộng sản Việt Nam"
+        }
+      ]
+    },
+    {
+      "keep": "a9737ec307a7",
+      "question": "Về quan hệ quốc tế, Cương lĩnh tháng 2/1930 khẳng định cách mạng Việt Nam là một bộ phận của:",
+      "removed": [
+        {
+          "id": "5ad3efb4ea53",
+          "question": "Cương lĩnh đầu tiên thể hiện tinh thần quốc tế ở nội dung nào?",
+          "answer": "Cách mạng Việt Nam là một bộ phận của cách mạng thế giới"
+        }
+      ]
+    },
+    {
+      "keep": "bb3c85760bf8",
+      "question": "Thành công của Hội nghị thành lập Đảng đã giải quyết được cuộc khủng hoảng lịch sử nào ở Việt Nam?",
+      "removed": [
+        {
+          "id": "045cb15660f4",
+          "question": "Một ý nghĩa quan trọng của sự ra đời Đảng Cộng sản Việt Nam là gì?",
+          "answer": "Chấm dứt khủng hoảng về đường lối cứu nước và giai cấp lãnh đạo cách mạng"
+        }
+      ]
+    },
+    {
+      "keep": "363759fb34b3",
+      "question": "Ý nghĩa toàn cầu của sự ra đời Đảng Cộng sản Việt Nam là gì?",
+      "removed": [
+        {
+          "id": "6bbdc51702b4",
+          "question": "Đảng ra đời có ý nghĩa như thế nào đối với cách mạng thế giới?",
+          "answer": "Góp phần làm cho cách mạng Việt Nam trở thành một bộ phận của cách mạng thế giới"
+        }
+      ]
+    },
+    {
+      "keep": "a5257d139a8a",
+      "question": "Điểm khác nhau căn bản giữa Cương lĩnh chính trị đầu tiên và Luận cương chính trị tháng 10/1930 của Đảng là?",
+      "removed": [
+        {
+          "id": "6fdff22a19a4",
+          "question": "Điểm khác nhau căn bản giữa Cương lĩnh chính trị đầu tiên của Đảng và Luận cương chính trị tháng 10/1930 là:",
+          "answer": "Vị trí của hai nhiệm vụ chiến lược"
+        },
+        {
+          "id": "2b2f6f8d5e69",
+          "question": "Trong các điểm sau, chỉ rõ điểm khác nhau giữa Cương lĩnh chính trị đầu tiên của Đảng và Luận cương chính trị tháng 10-1930 là:",
+          "answer": "Chủ trương tập hợp lực lượng cách mạng."
+        }
+      ]
+    },
+    {
+      "keep": "38861e0db3c5",
+      "question": "Trong giai đoạn đấu tranh giành chính quyền (1939-1945), Hội nghị Trung ương nào là Hội nghị Trung ương đầu tiên đề ra chủ trương chiến lược mới của Đảng?",
+      "removed": [
+        {
+          "id": "faae35509468",
+          "question": "Trong giai đoạn đấu tranh giành chính quyền (1939-1945). Hội nghị trung ương nào là hội nghị trung ương đầu tiên đề ra chủ trương chuyển hướng chỉ đạo chiến lược của Đảng?",
+          "answer": "Hội nghị Ban Chấp hành TW lần thứ 6 (11/1939)"
+        },
+        {
+          "id": "f07e6c3102b9",
+          "question": "Chủ trương điều chỉnh chiến lược cách mạng của Đảng được bắt đầu từ Hội nghị Trung ương nào?",
+          "answer": "Hội nghị Trung ương 6"
+        }
+      ]
+    },
+    {
+      "keep": "216393f34949",
+      "question": "Bốn tỉnh giành được chính quyền ở tỉnh lỵ sớm nhất trong cả nước (ngày 18/8/1945) là:",
+      "removed": [
+        {
+          "id": "0d8606e6e9a5",
+          "question": "Bốn tỉnh giành chính quyền sớm nhất nước trong CM tháng 8/1945 là tỉnh nào?",
+          "answer": "Hải Dương, Bắc Giang, Hà Tĩnh, Quảng Nam"
+        }
+      ]
+    },
+    {
+      "keep": "129252aa537e",
+      "question": "Khi Chiến tranh thế giới thứ hai bùng nổ, Đảng chủ trương điều chỉnh hoạt động như thế nào?",
+      "removed": [
+        {
+          "id": "8226651d7df9",
+          "question": "Ngay khi chiến tranh TG thứ 2 nổ ra, đảng làm gì?",
+          "answer": "Rút vào hoạt động bí mật"
+        }
+      ]
+    },
+    {
+      "keep": "50c5d3c3245f",
+      "question": "Tác phẩm nào của Nguyễn Văn Cừ năm 1939 được coi là văn kiện lý luận quan trọng về xây dựng Đảng?",
+      "removed": [
+        {
+          "id": "892539e9fb8a",
+          "question": "Đây là 1 văn kiện lý luận quan trọng về xây dựng Đảng trong giai đoạn 1936-1939?",
+          "answer": "Tác phẩm tự chỉ trích"
+        }
+      ]
+    },
+    {
+      "keep": "3ffda8de2837",
+      "question": "Tổng bí thư thứ 2 của Đảng ta là ai?",
+      "removed": [
+        {
+          "id": "fc7c8348b54b",
+          "question": "Tổng Bí thư thứ hai của Đảng ta là ai?",
+          "answer": "Lê Hồng Phong."
+        }
+      ]
+    },
+    {
+      "keep": "0315ab3f6351",
+      "question": "Văn kiện nào sau đây nhấn mạnh “ Vấn đề thổ địa là cái cốt của cách mạng tư sản dân quyền”",
+      "removed": [
+        {
+          "id": "07826824a313",
+          "question": "Văn kiện nào của Đảng ta nhấn mạnh “vấn đề thổ địa là cái cốt của Cách mạng tư sản dân quyền”, là cơ sở của Đảng giành chính quyền lãnh đạo dân cày: ",
+          "answer": "Luận cương chính trị tháng 10/1930"
+        }
+      ]
+    },
+    {
+      "keep": "e403cf61152c",
+      "question": "Sau Chỉ thị ngày 12/3/1945, khẩu hiệu nào thay cho khẩu hiệu đánh đuổi đế quốc Pháp–Nhật?",
+      "removed": [
+        {
+          "id": "c828a5190cbb",
+          "question": "Khẩu hiệu nào sau được nêu ra trong Cao trào kháng Nhật cứu nước?",
+          "answer": "Đánh đuổi phát xít Nhật"
+        }
+      ]
+    },
+    {
+      "keep": "e162edca0325",
+      "question": "Đại hội lần thứ VII của Quốc tế Cộng sản (7/1935) xác định kẻ thù nguy hiểm trước mắt của giai cấp vô sản và nhân dân lao động thế giới là?",
+      "removed": [
+        {
+          "id": "9077f92bba53",
+          "question": "Đại hội VII của Quốc tế Cộng sản (tháng 7/1935 tại Mát-scơ-va) đã xác định kẻ thù nguy hiểm nhất của nhân dân thế giới là gì?",
+          "answer": "Chủ nghĩa phát xít"
+        }
+      ]
+    },
+    {
+      "keep": "362d3d5710b8",
+      "question": "Hội nghị nào đề ra chủ trương tổng khởi nghĩa trước khi quân đồng minh đổ bộ vào Đông Dương?",
+      "removed": [
+        {
+          "id": "b1715e61b2eb",
+          "question": "Hội nghị nào đã quyết định phát động toàn dân nổi dậy tổng khởi nghĩa giành chính quyền?",
+          "answer": "Hội nghị toàn quốc của Đảng"
+        }
+      ]
+    },
+    {
+      "keep": "39195ce1f343",
+      "question": "Cuộc khủng hoảng kinh tế thế giới trong những năm 1929–1933 ảnh hưởng đến Việt Nam như thế nào?",
+      "removed": [
+        {
+          "id": "fb2a0e89e8c8",
+          "question": "Khủng hoảng kinh tế thế giới 1929–1933 tác động đến Việt Nam như thế nào?",
+          "answer": "Làm đời sống các tầng lớp, giai cấp thêm cực khổ và sản xuất đình đốn"
+        }
+      ]
+    },
+    {
+      "keep": "8e4ae45de4c0",
+      "question": "Ai là Tổng Bí thư đầu tiên của Đảng Cộng sản Đông Dương (được bầu tháng 10/1930)?",
+      "removed": [
+        {
+          "id": "b3de874d1992",
+          "question": "Ai là Tổng Bí thư đầu tiên của Đảng?",
+          "answer": "Trần Phú"
+        }
+      ]
+    },
+    {
+      "keep": "39de3b6a5520",
+      "question": "Ý nghĩa lịch sử quan trọng nhất của phong trào cách mạng 1930–1931 là gì?",
+      "removed": [
+        {
+          "id": "5f6024e3b63a",
+          "question": "Phong trào cách mạng 1930–1931 có ý nghĩa gì đối với đường lối của Đảng?",
+          "answer": "Khẳng định đường lối cách mạng đúng đắn do Đảng đề ra"
+        },
+        {
+          "id": "ca96619ac37d",
+          "question": "Cao trào 1930–1931 có đóng góp gì cho Cách mạng Tháng Tám?",
+          "answer": "Rèn luyện lực lượng cho thắng lợi Cách mạng Tháng Tám sau này"
+        }
+      ]
+    },
+    {
+      "keep": "74d59401c211",
+      "question": "Sự kiện chính trị nào ở Pháp năm 1936 đã tạo điều kiện thuận lợi cho phong trào cách mạng Đông Dương?",
+      "removed": [
+        {
+          "id": "913abb9f5c57",
+          "question": "Điều kiện nào tạo ra khả năng đấu tranh công khai hợp pháp cho phong trào cách mạng Đông Dương giai đoạn 1936-1939?",
+          "answer": "Mặt trận nhân dân Pháp lên cầm quyền"
+        }
+      ]
+    },
+    {
+      "keep": "827840413e46",
+      "question": "Trong giai đoạn 1936–1939, Đảng xác định kẻ thù trước mắt của cách mạng Đông Dương là ai?",
+      "removed": [
+        {
+          "id": "97abf86bb0b3",
+          "question": "Cho biết đối tượng của cách mạng trong giai đoạn 1936-1939",
+          "answer": "Một bộ phận đế quốc xâm lược và tay sai."
+        },
+        {
+          "id": "cc1148d5e9bb",
+          "question": "Kẻ thù trước mắt được Đảng xác định trong phong trào dân chủ 1936–1939 là gì?",
+          "answer": "Bọn phản động thuộc địa và tay sai không chịu thi hành chính sách tiến bộ"
+        }
+      ]
+    },
+    {
+      "keep": "f9ff1b104a27",
+      "question": "Mục tiêu và nhiệm vụ trực tiếp của phong trào Dân chủ 1936–1939 là gì?",
+      "removed": [
+        {
+          "id": "d133187cd718",
+          "question": "Mục tiêu cụ thể trước mắt của cao trào cách mạng 1936-1939 là gì?",
+          "answer": "Các quyền dân chủ đơn sơ."
+        },
+        {
+          "id": "9297fdfd65c8",
+          "question": "Nhiệm vụ trước mắt của phong trào dân chủ 1936–1939 tập trung vào nội dung nào?",
+          "answer": "Chống phát xít, chống chiến tranh, đòi tự do, dân chủ và cải thiện đời sống"
+        }
+      ]
+    },
+    {
+      "keep": "e3209d00ec15",
+      "question": "Hình thức và phương pháp đấu tranh chủ yếu trong phong trào 1936–1939 là gì?",
+      "removed": [
+        {
+          "id": "9e4aa14916e1",
+          "question": "Cho biết hình thức tổ chức và đấu tranh trong giai đoạn 1936-1939?",
+          "answer": "Tất cả các hình thức trên."
+        },
+        {
+          "id": "64efa7d7e43e",
+          "question": "Hình thức tổ chức và đấu tranh trong phong trào dân chủ 1936–1939 có đặc điểm gì?",
+          "answer": "Kết hợp hoạt động công khai và bí mật, hợp pháp và bất hợp pháp"
+        }
+      ]
+    },
+    {
+      "keep": "9773d206bb1f",
+      "question": "Hội nghị Ban Chấp hành Trung ương Đảng lần thứ 8 (tháng 5/1941) họp tại đâu và do ai chủ trì?",
+      "removed": [
+        {
+          "id": "d640250e9559",
+          "question": "Hội nghị Ban Chấp hành TƯ Đảng 5/1941 họp ở đâu? Do ai chủ trì ?",
+          "answer": "Cao Bằng. Nguyễn ái Quốc"
+        }
+      ]
+    },
+    {
+      "keep": "c2b66ab894fa",
+      "question": "Nội dung quan trọng nhất của Hội nghị Trung ương 8 (tháng 5/1941) là gì?",
+      "removed": [
+        {
+          "id": "e6f7c4ac7bca",
+          "question": "Hội nghị Trung ương tháng 5/1941 có ý nghĩa nổi bật nào?",
+          "answer": "Hoàn chỉnh chuyển hướng chiến lược, đặt độc lập dân tộc lên hàng đầu"
+        }
+      ]
+    },
+    {
+      "keep": "c577f29fc4b1",
+      "question": "Mặt trận Việt Minh (Việt Nam Độc lập Đồng minh) được quyết định thành lập vào ngày tháng năm nào?",
+      "removed": [
+        {
+          "id": "cb59efc051fd",
+          "question": "Mặt trận Việt Nam độc lập đồng minh (Việt Minh) được thành lập năm nào?",
+          "answer": "1941"
+        }
+      ]
+    },
+    {
+      "keep": "829bdc1ffa35",
+      "question": "Ý nghĩa quốc tế của Cách mạng Tháng Tám năm 1945 là gì?",
+      "removed": [
+        {
+          "id": "84a2b69429fe",
+          "question": "Ý nghĩa quốc tế của Cách mạng Tháng Tám được thể hiện ở nội dung nào?",
+          "answer": "Góp phần mở đầu sự sụp đổ của chủ nghĩa thực dân và cổ vũ phong trào giải phóng dân tộc"
+        }
+      ]
+    },
+    {
+      "keep": "989d81751689",
+      "question": "Bài học kinh nghiệm cốt lõi về công tác xây dựng Đảng qua Cách mạng Tháng Tám năm 1945 là gì?",
+      "removed": [
+        {
+          "id": "031a85820133",
+          "question": "Bài học về xây dựng Đảng được rút ra từ Cách mạng Tháng Tám là gì?",
+          "answer": "Xây dựng Đảng vững mạnh, có đường lối đúng và gắn bó với quần chúng"
+        }
+      ]
+    },
+    {
+      "keep": "575690b1d0de",
+      "question": "Đại hội lần thứ VII Quốc tế Cộng sản họp ở Matxcơva vào thời gian nào?",
+      "removed": [
+        {
+          "id": "dc97c86b0ead",
+          "question": "Quốc tế Cộng sản họp Đại hội lần thứ 7 ở đâu khi nào?",
+          "answer": "Tháng 7 năm 1935, ở Matxcơva"
+        }
+      ]
+    },
+    {
+      "keep": "ed6c81a17bbd",
+      "question": "Hội nghị Trung ương lần thứ 6, Khóa I của Đảng diễn ra ở đâu? Vào thời gian nào?",
+      "removed": [
+        {
+          "id": "907495b926f5",
+          "question": "Hội nghị Trung ương 6 (11-1939) họp tại đâu?",
+          "answer": "Bà Điểm (Gia Định)"
+        }
+      ]
+    },
+    {
+      "keep": "57e640a20d13",
+      "question": "Ban chấp hành Trung ương Đảng xác định chuẩn bị khởi nghĩa vũ trang là nhiệm vụ trung tâm tại Hội nghị nào?",
+      "removed": [
+        {
+          "id": "89a50db9266f",
+          "question": "Nhiệm vụ trung tâm được Hội nghị Trung ương tháng 5/1941 xác định là gì?",
+          "answer": "Chuẩn bị khởi nghĩa vũ trang"
+        }
+      ]
+    },
+    {
+      "keep": "e02139ebcbff",
+      "question": "Thắng lợi của Cách mạng Tháng Tám năm 1945 đã lật đổ ách thống trị của những thế lực nào?",
+      "removed": [
+        {
+          "id": "e65aab8a7d61",
+          "question": "Thắng lợi của Cách mạng Tháng Tám đã làm thay đổi căn bản điều gì?",
+          "answer": "Đập tan ách thống trị của đế quốc, phát xít và phong kiến, lập nên nhà nước mới"
+        }
+      ]
+    },
+    {
+      "keep": "7ea1de228ce2",
+      "question": "Tính chất nổi bật nhất của Cách mạng Tháng Tám năm 1945 là gì?",
+      "removed": [
+        {
+          "id": "6568335b50d6",
+          "question": "Tính chất cơ bản của Cách mạng Tháng Tám được bài giảng nhấn mạnh là gì?",
+          "answer": "Cách mạng giải phóng dân tộc mang tính dân chủ mới"
+        }
+      ]
+    },
+    {
+      "keep": "f05f8b8e5bdd",
+      "question": "Ngày 3/ 9/ 1945, Chính phủ lâm thời họp phiên đầu tiên dưới sự chủ trì của Chủ tịch Hồ Chí Minh đã xác định ngay nhiệm vụ lớn trước mắt là?",
+      "removed": [
+        {
+          "id": "d818849a90ef",
+          "question": "Sau ngày tuyên bố độc lập Chính phủ lâm thời đã xác định các nhiệm vụ cấp bách cần giải quyết:",
+          "answer": "Diệt giặc đói, giặc dốt và giặc ngoại xâm"
+        }
+      ]
+    },
+    {
+      "keep": "1f2a4e2b8380",
+      "question": "Ngay sau khi ký Hiệp định sơ bộ, ngày 9/3/1946, Thường vụ Trung ương Đảng đã đưa ra chỉ thị gì để phân tích, đánh giá chủ trương hòa hoãn và khả năng phát triển của tình hình?",
+      "removed": [
+        {
+          "id": "f831ef0b7180",
+          "question": "Sau khi ký bản Hiệp định Sơ bộ, ngày 9-3-1946, Ban thường vụ Trung ương Đảng đã ra",
+          "answer": "Chỉ thị Hoà để tiến"
+        },
+        {
+          "id": "1b9367c016f0",
+          "question": "Sau khi ký Hiệp định sơ bộ (06/3/1946), ngày 09 tháng 3 năm 1946, Ban Thường vụ Trung ương Đảng ra Chỉ thị nào?",
+          "answer": "Chỉ thị Hòa để tiến."
+        }
+      ]
+    },
+    {
+      "keep": "5a3d732adc4b",
+      "question": "“Vận mệnh dân tộc như ngàn cân treo sợi tóc” chỉ nhận định của Đảng về giai đoạn nào?",
+      "removed": [
+        {
+          "id": "b6e206fbdeac",
+          "question": "“Vận mệnh dân tộc như ngàn cân treo sợi tóc” chỉ nhận định của Đảng ta về giai đoạn nào?",
+          "answer": "1945-1946"
+        }
+      ]
+    },
+    {
+      "keep": "e51667a8d8bc",
+      "question": "Kẻ thù chính yếu của cách mạng Việt Nam ngay sau Cách mạng Tháng 8/ 1945 là?",
+      "removed": [
+        {
+          "id": "80216affabf8",
+          "question": "Kẻ thù chính yếu của Cách mạng Việt Nam ngay sau Cách mạng tháng Tám là?",
+          "answer": "Thực dân Pháp."
+        },
+        {
+          "id": "82aabbfccb52",
+          "question": "Kẻ thù chính của cách mạng Việt Nam ngay sau Cách mạng 8- 1945?",
+          "answer": "Thực dân Pháp xâm lược."
+        }
+      ]
+    },
+    {
+      "keep": "ed4d21073b48",
+      "question": "Chỉ thị kháng chiến, kiến quốc ngày 25/11/1945 đã xác định khẩu hiệu cách mạnh Việt Nam là?",
+      "removed": [
+        {
+          "id": "cdcd430ed834",
+          "question": "Chỉ thị kháng chiến, kiến quốc đã xác định khẩu hiệu cách mạng Việt Nam sau cách mạng tháng Tám -1945:",
+          "answer": "Dân tộc trên hết, Tổ quốc trên hết"
+        }
+      ]
+    },
+    {
+      "keep": "19bfa6ca27be",
+      "question": "Chỉ thị \"Kháng chiến, kiến quốc\" (25/11/1945) đã nêu ra nhiệm vụ chủ yếu, trước mắt của cách mạng nước ta là:",
+      "removed": [
+        {
+          "id": "d171bca7674f",
+          "question": "Những nhiệm vụ chủ yếu, cấp bách của Việt Nam được Chỉ thị “Kháng chiến kiến quốc” ngày 25/11/1945 đề ra là:",
+          "answer": "Tất cả đáp án đều đúng"
+        }
+      ]
+    },
+    {
+      "keep": "f9c691c9a21d",
+      "question": "Trước sức ép giải tán Đảng CS Đông Dương của Tưởng, Đảng ta đã?",
+      "removed": [
+        {
+          "id": "d85f91d2ab41",
+          "question": "Trước sức ép giải tán Đảng Cộng sản Đông Dương của quân Tưởng, Đảng ta đã?",
+          "answer": "Tuyên bố giải tán và rút vào hoạt động bí mật (11/11/1945)"
+        }
+      ]
+    },
+    {
+      "keep": "0e1a618333a5",
+      "question": "Để làm thất bại âm mưu “diệt cộng, cầm Hồ” của quân Tưởng và tay sai, Đảng, Chỉnh phủ đã thực hiện sách lược gì?",
+      "removed": [
+        {
+          "id": "baf5c73f756c",
+          "question": "Chủ trương đối ngoại với quân Tưởng được thể hiện bằng phương châm nào?",
+          "answer": "Mềm dẻo, hòa hoãn có nguyên tắc và lợi dụng mâu thuẫn trong hàng ngũ đối phương"
+        }
+      ]
+    },
+    {
+      "keep": "f9f2e61497b3",
+      "question": "Chủ trương của Đảng ta khi Pháp – Tưởng ký Hiệp ước Trùng Khánh (28 – 2 – 1946)?",
+      "removed": [
+        {
+          "id": "764efe825f8a",
+          "question": "Chủ trương của Đảng ta khi Pháp – Tưởng ký Hiệp ước Trùng Khánh (28/02/1946)?",
+          "answer": "Hòa với Thực dân Pháp"
+        },
+        {
+          "id": "9b97251ab7c8",
+          "question": "Đảng ta đã lựa chọn giải pháp gì trong mối quan hệ với thực dân Pháp sau ngày Pháp và Tưởng ký hiệp ước Trùng Khánh (28-2-1946)",
+          "answer": "Thương lượng và hoà hoãn với Pháp"
+        }
+      ]
+    },
+    {
+      "keep": "750549f9fcca",
+      "question": "Trước việc pháp gửi tối hậu thư đòi ta tước vũ khí của tự vệ Hà Nội (tháng 12 – 1946), Đảng ta đã chọn giải pháp nào?",
+      "removed": [
+        {
+          "id": "939d0aa0c7dc",
+          "question": "Trước việc Thực dân Pháp gửi tối hậu thư đòi ta tước vũ khí của tự vệ Hà Nội (tháng 12/1946), Đảng ta đã chọn giải pháp nào?",
+          "answer": "Phát động cuộc kháng chiến chống thực dân Pháp"
+        }
+      ]
+    },
+    {
+      "keep": "04e4117347e2",
+      "question": "Sự kiện ngày 6/1/1946 lần đầu thực hiện quyền lựa chọn cơ quan quyền lực nhà nước của nhân dân trên cả nước là gì?",
+      "removed": [
+        {
+          "id": "f867e2e137da",
+          "question": "Đây là một sự kiện diễn ra vào đầu năm 1946, lần đầu tiên nhân dân ta tham gia sự kiện này sau hàng ngàn năm lịch sử?",
+          "answer": "Tổng tuyển cử"
+        }
+      ]
+    },
+    {
+      "keep": "3767faed4de1",
+      "question": "Từ 9/1945 - 3/1946, Đảng ta thực hiện sách lược ngoại giao?",
+      "removed": [
+        {
+          "id": "04661e7001a1",
+          "question": "Thời gian 9/1945 – 3/1946, nước ta hòa với ai?",
+          "answer": "Tạm hòa với Tưởng để đánh Pháp"
+        }
+      ]
+    },
+    {
+      "keep": "d9feba7d4189",
+      "question": "Để gạt mũi nhọn tấn công của kẻ thù, Đảng Cộng sản Đông Dương tuyên bố \"tự giải tán\" vào thời gian nào?",
+      "removed": [
+        {
+          "id": "6601fe70a426",
+          "question": "Để gạt mũi nhọn tấn công của kẻ thù, Đảng ta tuyên bố “tự giải tán” vào ngày, tháng, năm nào?",
+          "answer": "Ngày 11/11/1945"
+        },
+        {
+          "id": "1ae568e7dacd",
+          "question": "Để gạt mũi nhọn tấn công của kẻ thù, Đảng ta tuyên bố “tự giải tán” vào?",
+          "answer": "11/11/1945"
+        }
+      ]
+    },
+    {
+      "keep": "cf3073a3df8f",
+      "question": "Chỉ thị Kháng chiến kiến quốc của Trung ương Đảng ngày 25/11/1945, xác định nhiệm vụ nào là trung tâm, bao trùm nhất?",
+      "removed": [
+        {
+          "id": "9d2a190e3ad7",
+          "question": "Nhiệm vụ nào là nhiệm vụ chủ yếu, cấp bách nhất trong chỉ thị kháng chiến kiến quốc (1945)?",
+          "answer": "Củng cố chính quyền"
+        },
+        {
+          "id": "cdf63cb9de3e",
+          "question": "Nhiệm vụ quan trọng nhất trong chỉ thị Kháng chiến kiến quốc?",
+          "answer": "Củng cố chính quyền"
+        }
+      ]
+    },
+    {
+      "keep": "60d986a96ed7",
+      "question": "Văn kiện nào gắn với nhận định «một bước nhân nhượng cuối cùng» trong quan hệ Việt–Pháp năm 1946?",
+      "removed": [
+        {
+          "id": "b9f88d12b7da",
+          "question": "Hãy hoàn thành từ còn trống trong câu sau \"………… là một bước nhân nhượng cuối cùng. Nhân nhượng nữa là phạm đến chủ quyền của nước, là hại quyền lợi cao trọng của dân tộc!”",
+          "answer": "Tạm ước 14/9"
+        }
+      ]
+    },
+    {
+      "keep": "7b8df2dd3459",
+      "question": "Những khó khăn, thách thức đối với Việt Nam sau cách mạng tháng Tám - 1945:",
+      "removed": [
+        {
+          "id": "31f6641c630d",
+          "question": "Giai đoạn 1945 – 1946, nước ta có những khó khăn nào?",
+          "answer": "Kinh tế, văn hóa, xã hội, thù trong, giặc ngoài"
+        },
+        {
+          "id": "95dae5d38f98",
+          "question": "Những khó khăn, thách thức đối với cách mạng Việt Nam sau cách mạng Tháng Tám năm 1945 là gì?",
+          "answer": "Cả ba đáp án trên."
+        }
+      ]
+    },
+    {
+      "keep": "86f90966c587",
+      "question": "Nhân dân Nam bộ đứng lên kháng chiến chống thực dân Pháp xâm lược bảo vệ chính quyền cách mạng vào ngày nào?",
+      "removed": [
+        {
+          "id": "5b370ced6824",
+          "question": "Thực dân Pháp xâm lược Việt Nam lần thứ 2 vào ngày, tháng, năm nào?",
+          "answer": "Ngày 23/09/1945"
+        }
+      ]
+    },
+    {
+      "keep": "2e1e95a14725",
+      "question": "Hiến pháp đầu tiên của nước Việt Nam dân chủ cộng hoà được thông qua vào ngày tháng năm nào?",
+      "removed": [
+        {
+          "id": "74ec02339206",
+          "question": "Hiến pháp đầu tiên của Nước Việt Nam Dân chủ Cộng hòa được Quốc hội khóa I thông qua vào ngày, tháng, năm nào?",
+          "answer": "09/11/1946."
+        }
+      ]
+    },
+    {
+      "keep": "89e4181f3a31",
+      "question": "Việc hòa hoãn với quân Tưởng nhằm tạo điều kiện gì?",
+      "removed": [
+        {
+          "id": "4c808e86d604",
+          "question": "Tại sao Đảng lại lựa chọn giải pháp thương lượng với Pháp",
+          "answer": "Buộc quân Tưởng phải rút ngay về nước, tránh được tình trạng cùng một lúc phải đối phó với nhiều kẻ thù"
+        }
+      ]
+    },
+    {
+      "keep": "8c556b28cbc0",
+      "question": "Nội dung cơ bản của đường lối kháng chiến chống thực dân Pháp xâm lược giai đoạn 1947 – 1950?",
+      "removed": [
+        {
+          "id": "ccd2a57a444f",
+          "question": "Nội dung cơ bản của đường lối kháng chiến chống thực dân Pháp 1947-1950?",
+          "answer": "Toàn dân, toàn diện, trường kỳ, dựa vào sức mình là chính."
+        }
+      ]
+    },
+    {
+      "keep": "6005ad5e0503",
+      "question": "Đường lối kháng chiến chống Pháp của Đảng được khái quát bằng những nội dung nào?",
+      "removed": [
+        {
+          "id": "e904acbe9911",
+          "question": "Nội dung cơ bản của đường lối kháng chiến chống thực dân Pháp của Đảng ta giai đoạn 1945 – 1947 là:",
+          "answer": "Dựa trên sức mạnh toàn dân, tiến hành kháng chiến toàn dân, toàn diện, lâu dài và dựa vào sức mình là chính"
+        }
+      ]
+    },
+    {
+      "keep": "bef89d746d78",
+      "question": "Mốc lịch sử đánh dấu việc thất bại chiến lược \"đánh nhanh, thắng nhanh\" của thực dân Pháp trong cuộc chiến tranh xâm lược Việt Nam lần thứ 2 là:",
+      "removed": [
+        {
+          "id": "81529ad2068d",
+          "question": "Chiến thắng nào đã căn bản đánh bại âm mưu đánh nhanh, thắng nhanh của thực dân Pháp?",
+          "answer": "Việt Bắc"
+        },
+        {
+          "id": "61856f5986aa",
+          "question": "Chiến thắng nào đã căn bản đánh bại âm mưu “đánh nhanh, thắng nhanh” của thực dân Pháp?",
+          "answer": "Việt Bắc Thu Đông 1947."
+        }
+      ]
+    },
+    {
+      "keep": "bb420f70e5e7",
+      "question": "Chiến thắng Việt Bắc có ý nghĩa đối với cuộc kháng chiến như thế nào?",
+      "removed": [
+        {
+          "id": "4c51e0c12c3e",
+          "question": "Ý nghĩa của chiến thắng Việt Bắc 1947?",
+          "answer": "Làm thất bại âm mưu đánh nhanh thắng nhanh của Pháp"
+        }
+      ]
+    },
+    {
+      "keep": "aa42431d0c63",
+      "question": "Việt Nam đã bắt đầu đặt quan hệ ngoại giao với Trung Quốc, Liên Xô và một số nước khác vào thời điểm nào?",
+      "removed": [
+        {
+          "id": "f673f604462f",
+          "question": "Việt Nam đã bắt đầu đặt quan hệ ngoại giao với Liên Xô vào năm nào?",
+          "answer": "1950"
+        }
+      ]
+    },
+    {
+      "keep": "8fec771d6c3f",
+      "question": "Chiến dịch Điện Biên Phủ đã diễn ra trong ba đợt và trong khoảng thời gian nào:",
+      "removed": [
+        {
+          "id": "485324d30e15",
+          "question": "Chiến dịch Điện Biên Phủ diễn ra trong khoảng thời gian nào?",
+          "answer": "13/3/1954 - 07/5/1954."
+        }
+      ]
+    },
+    {
+      "keep": "11c09bf1cad6",
+      "question": "Mục tiêu của cuộc kháng chiến chống Pháp là gì?",
+      "removed": [
+        {
+          "id": "905253aebe16",
+          "question": "nhiệm vụ hàng đầu của nhân dân ta trong quá trình kháng chiến chống thực dân Pháp:",
+          "answer": "Chống đế quốc giành độc lập dân tộc"
+        }
+      ]
+    },
+    {
+      "keep": "d8177aa4c928",
+      "question": "Ý nghĩa đối với dân tộc của thắng lợi kháng chiến chống Pháp là gì?",
+      "removed": [
+        {
+          "id": "950fe32daccc",
+          "question": "Một trong những ý nghĩa lớn của thắng lợi chống Pháp là việc giải phóng miền nào?",
+          "answer": "Miền Bắc"
+        }
+      ]
+    },
+    {
+      "keep": "d639fe72bc81",
+      "question": "Theo bài giảng, ý nghĩa quốc tế của thắng lợi kháng chiến chống Pháp là gì?",
+      "removed": [
+        {
+          "id": "f988acbb9bef",
+          "question": "Theo bài giảng, thắng lợi chống Pháp góp phần mở đầu sự sụp đổ của loại hình chủ nghĩa thực dân nào?",
+          "answer": "Chủ nghĩa thực dân cũ"
+        }
+      ]
+    },
+    {
+      "keep": "bc1338225470",
+      "question": "Văn kiện quan trọng góp phần vào sự hình thành đường lối kháng chiến chống Mỹ (1954-1956)?",
+      "removed": [
+        {
+          "id": "d1899de8f5f0",
+          "question": "Đây là một trong những văn kiện quan trọng, góp phần vào sự hình thành đường lối kháng chiến chống Mỹ giai đoạn (1954 – 1965)",
+          "answer": "Đề cương Đường lối cách mạng miền Nam"
+        }
+      ]
+    },
+    {
+      "keep": "f8e0ee429b47",
+      "question": "Nghị quyết về đường lối cách mạng miền Nam được thông qua tại Hội nghị TƯ, Đại hội nào?",
+      "removed": [
+        {
+          "id": "40497e898801",
+          "question": "Hội nghị nào của Ban chấp hành Trung ương Đảng (khoá II) đã thông qua Nghị quyết Về Đường lối Cách mạng miền Nam?",
+          "answer": "Hội nghị lần thứ 15."
+        }
+      ]
+    },
+    {
+      "keep": "5fd5afaf5313",
+      "question": "Vai trò của miền Bắc sau Hiệp định Genève được xác định như thế nào?",
+      "removed": [
+        {
+          "id": "c5eac4d55221",
+          "question": "Vì sao nói miền Bắc là hậu phương lớn của miền Nam?",
+          "answer": "Vì miền Bắc chi viện sức người, sức của, xây dựng tiềm lực và bảo vệ căn cứ địa"
+        }
+      ]
+    },
+    {
+      "keep": "b5b75a8ac300",
+      "question": "Tổng tiến công và nổi dậy Xuân 1975 hướng tới mục tiêu nào?",
+      "removed": [
+        {
+          "id": "14a595980bdc",
+          "question": "Nội dung nào phản ánh đúng mục tiêu chiến lược chung của cách mạng Việt Nam giai đoạn 1954–1975?",
+          "answer": "Giải phóng miền Nam, hòa bình và thống nhất đất nước"
+        }
+      ]
+    },
+    {
+      "keep": "7b33b2587095",
+      "question": "Sự kết hợp đấu tranh quân sự, chính trị và ngoại giao thể hiện phương pháp nào?",
+      "removed": [
+        {
+          "id": "2b4cf28f7785",
+          "question": "Bài học về kết hợp đấu tranh trên các mặt trận trong kháng chiến là gì?",
+          "answer": "Phối hợp chặt chẽ quân sự, chính trị, ngoại giao và các mặt trận khác"
+        }
+      ]
+    },
+    {
+      "keep": "1d09a34d14d9",
+      "question": "Bước đột phá đầu tiên đổi mới kinh tế của Đảng tại Hội nghị Trung ương 6 (8 – 1979) chủ trương gì?",
+      "removed": [
+        {
+          "id": "5ec2dbb14b53",
+          "question": "Bước đột phá đầu tiên đổi mới kinh tế của Đảng ta tại Hội nghị TW 6 (8/1979) chủ trương gì?",
+          "answer": "Làm cho “sản xuất bung ra”"
+        },
+        {
+          "id": "7f1b13bf9cc7",
+          "question": "Hội nghị TW 6 khóa IV có ý nghĩa gì?",
+          "answer": "Hội nghị Trung ương 6 khóa IV (8/1979) là bước đột phá đầu tiên, chủ trương làm cho sản xuất bung ra."
+        },
+        {
+          "id": "30fda2a7cec9",
+          "question": "Tư tưởng nổi bật của Nghị quyết Trung ương 6 khóa IV (8/1979) là gì?",
+          "answer": "Làm cho sản xuất bung ra."
+        }
+      ]
+    },
+    {
+      "keep": "bcc7739da517",
+      "question": "Chỉ thị số 100-CT/TW (1/1981) của Đảng ta nhằm thực hiện?",
+      "removed": [
+        {
+          "id": "35d9494864ef",
+          "question": "Chỉ thị số 100 – CT/ TW (1 – 1981) của Đảng nhằm thực hiện?",
+          "answer": "Tháo gỡ những rào cản trong sản xuất nông nghiệp"
+        }
+      ]
+    },
+    {
+      "keep": "56133c59346f",
+      "question": "Bước đột phá thứ ba về đổi mới kinh tế tại Hội nghị Bộ chính trị khóa V (8 – 1986) xem xét vấn đề gì?",
+      "removed": [
+        {
+          "id": "3d0316b4dc24",
+          "question": "Bước đột phá thứ ba về đổi mới kinh tế tại Hội nghị Bộ chính trị khóa V (8-1986) xem xét vấn đề gì?",
+          "answer": "Cơ cấu sản xuất; cải tạo xã hội chủ nghĩa; cơ chế quản lý kinh tế"
+        }
+      ]
+    },
+    {
+      "keep": "9a718e6ee111",
+      "question": "Bước đột phá thứ hai trong đổi mới kinh tế của Đảng tại HN Trung ương 8 khóa V (6 – 1985) chủ trương gì?",
+      "removed": [
+        {
+          "id": "639baafac9e0",
+          "question": "Bước đột phá thứ hai trong đổi mới kinh tế của Đảng tại HN Trung ương 8 khóa V (6/1985) chủ trương gì?",
+          "answer": "Xóa quan liêu bao cấp trong giá và lương."
+        },
+        {
+          "id": "9ec7cbb2c32d",
+          "question": "Bước đột phá thứ hai trong tìm tòi đổi mới kinh tế của Đảng ta tại Hội nghị trung ương VIII khóa 5 (6/1985) chủ trương gì?",
+          "answer": "Xóa bỏ cơ chế tập trung quan liêu, bao cấp"
+        }
+      ]
+    },
+    {
+      "keep": "8ed5af343167",
+      "question": "Nhằm tiếp tục phát triển kinh tế tư nhân, Hội nghị Trung ương 5 khóa XII (5/2017) chủ trương?",
+      "removed": [
+        {
+          "id": "8650ecdb7c9f",
+          "question": "Nhằm tiếp tục phát triển kinh tế tư nhân, Hội nghị TW 5 khóa XII (5/2017) chủ trương?",
+          "answer": "Phát triển kinh tế tư nhân trở thành một động lực quan trọng của nền kinh tế thị trường định hướng xã hội chủ nghĩa"
+        }
+      ]
+    },
+    {
+      "keep": "5191f4502fd8",
+      "question": "Theo Cương lĩnh bổ sung, phát triển năm 2011, cách diễn đạt nào đúng về mục tiêu của xã hội xã hội chủ nghĩa mà nhân dân ta xây dựng?",
+      "removed": [
+        {
+          "id": "b1ff1b32612f",
+          "question": "Cụm từ nào diễn đạt đúng mục tiêu tổng quát của xã hội XHCN trong Cương lĩnh bổ sung, phát triển năm 2011?",
+          "answer": "Dân giàu, nước mạnh, dân chủ, công bằng, văn minh"
+        },
+        {
+          "id": "5fd8f0e8d5e8",
+          "question": "Cụm từ nào đúng thứ tự diễn đạt về xã hội XHCN tại Đại hội XI (2011)?",
+          "answer": "Dân giàu, nước mạnh, dân chủ, công bằng, văn minh"
+        }
+      ]
+    },
+    {
+      "keep": "db59ce763680",
+      "question": "Từ kỳ họp nào sau đây, nước ta có tên gọi là nước CHXHCN Việt Nam?",
+      "removed": [
+        {
+          "id": "920a98359d38",
+          "question": "Từ kỳ họp nào sau đây, Quốc hội quyết định lấy tên nước ta là Cộng hòa Xã hội Chủ nghĩa Việt Nam? ",
+          "answer": "Kỳ họp lần thứ nhất của Quốc hội nước VN thống nhất (7/1976)"
+        }
+      ]
+    },
+    {
+      "keep": "92044504681a",
+      "question": "Nhóm yếu tố nào thuộc nguyên nhân khách quan gây khó khăn kinh tế–xã hội Việt Nam giai đoạn 1975–1986?",
+      "removed": [
+        {
+          "id": "83a9467e9a2d",
+          "question": "Một trong những nguyên nhân khách quan dẫn đến khủng hoảng kinh tế - xã hội trong 10 năm (1975 – 1986) là?",
+          "answer": "Hậu quả của 30 năm chiến tranh, bị bao vây cấm vận"
+        }
+      ]
+    },
+    {
+      "keep": "6b1e103884ae",
+      "question": "Trong 6 bài học chủ yếu qua 10 năm đổi mới tại Đại hội VIII (1996), Đảng ta khẳng định: “Kết hợp chặt chẽ ngay từ đầu đổi mới kinh tế với đổi mới chính trị; lấy đổi mới....làm trọng tâm, đồng thời từng bước đổi mới...”. Điền vào chỗ trống.",
+      "removed": [
+        {
+          "id": "8526af73d088",
+          "question": "Điền vào chỗ trống sau đây: Kết hợp chặt chẽ ngay từ đầu đổi mới kinh tế với đổi mới chính trị, lấy đổi mới ... làm trọng tâm, đồng thời từng bước đổi mới....\".",
+          "answer": "Kinh tế, chính trị"
+        },
+        {
+          "id": "03328a9bf296",
+          "question": "“Kết hợp chặt ngay từ đầu đổi mới kinh tế với chính trị; lấy đổi mới…làm trọng tâm, đồng thời từng bước đổi mới…”",
+          "answer": "Kinh tế; chính trị"
+        },
+        {
+          "id": "da981418cb2b",
+          "question": "Trong các bài học đổi mới được Đại hội VIII (1996) tổng kết, bài học về quan hệ giữa đổi mới kinh tế và đổi mới chính trị là gì?",
+          "answer": "Bài học kết hợp chặt chẽ ngay từ đầu đổi mới kinh tế với đổi mới chính trị. Lấy đổi mới kinh tế làm trọng tâm, đồng thời từng bước đổi mới chính trị"
+        }
+      ]
+    },
+    {
+      "keep": "38c015ed7ded",
+      "question": "Nền tảng tư tưởng và kim chỉ nam cho hành động của Đảng Cộng sản Việt Nam hiện nay là gì?",
+      "removed": [
+        {
+          "id": "a311dbc64288",
+          "question": "Yếu tố nào đóng vai trò là 'kim chỉ nam' cho mọi hoạt động của Đảng Cộng sản Việt Nam?",
+          "answer": "Chủ nghĩa Mác - Lênin và tư tưởng Hồ Chí Minh"
+        }
+      ]
+    },
+    {
+      "keep": "3d2b17b6a0f3",
+      "question": "“Đại hội lần này là Đại hội xây dựng CNXH ở miền Bắc và đấu tranh hòa bình thống nhất nước nhà”. Hãy cho biết đó là Đại hội nào của Đảng?",
+      "removed": [
+        {
+          "id": "2006b519da98",
+          "question": "Đại hội nào của Đảng ta được xác định: “Đại hội lần này là Đại hội xây dựng chủ nghĩa xã hội ở miền Bắc và đấu tranh hòa bình thống nhất nước nhà”?",
+          "answer": "Đại hội đại biểu toàn quốc lần thứ III (9/1960)"
+        }
+      ]
+    },
+    {
+      "keep": "de53e2800785",
+      "question": "Tại Đại hội nào, lần đầu tiên Đảng giương cao ngọn cờ tư tưởng Hồ Chí Minh và khẳng định: “Đảng Cộng sản Việt Nam lấy chủ nghĩa Mác – Lênin và tư tưởng Hồ Chí Minh làm nền tảng tư tưởng và kim chỉ nam cho hành động?",
+      "removed": [
+        {
+          "id": "cb41e3d1ac52",
+          "question": "Tại Đại hội nào, Đảng CSVN lần đầu tiên khẳng định: “Đảng Cộng sản Việt Nam lấy chủ nghĩa Mác – Lênin, tư tưởng Hồ Chí Minh làm nền tảng tư tưởng và kim chỉ nam cho hành động”.",
+          "answer": "Đại hội Đại biểu toàn quốc lần thứ VII (6/1991)"
+        },
+        {
+          "id": "8053929efd1f",
+          "question": "Đại hội nào, lần đầu tiên Đảng ta quyết định lấy chủ nghĩa Mác- Lênin và tư tưởng Hồ Chí Minh làm nền tảng tư tưởng của mình?",
+          "answer": "Đại hội lần thứ VII."
+        }
+      ]
+    },
+    {
+      "keep": "3f59c62a4836",
+      "question": "Đại hội đại biểu toàn quốc lần thứ VIII của Đảng (6 – 1996) xác định nước ta chuyển sang thời kỳ?",
+      "removed": [
+        {
+          "id": "d92eb3811483",
+          "question": "Đại hội VIII chủ trương gì?",
+          "answer": "Chủ trương chuyển sang thời kì đẩy mạnh CNH, HĐH"
+        }
+      ]
+    },
+    {
+      "keep": "f8b4330571b6",
+      "question": "Đại hội nào của Đảng là đại hội mở đầu thời kỳ cả nước đi lên chủ nghĩa xã hội?",
+      "removed": [
+        {
+          "id": "4e1d112e6e75",
+          "question": "Đại hội nào của Đảng ta là đại hội mở đầu thời kỳ cả nước đi lên chủ nghĩa xã hội?",
+          "answer": "Đại hội đại biểu toàn quốc lần thứ IV (1976)"
+        },
+        {
+          "id": "9dacd2b230b3",
+          "question": "Đại hội nào là Đại hội mở đầu cho thời kì cả nước đi lên XHCN?",
+          "answer": "Đại hội IV (12/1976)."
+        }
+      ]
+    },
+    {
+      "keep": "ddc35b93eb1f",
+      "question": "Phương châm đối ngoại Việt Nam là bạn, đối tác tin cậy và là thành viên có trách nhiệm trong cộng đồng quốc tế được xác định tại Đại hội mấy của Đảng?",
+      "removed": [
+        {
+          "id": "9ac7bf779bf5",
+          "question": "Phương châm đối ngoại “Việt Nam là bạn, là đối tác tin cậy và là thành viên có trách nhiệm trong cộng đồng quốc tế được xác định tại Đại hội mấy của Đảng?",
+          "answer": "Đại hội Đại biểu toàn quốc lần thứ XI (1/2011)"
+        }
+      ]
+    },
+    {
+      "keep": "3fb2d4bc67f0",
+      "question": "Tại Đại hội III (9/1960), Đảng xác định cách mạng miền Nam có vai trò như thế nào đối với sự nghiệp giải phóng miền Nam, thực hiện hòa bình, thống nhất đất nước?",
+      "removed": [
+        {
+          "id": "69669470266f",
+          "question": "Tại Đại hội Đại biểu toàn quốc lần thứ III (9/1960) của Đảng xác định nhiệm vụ cách mạng Miền Nam giữ vai trò như thế nào trong cuộc kháng chiến chống đế quốc Mỹ?",
+          "answer": "Quyết định trực tiếp"
+        },
+        {
+          "id": "eb5c12da4f8f",
+          "question": "Vai trò của miền Nam trong cách mạng Việt Nam giai đoạn 1954–1975 là gì?",
+          "answer": "Quyết định trực tiếp đối với sự nghiệp giải phóng miền Nam, thống nhất đất nước"
+        }
+      ]
+    },
+    {
+      "keep": "31d16a0c396d",
+      "question": "Đại hội lần thứ mấy của Đảng ta đã đưa ra khái niệm chặng đường đầu tiên của thời kì quá độ lên xã hội chủ nghĩa?",
+      "removed": [
+        {
+          "id": "cec339f383d6",
+          "question": "Lần đầu tiên Đảng ta đề ra khái niệm “chặng đường đầu tiên của thời kỳ quá độ” là Đại hội?",
+          "answer": "Đại hội lần thứ V (3/1982)"
+        }
+      ]
+    },
+    {
+      "keep": "d0fecea94cdc",
+      "question": "Lần đầu tiên Đảng ta xác định mô hình kinh tế tổng quát của nước ta trong thời kỳ quá độ lên CNXH là nền kinh tế thị trường định hướng xã hội chủ nghĩa tại Đại hội lần thứ mấy?",
+      "removed": [
+        {
+          "id": "8c43b6185b1b",
+          "question": "Đại hội nào của Đảng xác định kinh tế thị trường định hướng XHCN là mô hình kinh tế tổng quát của nước ta trong thời kỳ quá độ lên CNXH?",
+          "answer": "Đại hội Đại biểu toàn quốc lần thứ IX (4/2001)"
+        },
+        {
+          "id": "4e88e411a6d0",
+          "question": "Đại hội nào xác định kinh tế thị trường định hướng XHCH là mô hình kinh tế tổng quát của nước ta trong thời kỳ quá độ?",
+          "answer": "ĐH lần IX (04-2001)"
+        }
+      ]
+    },
+    {
+      "keep": "3030ec714733",
+      "question": "Đại hội lần thứ mấy của Đảng đã quyết định lấy ngày 03/02 là ngày kỷ niệm thành lập Đảng?",
+      "removed": [
+        {
+          "id": "5b25e7f5becd",
+          "question": "Ngày 3/2 hàng năm được quyết định là Ngày kỷ niệm thành lập Đảng tại Đại hội nào?",
+          "answer": "Đại hội đại biểu toàn quốc lần thứ II (1951)"
+        }
+      ]
+    },
+    {
+      "keep": "3369d99d02ae",
+      "question": "Đại hội nào đã quyết định Đảng ta ra hoạt động công khai?",
+      "removed": [
+        {
+          "id": "8a585d59a2bd",
+          "question": "Sau 21 năm lãnh đạo cách mạng Việt Nam, lần đầu tiên Đảng đã tuyên bố ra hoạt động công khai và tiến hành. Đó là Đại hội lần thứ mấy?",
+          "answer": "Đại hội Đại hội Đảng toàn quốc lần thứ hai"
+        }
+      ]
+    },
+    {
+      "keep": "54bd184d7605",
+      "question": "Đảng ta xác định nông nghiệp là “mặt trận hàng đầu” tại Đại hội lần thứ mấy?",
+      "removed": [
+        {
+          "id": "196b10b0da4e",
+          "question": "Đảng ta xác định nông nghiệp là “mặt trận hàng đầu” tại Đại hội nào?",
+          "answer": "Đại hội lần thứ V (3/1982)"
+        }
+      ]
+    },
+    {
+      "keep": "6fd4ce214ae6",
+      "question": "Sau khi đất nước thống nhất, tên Đảng Lao Động việt nam được đổi thành Đảng CỘng Sản Việt Nam tại đại hội lần thứ mấy?",
+      "removed": [
+        {
+          "id": "d4f4e2ab479e",
+          "question": "Sau khi đất nước được thống nhất, tên Đảng Lao động Việt Nam được đổi thành ĐCSVN tại Đại hội lần thứ mấy?",
+          "answer": "Đại hội Đại biểu toàn quốc lần thứ IV (12/1976)"
+        }
+      ]
+    },
+    {
+      "keep": "cc58f3af651f",
+      "question": "Vai trò, vị trí của cách mạng mỗi miền được xác định trong đường lối của Đại hội III năm 1960 như thế nào?",
+      "removed": [
+        {
+          "id": "19164a297094",
+          "question": "Điểm khác biệt căn bản giữa vai trò miền Bắc và miền Nam trong đường lối Đại hội III là gì?",
+          "answer": "Miền Bắc quyết định nhất đối với toàn bộ phát triển cách mạng; miền Nam quyết định trực tiếp giải phóng miền Nam"
+        }
+      ]
+    },
+    {
+      "keep": "08196fb9e0c4",
+      "question": "Vai trò của Đảng trong Cương lĩnh 1991?",
+      "removed": [
+        {
+          "id": "91e4feb155ec",
+          "question": "Bài học số 5 trong Cương lĩnh 1991?",
+          "answer": "Sự lãnh đạo đúng đắn của Đảng là nhân tố hàng đầu bảo đảm thắng lợi của Cách mạng VN"
+        }
+      ]
+    },
+    {
+      "keep": "62d0a7b61d48",
+      "question": "Vai trò của Đảng trong Cương lĩnh 2011?",
+      "removed": [
+        {
+          "id": "44b607db2931",
+          "question": "Bài học số 5 của Đại hội XI (Cương lĩnh 2011)?",
+          "answer": "Sự lãnh đạo đúng đắn của Đảng là nhân tố hàng đầu quyết định thắng lợi của CMVN"
+        }
+      ]
+    },
+    {
+      "keep": "e72e225792d4",
+      "question": "Mục tiêu phát triển được Đảng ta xác định tại Đại hội đại biểu toàn quốc lần thứ XIII (01/2021) nào sau đây là đúng?",
+      "removed": [
+        {
+          "id": "7f4147a4d12f",
+          "question": "Mục tiêu tổng quát của Đại hội XIII là gì?",
+          "answer": "Phấn đấu đến giữa thế kỷ XXI trở thành nước phát triển, theo định hướng xã hội chủ nghĩa."
+        }
+      ]
+    },
+    {
+      "keep": "866dc9f6ba38",
+      "question": "ĐH I đã đánh dấu điều gì?",
+      "removed": [
+        {
+          "id": "98af1ab7434d",
+          "question": "Đại hội đại biểu toàn quốc lần thứ I của Đảng họp vào tháng 3/1935 tại Ma Cao có ý nghĩa gì?",
+          "answer": "Đánh dấu sự phục hồi hệ thống tổ chức của Đảng từ Trung ương đến cơ sở"
+        }
+      ]
+    },
+    {
+      "keep": "ba4c2a85b2ef",
+      "question": "Chính cương Đảng Lao Động Việt Nam tháng 2-1951 đã nêu ra các tính chất của xã hội Việt Nam",
+      "removed": [
+        {
+          "id": "b7df5a86f1f8",
+          "question": "Tính chất xã hội Việt Nam được nêu trong Chính cương của Đảng Lao Động Việt Nam (2/1951) là gì?",
+          "answer": "Dân chủ nhân dân, một phần thuộc địa và nửa phong kiến."
+        },
+        {
+          "id": "f0b87a59babd",
+          "question": "Chính cương Đảng Lao động Việt Nam xác định tính chất xã hội Việt Nam là gì?",
+          "answer": "Dân chủ nhân dân, một phần thuộc địa và nửa phong kiến"
+        }
+      ]
+    },
+    {
+      "keep": "4eb65685dca2",
+      "question": "Theo Chính cương Đảng Lao động Việt Nam (1951), đối tượng của cách mạng Việt Nam là gì?",
+      "removed": [
+        {
+          "id": "7770ce48b63e",
+          "question": "Hai đối tượng của cách mạng Việt Nam được nêu ra tại Chính cương Đảng Lao Động Việt Nam",
+          "answer": "Cả hai phương án A và B"
+        },
+        {
+          "id": "bc5603245c3e",
+          "question": "Theo Chính cương năm 1951, đối tượng cách mạng Việt Nam gồm những lực lượng nào?",
+          "answer": "Thực dân Pháp, can thiệp Mỹ và phong kiến phản động"
+        }
+      ]
+    },
+    {
+      "keep": "22cba4445086",
+      "question": "Chính cương Đảng Lao Động Việt Nam đã nêu ra các nhiệm vụ cơ bản của cách mạng Việt Nam:",
+      "removed": [
+        {
+          "id": "8a3d95f83d75",
+          "question": "Nhiệm vụ cách mạng trong Chính cương năm 1951 bao gồm nội dung nào?",
+          "answer": "Đánh đuổi đế quốc xâm lược, xóa bỏ tàn tích phong kiến, thực hiện người cày có ruộng và phát triển dân chủ nhân dân"
+        }
+      ]
+    },
+    {
+      "keep": "f06f5a13d499",
+      "question": "Lực lượng tạo nên động lực cho cách mạng Việt Nam được nêu ra trong Chính cương Đảng Lao Động Việt Nam",
+      "removed": [
+        {
+          "id": "0bef71eedad6",
+          "question": "Động lực cách mạng theo Chính cương năm 1951 gồm những giai cấp, tầng lớp nào?",
+          "answer": "Công nhân, nông dân, tiểu tư sản, tư sản dân tộc và thân sĩ yêu nước, tiến bộ"
+        }
+      ]
+    },
+    {
+      "keep": "d33813eb306e",
+      "question": "Đại hội đại biểu toàn quốc lần thứ II quyết định công khai hoạt động của Đảng với tên gọi nào?",
+      "removed": [
+        {
+          "id": "6e546cf02b7a",
+          "question": "Tại Đại hội đại biểu toàn quốc lần thứ hai, Đảng quyết định đổi tên thành",
+          "answer": "Đảng Lao Động Việt Nam"
+        }
+      ]
+    },
+    {
+      "keep": "cfd1ce754bb4",
+      "question": "Mối quan hệ giữa cách mạng hai miền theo Đại hội III là gì?",
+      "removed": [
+        {
+          "id": "f9d0754cec11",
+          "question": "Mối quan hệ giữa nhiệm vụ cách mạng hai miền trong kháng chiến chống Mỹ được xác định như thế nào?",
+          "answer": "Gắn chặt và không tách rời nhau"
+        }
+      ]
+    },
+    {
+      "keep": "d3d2671ee7aa",
+      "question": "Theo Nghị quyết 68-NQ/TW ngày 4/5/2025, kinh tế tư nhân có vai trò gì trong nền kinh tế quốc gia?",
+      "removed": [
+        {
+          "id": "4a78f1003e8e",
+          "question": "Theo Nghị quyết 68-NQ/TW (2025), trước Đại hội XIV, kinh tế tư nhân được xác định là động lực ở mức nào?",
+          "answer": "Một động lực quan trọng nhất của nền kinh tế quốc gia."
+        }
+      ]
+    },
+    {
+      "keep": "6c05205baf65",
+      "question": "Đường lối cách mạng chung được Đại hội III xác định gồm những nhiệm vụ nào?",
+      "removed": [
+        {
+          "id": "6c82016daa81",
+          "question": "Đường lối của Đại hội III thể hiện cách thức tiến hành cách mạng như thế nào?",
+          "answer": "Tiến hành đồng thời hai chiến lược cách mạng khác nhau, kết hợp chặt chẽ"
+        }
+      ]
+    }
+  ],
+  "answerConflict": {
+    "retiredId": "5b25e7f5becd",
+    "keep": "3030ec714733",
+    "correctAnswer": "Đại hội III (9/1960)",
+    "source": "https://tulieuvankien.dangcongsan.vn/van-kien-tu-lieu-ve-dang/book/lich-su-dang/lich-su-bien-nien-dang-cong-san-viet-nam-tap-2-175"
+  },
+  "topics": {
+    "truoc1930": 61,
+    "1945-1946": 65,
+    "1946-1954": 92,
+    "1954-1975": 62,
+    "dai-hoi": 122,
+    "1975-1986": 19,
+    "thanh-lap": 77,
+    "1930-1945": 174,
+    "doi-moi": 30
+  }
+}

@@ -15,9 +15,9 @@ Web ôn tập học phần ML019, cập nhật kiến thức đến Đại hội
 - Tóm tắt: 11 mục theo giai đoạn và 14 mục Đại hội I–XIV. Mỗi mục có từ khóa, ba ý chính, 4–5 phần chi tiết (bối cảnh, nhiệm vụ/chủ trương, kết quả/ý nghĩa, mốc và điểm dễ nhầm), nguồn đối chiếu và liên kết luyện chủ đề/đại hội. Có thể mở/thu gọn từng mục hoặc toàn bộ; các phần chi tiết được mở sẵn.
 - Giao diện nền xanh, hỗ trợ máy tính và điện thoại.
 
-Ngân hàng hiện có 856 câu trắc nghiệm, mỗi câu có bốn phương án và một đáp án đúng. 174 thẻ cũ đã được bổ sung phương án nhiễu, làm rõ cách hỏi khi cần. Xem [bảng chuyển đổi](docs/flashcard-conversion-2026-12-13.json).
+Ngân hàng hiện có 702 câu trắc nghiệm, mỗi câu có bốn phương án và một đáp án đúng. Ngày 14/12/2026 đã rà 856 câu, gộp 120 nhóm trùng và bỏ 154 bản lặp; xem [báo cáo gộp câu](docs/question-dedup-2026-12-14.md). Trước khi gộp, 174 thẻ cũ đã được bổ sung phương án nhiễu, làm rõ cách hỏi khi cần. Xem [bảng chuyển đổi](docs/flashcard-conversion-2026-12-13.json).
 
-Đáp án được rà soát ngày 13/12/2026, đối chiếu đến Đại hội XIV tháng 1/2026. Câu hỏi về từng văn kiện giữ đúng mốc lịch sử; phân biệt cách diễn đạt năm 2017 với Nghị quyết 68 năm 2025. Xem [nội dung sửa và nguồn đối chiếu](docs/answer-audit-2026-12-13.md), gồm cả thay đổi ở trường đáp án. Mã câu hỏi được giữ nguyên để bảo toàn bài đang lưu và tiến độ.
+Đáp án được rà soát ngày 13/12/2026, đối chiếu đến Đại hội XIV tháng 1/2026. Câu hỏi về từng văn kiện giữ đúng mốc lịch sử; phân biệt cách diễn đạt năm 2017 với Nghị quyết 68 năm 2025. Xem [nội dung sửa và nguồn đối chiếu](docs/answer-audit-2026-12-13.md), gồm cả thay đổi ở trường đáp án. Mã câu được giữ có ánh xạ từ các bản lặp để bảo toàn sao và tiến độ. Bài ôn đang lưu bỏ các câu trùng; bài thi đang làm giữ nguyên câu và thời hạn cũ.
 
 Đã nhập bốn tài liệu bổ sung: 665 lượt câu nguồn, gộp 109 lượt trùng và thêm 556 mục vào đúng 9 chủ đề hiện có. Bốn câu từng giữ dạng thẻ do thiếu/mơ hồ phương án đã được làm rõ cách hỏi và bổ sung lựa chọn trong lần chuyển đổi. Xem [báo cáo nhập câu hỏi](docs/question-import-2026-12-13.md) và [bảng đối chiếu từng câu nguồn](docs/question-import-2026-12-13.json).
 

@@ -7,14 +7,39 @@ vm.runInNewContext(fs.readFileSync('dist/questions.js','utf8'),context);
 const bank=JSON.parse(JSON.stringify(context.window.QUESTION_BANK));
 const audit=JSON.parse(fs.readFileSync('docs/question-import-2026-12-13.json','utf8'));
 const conversion=JSON.parse(fs.readFileSync("docs/flashcard-conversion-2026-12-13.json","utf8"));
+const before=JSON.parse(fs.readFileSync('docs/question-bank-before-dedup-2026-12-14.json','utf8'));
+const dedup=JSON.parse(fs.readFileSync('docs/question-dedup-2026-12-14.json','utf8'));
 const imported=uid=>get(audit.imports.find(x=>x.sourceUid===uid).targetId);
-const get=id=>{const q=bank.questions.find(q=>q.id===id);assert.ok(q,id);return q;};
+const get=id=>{const q=before.find(q=>q.id===id);assert.ok(q,id);return q;};
 const answerText=id=>{const q=get(id);return q.options[q.answer];};
 
+test('dedup keeps one reviewed version and preserves every source and archived ID',()=>{
+ const active=new Map(bank.questions.map(q=>[q.id,q]));
+ const archived=new Map(bank.retiredQuestions.map(q=>[q.id,q]));
+ assert.deepEqual([dedup.summary.before,dedup.summary.groups,dedup.summary.removed,dedup.summary.after],[856,120,154,702]);
+ assert.equal(archived.size,154);assert.equal(active.size+archived.size,before.length);
+ assert.deepEqual(bank.questionAliases,dedup.aliases);
+ for(const q of before){
+  const target=bank.questionAliases[q.id]||q.id;
+  assert.ok(active.has(target),q.id);assert.ok(!bank.questionAliases[target],q.id);
+  if(target!==q.id)assert.deepEqual(archived.get(q.id),q);
+  const kept=active.get(target);
+  for(const src of q.sources||[])assert.ok((kept.sources||[]).some(s=>JSON.stringify(s)===JSON.stringify(src)),q.id);
+  for(const ref of q.references||[])assert.ok(kept.references.some(r=>JSON.stringify(r)===JSON.stringify(ref)),q.id);
+  if(target===q.id){assert.deepEqual(kept.options,q.options);assert.equal(kept.answer,q.answer);}
+ }
+ const normalize=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g,'');
+ assert.equal(new Set(bank.questions.map(q=>normalize(q.question))).size,702);
+ const kept=active.get('3030ec714733');assert.match(kept.options[kept.answer],/III/);
+ assert.equal(bank.questionAliases['5b25e7f5becd'],kept.id);
+ assert.ok(active.has('098525368707'));assert.ok(active.has('f247517f5d92'));
+ assert.ok(active.has('b5f913065205'));assert.ok(active.has('0d5d2c5afcb3'));
+});
+
 test('bank has unique persistent IDs, valid choices and nonempty card answers',()=>{
-  assert.equal(bank.questions.length,audit.summary.total);
-  assert.equal(new Set(bank.questions.map(q=>q.id)).size,audit.summary.total);
-  assert.equal(bank.questions.filter(q=>q.kind==='choice').length,audit.summary.multipleChoice+conversion.summary.converted);
+  assert.equal(bank.questions.length,dedup.summary.after);
+  assert.equal(new Set(bank.questions.map(q=>q.id)).size,dedup.summary.after);
+  assert.equal(bank.questions.filter(q=>q.kind==='choice').length,dedup.summary.after);
   const topics=new Set(bank.topics.map(t=>t.id));
   for(const q of bank.questions){
     assert.ok(q.question.trim(),q.id);
@@ -85,7 +110,7 @@ test('reviewed source import covers all 665 occurrences without losing old IDs o
   assert.equal(audit.imports.length,665);
   assert.equal(new Set(audit.imports.map(x=>x.sourceUid)).size,665);
   assert.equal(audit.preservedIds.length,300);
-  assert.deepEqual(bank.questions.slice(0,300).map(q=>q.id),audit.preservedIds);
+  assert.deepEqual(before.slice(0,300).map(q=>q.id),audit.preservedIds);
   assert.equal(bank.topics.length,9);
   for(const row of audit.imports){
     const q=get(row.targetId);
@@ -117,7 +142,7 @@ test('corrected option text, inline option order and malformed sources survive i
   assert.match(answer('doc150-19-19'),/Phạm Tuấn Tài; Nguyễn Thái Học/);
   assert.equal(answer('doc150-22-22'),'Tháng 3/1929.');
   assert.match(answer('doc150-221-223'),/16\/5\/1955.*Cát Bà - Cát Hải/);
-  for(const q of bank.questions.slice(300)){
+  for(const q of before.slice(300)){
     assert.doesNotMatch(q.question+JSON.stringify(q.options||[]),/GỢI Ý ÔN TẬP|Downloaded by|studocu\.com|Câu \d+:/i,q.id);
   }
 });
@@ -158,14 +183,14 @@ test('study summaries cover existing topics and all fourteen congresses with sou
 
 test('all 174 former cards have four authored choices and preserve the other 682 records',()=>{
  const crypto=require('node:crypto');
- const converted=bank.questions.filter(q=>q.convertedFrom==='card');
+ const converted=before.filter(q=>q.convertedFrom==='card');
  assert.equal(converted.length,174);assert.equal(bank.questions.filter(q=>q.kind==='card').length,0);
- assert.equal(bank.questions.filter(q=>q.kind==='choice').length,856);
+ assert.equal(before.filter(q=>q.kind==='choice').length,856);
  for(const row of conversion.records){
   const q=get(row.id);assert.equal(q.options[q.answer],row.correctAnswer,row.id);
   assert.deepEqual(q.options,row.options,row.id);assert.equal(q.textAnswer,row.originalAnswer,row.id);
  }
- const old=bank.questions.filter(q=>!q.convertedFrom);
+ const old=before.filter(q=>!q.convertedFrom);
  const hash=crypto.createHash('sha256').update(JSON.stringify(old)).digest('hex');
  assert.equal(hash,conversion.unchangedChoicesSha256);
  const counts=[0,1,2,3].map(n=>converted.filter(q=>q.answer===n).length);

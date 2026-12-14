@@ -1,7 +1,11 @@
 (() => {
   'use strict';
-  const { topics, questions, congresses } = window.QUESTION_BANK;
-  const byId = new Map(questions.map(q => [q.id, q]));
+  const { topics, questions, congresses, retiredQuestions = [], questionAliases = {} } = window.QUESTION_BANK;
+  // Retired versions are only used to resume old sessions with their original
+  // option order. Every new practice/exam draws from the active bank.
+  const byId = new Map([...questions, ...retiredQuestions].map(q => [q.id, q]));
+  const activeById = new Map(questions.map(q => [q.id, q]));
+  const canonicalId = id => questionAliases[id] || id;
   const app = document.querySelector('#app');
   const header = document.querySelector('#header-actions');
   const dialog = document.querySelector('#confirm-dialog');
@@ -9,7 +13,7 @@
   const EXAM_STORAGE = 'lsd-exam-v1';
   const EXAM_SIZE = 50;
   const EXAM_MS = 50 * 60 * 1000;
-  const learning = window.LearningStore.create({ getItem: key => { try { return localStorage.getItem(key); } catch { return null; } }, setItem: (key, value) => localStorage.setItem(key, value) }, questions);
+  const learning = window.LearningStore.create({ getItem: key => { try { return localStorage.getItem(key); } catch { return null; } }, setItem: (key, value) => localStorage.setItem(key, value) }, questions, () => Date.now(), { aliases: questionAliases, retiredQuestions });
   const reviewNames = { 'wrong-starred': 'Câu sai và có sao', wrong: 'Câu sai', frequent: 'Sai nhiều lần', flagged: 'Đã đánh dấu sao' };
   const icons = {
     topics: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
@@ -50,6 +54,21 @@
         }
       }
       if (saved.mode === 'exam' && (!Number.isFinite(saved.deadline) || saved.ids.length !== EXAM_SIZE || new Set(saved.ids).size !== EXAM_SIZE)) return null;
+      if (saved.mode === 'practice' && new Set(saved.ids.map(canonicalId)).size !== saved.ids.length) {
+        learning.importSession(saved);
+        const currentId = saved.ids[saved.index];
+        const representatives = new Map();
+        for (const id of saved.ids) {
+          const key = canonicalId(id), prior = representatives.get(key);
+          if (!prior || id === currentId || (prior !== currentId && !Object.hasOwn(saved.answers, prior) && Object.hasOwn(saved.answers, id))) representatives.set(key, id);
+        }
+        saved.ids = [...representatives.values()];
+        saved.index = saved.ids.indexOf(representatives.get(canonicalId(currentId)));
+        for (const field of ['answers', 'grades', 'ratings', 'revealed', 'legacyCardGrades'])
+          saved[field] = Object.fromEntries(Object.entries(saved[field]).filter(([id]) => saved.ids.includes(id)));
+        saved.flags = saved.ids.filter(id => learning.get(id).flagged);
+        try { localStorage.setItem(key, JSON.stringify(saved)); } catch {}
+      }
       return saved;
     } catch { return null; }
   }
@@ -65,7 +84,9 @@
     return a;
   }
   function startPractice(topic = null, congress = null, selection = null, label = null, index = 0) {
-    const pool = selection || questions.filter(q => (!topic || q.topic === topic) && (!congress || q.congresses.includes(congress)));
+    const pool = selection
+      ? [...new Map(selection.map(q => { const id = canonicalId(q.id); return [id, activeById.get(id)]; })).values()].filter(Boolean)
+      : questions.filter(q => (!topic || q.topic === topic) && (!congress || q.congresses.includes(congress)));
     if (!pool.length) return;
     let ordered = selection ? pool : shuffled(pool);
     if (!selection) {

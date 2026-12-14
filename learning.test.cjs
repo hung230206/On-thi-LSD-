@@ -2,6 +2,48 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {create,DAY,KEY}=require('./dist/learning.js');
 const qs=[{id:'a',kind:'choice',answer:1},{id:'b',kind:'choice',answer:0},{id:'c',kind:'card'},{id:'d',kind:'card'}];
+
+test('duplicate histories merge once, retain latest outcome and share stars',()=>{
+ const memory=new Map(),storage={getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)};
+ const active=[{id:'keep',kind:'choice',answer:2}],retiredQuestions=[{id:'old',kind:'choice',answer:0,convertedFrom:'card'}];
+ const config={aliases:{old:'keep'},retiredQuestions};
+ storage.setItem(KEY,JSON.stringify({version:1,questions:{
+  keep:{attempts:2,correct:1,wrong:1,lastCorrect:true,lastAt:100,flagged:false},
+  old:{attempts:3,correct:2,wrong:1,lastCorrect:false,lastAt:200,flagged:true,rating:0}
+ },events:{'legacy:old':200},exams:{},migrations:{}}));
+ let s=create(storage,active,()=>1000,config);
+ assert.equal(s.get('keep').attempts,5);assert.equal(s.get('old').attempts,5);
+ assert.equal(s.get('keep').lastCorrect,false);assert.equal(s.get('keep').flagged,true);
+ assert.equal(s.stats().learned,1);assert.equal(s.stats().choiceAttempts,2);assert.equal(s.stats().choiceCorrect,1);
+ assert.deepEqual(s.pool('wrong-starred').map(q=>q.id),['keep']);
+ const legacy={id:'legacy',mode:'practice',startedAt:200,ids:['old'],answers:{},grades:{old:false},flags:[]};
+ s.importSession(legacy);assert.equal(s.get('keep').attempts,5);
+ s.record('old',true,s.eventId(legacy,'old'));s.record('old',true,s.eventId(legacy,'old'));
+ assert.equal(s.get('keep').attempts,6);assert.equal(s.stats().choiceAttempts,3);
+ s.setFlag('old',false);s=create(storage,active,()=>1000,config);
+ assert.equal(s.get('keep').attempts,6);assert.equal(s.get('keep').flagged,false);
+ assert.equal(s.get('keep').lastCorrect,true);assert.equal(s.pool('wrong-starred').length,0);
+ assert.ok(!s.snapshot().questions.old);
+});
+
+test('saved exams grade original option orders while recording canonical questions',()=>{
+ const memory=new Map(),storage={getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)};
+ const s=create(storage,[{id:'keep',kind:'choice',answer:2}],()=>1000,{aliases:{old:'keep'},retiredQuestions:[{id:'old',kind:'choice',answer:0}]});
+ const exam={id:'exam',mode:'exam',status:'active',ids:['keep','old'],answers:{keep:2,old:0},flags:['old']};
+ s.importSession(exam);assert.equal(s.stats().choiceAttempts,0);assert.equal(s.get('keep').flagged,true);
+ exam.status='finished';exam.finishedAt=500;s.importSession(exam);s.importSession(exam);
+ assert.equal(s.stats().learned,1);assert.equal(s.stats().choiceAttempts,2);assert.equal(s.stats().choiceCorrect,2);
+ assert.equal(s.snapshot().exams.exam.correct,2);
+});
+
+test('retired card self-ratings do not become MC attempts on a non-card survivor',()=>{
+ const memory=new Map(),storage={getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)};
+ const config={aliases:{old:'keep'},retiredQuestions:[{id:'old',kind:'choice',answer:0,convertedFrom:'card'}]};
+ const active=[{id:'keep',kind:'choice',answer:2}];const s=create(storage,active,()=>1000,config);
+ s.importSession({id:'legacy',mode:'practice',startedAt:100,ids:['old'],answers:{},grades:{old:true},flags:[]});
+ assert.equal(s.stats().learned,1);assert.equal(s.stats().choiceAttempts,0);
+ assert.equal(create(storage,active,()=>1000,config).stats().choiceAttempts,0);
+});
 function setup(){const memory=new Map();let now=1000000;const storage={getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)};return {store:create(storage,qs,()=>now),storage,advance:ms=>now+=ms,now:()=>now};}
 test('answers count once across migration/reload, MC accuracy excludes cards',()=>{
  const {store:s,storage}=setup();s.record('a',false,'first');s.record('a',true,'second');s.record('a',true,'second');s.rate('c',2,'card');

@@ -12,7 +12,7 @@ Web ôn tập học phần ML019, cập nhật kiến thức đến Đại hội
 - Bảng số câu gồm 5 cột, có thể thu gọn; nhấn số để chuyển câu. Đánh dấu sao trong cả ôn luyện và thi thử.
 - Tiến độ theo chủ đề và từng đại hội: số câu đã học, tỉ lệ đúng trắc nghiệm, số câu đã đánh dấu sao.
 - Ôn lại câu sai ở lần gần nhất, câu sai từ hai lần trở lên, câu đã đánh dấu sao.
-- Tóm tắt: 11 mục theo giai đoạn và 14 mục Đại hội I–XIV. Mỗi mục có từ khóa, ba ý chính, 4–5 phần chi tiết (bối cảnh, nhiệm vụ/chủ trương, kết quả/ý nghĩa, mốc và điểm dễ nhầm), nguồn đối chiếu và liên kết luyện chủ đề/đại hội. Có thể mở/thu gọn từng mục hoặc toàn bộ; các phần chi tiết được mở sẵn.
+- Tóm tắt: 11 mục theo giai đoạn và 14 mục Đại hội I–XIV. Mỗi mục có từ khóa, ba ý chính, 4–5 phần chi tiết (bối cảnh, nhiệm vụ/chủ trương, kết quả/ý nghĩa, mốc và điểm dễ nhầm), nguồn đối chiếu và liên kết luyện chủ đề/đại hội. Đại hội I, IV, V có mục riêng “Hạn chế cần nhớ”, kèm từ khóa và nguồn giáo trình. Có thể mở/thu gọn từng mục hoặc toàn bộ; các phần chi tiết được mở sẵn.
 - Giao diện nền xanh, hỗ trợ máy tính và điện thoại.
 
 Ngân hàng hiện có 702 câu trắc nghiệm, mỗi câu có bốn phương án và một đáp án đúng. Ngày 14/12/2026 đã rà 856 câu, gộp 120 nhóm trùng và bỏ 154 bản lặp; xem [báo cáo gộp câu](docs/question-dedup-2026-12-14.md). Trước khi gộp, 174 thẻ cũ đã được bổ sung phương án nhiễu, làm rõ cách hỏi khi cần. Xem [bảng chuyển đổi](docs/flashcard-conversion-2026-12-13.json).

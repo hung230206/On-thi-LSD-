@@ -76,6 +76,6 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
   await click('home');await click('resume-exam');
   assert.equal(await page.locator('.number-button').count(),50);
   assert.deepEqual(errors,[]);
-  console.log(JSON.stringify({passed:true,url:process.env.BASE_URL||'local',checks:['timeline removed','11 stage summaries','all 14 congresses','keyboard tab switch','reading keeps progress and stars','all 25 practice links','sources available','101 detailed sections','individual keyboard collapse','expand and collapse all','expanded and collapsed responsive','goals labeled as goals','320/390/768/1440 responsive','active exam preserved','no browser errors']}));
+  console.log(JSON.stringify({passed:true,url:process.env.BASE_URL||'local',checks:['timeline removed','11 stage summaries','all 14 congresses','keyboard tab switch','reading keeps progress and stars','all 25 practice links','sources available','104 detailed sections','individual keyboard collapse','expand and collapse all','expanded and collapsed responsive','goals labeled as goals','320/390/768/1440 responsive','active exam preserved','no browser errors']}));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

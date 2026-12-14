@@ -60,6 +60,7 @@
       const saved = JSON.parse(localStorage.getItem(key));
       if (!saved || !Array.isArray(saved.ids) || !saved.ids.length || saved.ids.some(id => !byId.has(id))) return null;
       if (!['exam', 'practice'].includes(saved.mode) || !['active', 'finished'].includes(saved.status)) return null;
+      if (sharedTopic && saved.mode !== 'practice') return null;
       if (!saved.answers || typeof saved.answers !== 'object' || !saved.revealed || !saved.grades || !Array.isArray(saved.flags)) return null;
       saved.index = Math.max(0, Math.min(saved.ids.length - 1, Number(saved.index) || 0));
       saved.ratings ||= {};
@@ -114,6 +115,7 @@
     save(); screen = 'session'; render(); window.scrollTo(0, 0);
   }
   function startExam() {
+    if (sharedTopic) return;
     const pool = questions.filter(q => q.kind === 'choice');
     if (pool.length < EXAM_SIZE) return;
     const now = Date.now();
@@ -196,6 +198,10 @@
     return `<div class="feedback" aria-live="polite"><p class="verdict ${good ? 'correct' : 'wrong'}">${verdict}</p><h3>Giải thích</h3><p>${esc(q.explanation)}</p>${sourceMarkup(q)}</div>`;
   }
   function renderHeader() {
+    if (sharedTopic) {
+      header.innerHTML = screen === 'home' ? '' : `<button class="text-button" data-action="home">${svg('home')}<span>Trang chủ</span></button>`;
+      return;
+    }
     const ongoingExam = read(EXAM_STORAGE);
     const resumeButton = screen === 'home'
       ? ongoingExam?.status === 'active' ? '<button class="resume-button" data-action="resume-exam">Tiếp tục thi thử</button>' : state?.status === 'active' ? '<button class="resume-button" data-action="resume">Tiếp tục</button>' : ''
@@ -203,10 +209,8 @@
     header.innerHTML = `<div class="nav-links"><button class="text-button ${screen === 'progress' ? 'nav-active' : ''}" data-action="progress">Tiến độ</button><button class="text-button ${screen === 'summary' ? 'nav-active' : ''}" data-action="summary">Tóm tắt</button></div>${resumeButton}`;
   }
   function home() {
-    if (sharedTopic) return `<div class="home"><p class="eyebrow">Lịch sử Đảng Cộng sản Việt Nam</p><h1>${esc(sharedTopic.name)}</h1><div class="modes">
+    if (sharedTopic) return `<div class="home"><p class="eyebrow">Lịch sử Đảng Cộng sản Việt Nam</p><h1>${esc(sharedTopic.name)}</h1><div class="modes single-mode">
       <button class="mode featured" data-action="mixed"><span class="mode-icon">${svg('book')}</span><h2>Ôn luyện</h2><p>${questions.length} câu</p></button>
-      ${questions.filter(q => q.kind === 'choice').length >= EXAM_SIZE ? `<button class="mode" data-action="exam-setup"><span class="mode-icon">${svg('exam')}</span><h2>Thi thử</h2><p>50 câu · 50 phút</p></button>` : ''}
-      <button class="mode" data-action="review-saved"><span class="mode-icon">${svg('flag')}</span><h2>Ôn câu sai và có sao</h2><p>${learning.pool('wrong-starred').length} câu</p></button>
     </div></div>`;
     return `<div class="home"><p class="eyebrow">Lịch sử Đảng Cộng sản Việt Nam</p><h1>Ôn tập</h1><div class="modes">
       <button class="mode featured" data-action="topics"><span class="mode-icon">${svg('topics')}</span><h2>Học theo chủ đề</h2><p>${topics.length} chủ đề</p></button>
@@ -340,12 +344,13 @@
   }
   function render() {
     clearInterval(tickHandle);
+    if (sharedTopic && !['home', 'session', 'complete'].includes(screen)) screen = 'home';
     if (!state && ['session', 'complete', 'result'].includes(screen)) screen = 'home';
     const views = { home, topics: topicsPage, congresses: congressPage, 'exam-setup': examSetup, session, result: resultsPage, complete: completePage, progress: progressPage, review: reviewPage, summary: summaryPage };
     renderHeader(); app.innerHTML = (views[screen] || home)();
     const grid = app.querySelector('.number-grid'), active = grid?.querySelector('.current');
     if (grid && active && navOpen) grid.scrollTop = Math.max(0, active.offsetTop - grid.offsetTop - grid.clientHeight / 2 + active.clientHeight / 2);
-    if (['result', 'complete'].includes(screen) && sessionWrong().length) app.querySelector('.result-actions').insertAdjacentHTML('beforeend', '<button class="button secondary" data-action="session-wrong">Ôn câu sai</button>');
+    if (!sharedTopic && ['result', 'complete'].includes(screen) && sessionWrong().length) app.querySelector('.result-actions').insertAdjacentHTML('beforeend', '<button class="button secondary" data-action="session-wrong">Ôn câu sai</button>');
     document.title = screen === 'session' && state?.mode === 'exam' ? `${timerText()} · Thi thử · Lịch sử Đảng` : sharedTopic ? `${sharedTopic.name} · Lịch sử Đảng` : 'Lịch sử Đảng';
     if (screen === 'result') applyFilter();
     // A single timer remains active even when the learner returns to the homepage.
@@ -416,7 +421,10 @@
     if (action === 'session-wrong') startPractice(null, null, sessionWrong(), 'Câu sai');
     if (action === 'home') goHome();
     if (action === 'topics') { if (sharedTopic) goHome(); else { screen = 'topics'; render(); window.scrollTo(0, 0); } }
-    if (action === 'mixed') startPractice(sharedTopic?.id || null);
+    if (action === 'mixed') {
+      if (sharedTopic && state?.mode === 'practice' && state.status === 'active') resume();
+      else startPractice(sharedTopic?.id || null);
+    }
     if (action === 'exam-setup') { screen = 'exam-setup'; render(); }
     if (action === 'start-exam' || action === 'retry-exam') startExam();
     if (action === 'retry-practice') startPractice(state.topic, state.congress, state.label ? shuffled(state.ids.map(id => byId.get(id))) : null, state.label);

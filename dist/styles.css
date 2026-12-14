@@ -17,3 +17,5 @@
 @media(prefers-reduced-motion:reduce){.flashcard-inner{transition:none}}
 
 .flag-button.active svg{fill:#ffefbf;stroke:#b57b13}
+
+.modes.single-mode{grid-template-columns:1fr}

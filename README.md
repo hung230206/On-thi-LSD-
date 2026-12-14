@@ -23,7 +23,7 @@ Ngân hàng hiện có 702 câu trắc nghiệm, mỗi câu có bốn phương �
 
 ## Chia sẻ riêng một chủ đề
 
-Link [chủ đề 1 — Việt Nam trước năm 1930](https://hung230206.github.io/On-thi-LSD-/?share=truoc1930) chỉ hiện ôn luyện, thi thử, câu sai/có sao, tiến độ và tóm tắt của chủ đề đó. Đề thi lấy 50 câu trong chủ đề, thời gian 50 phút. Chủ đề có dưới 50 câu không hiện chế độ thi thử.
+Link [chủ đề 1 — Việt Nam trước năm 1930](https://hung230206.github.io/On-thi-LSD-/?share=truoc1930) chỉ hiện một ô “Ôn luyện” của chủ đề đó. Tiến độ, tóm tắt, thi thử và các chế độ ôn khác được ẩn trong link chia sẻ. Nhấn “Ôn luyện” để tiếp tục bài đang làm; giải thích đáp án, bảng số câu và sao trong bài vẫn được giữ.
 
 Tham số `share` nhận mã chủ đề trong `questions.js`. Bài đang làm, tiến độ, sao và tùy chọn điều hướng của link chia sẻ được lưu riêng theo chủ đề trên cùng trình duyệt, không ghi đè dữ liệu của web đầy đủ. Đây là chế độ giới hạn giao diện, không phải cơ chế phân quyền truy cập dữ liệu.
 

@@ -1,6 +1,22 @@
 (() => {
   'use strict';
-  const { topics, questions, congresses, retiredQuestions = [], questionAliases = {} } = window.QUESTION_BANK;
+  const bank = window.QUESTION_BANK;
+  const params = new URLSearchParams(window.location.search);
+  const sharedTopic = params.has('share') ? bank.topics.find(t => t.id === params.get('share')) : null;
+  if (params.has('share') && !sharedTopic) {
+    document.querySelector('#app').innerHTML = '<p class="empty">Không tìm thấy chủ đề.</p>';
+    return;
+  }
+  const topics = sharedTopic ? [sharedTopic] : bank.topics;
+  const questions = sharedTopic ? bank.questions.filter(q => q.topic === sharedTopic.id) : bank.questions;
+  const activeIds = new Set(questions.map(q => q.id));
+  const questionAliases = Object.fromEntries(Object.entries(bank.questionAliases || {}).filter(([, id]) => activeIds.has(id)));
+  const retiredQuestions = (bank.retiredQuestions || []).filter(q => activeIds.has(questionAliases[q.id] || q.id));
+  const congresses = !sharedTopic || sharedTopic.id === 'dai-hoi' ? bank.congresses : [];
+  const summaries = Object.fromEntries(Object.entries(window.STUDY_SUMMARIES).map(([tab, items]) => [tab,
+    sharedTopic ? items.filter(item => item.topic === sharedTopic.id) : items
+  ]));
+  const storageKey = key => sharedTopic ? `${key}:share:${sharedTopic.id}` : key;
   // Retired versions are only used to resume old sessions with their original
   // option order. Every new practice/exam draws from the active bank.
   const byId = new Map([...questions, ...retiredQuestions].map(q => [q.id, q]));
@@ -9,11 +25,11 @@
   const app = document.querySelector('#app');
   const header = document.querySelector('#header-actions');
   const dialog = document.querySelector('#confirm-dialog');
-  const STORAGE = 'lsd-study-v1';
-  const EXAM_STORAGE = 'lsd-exam-v1';
+  const STORAGE = storageKey('lsd-study-v1');
+  const EXAM_STORAGE = storageKey('lsd-exam-v1');
   const EXAM_SIZE = 50;
   const EXAM_MS = 50 * 60 * 1000;
-  const learning = window.LearningStore.create({ getItem: key => { try { return localStorage.getItem(key); } catch { return null; } }, setItem: (key, value) => localStorage.setItem(key, value) }, questions, () => Date.now(), { aliases: questionAliases, retiredQuestions });
+  const learning = window.LearningStore.create({ getItem: key => { try { return localStorage.getItem(storageKey(key)); } catch { return null; } }, setItem: (key, value) => localStorage.setItem(storageKey(key), value) }, questions, () => Date.now(), { aliases: questionAliases, retiredQuestions });
   const reviewNames = { 'wrong-starred': 'Câu sai và có sao', wrong: 'Câu sai', frequent: 'Sai nhiều lần', flagged: 'Đã đánh dấu sao' };
   const icons = {
     topics: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
@@ -34,10 +50,10 @@
   let screen = 'home';
   let reviewFilter = 'all';
   let reviewMode = 'wrong';
-  let summaryTab = 'stages';
-  const summaryDetailsOpen = new Set(Object.entries(window.STUDY_SUMMARIES).flatMap(([tab, items]) => items.map(item => `${tab}:${item.id}`)));
+  let summaryTab = Object.keys(summaries).find(tab => summaries[tab].length) || 'stages';
+  const summaryDetailsOpen = new Set(Object.entries(summaries).flatMap(([tab, items]) => items.map(item => `${tab}:${item.id}`)));
   let navOpen = window.matchMedia('(min-width: 951px)').matches;
-  try { const pref = JSON.parse(localStorage.getItem('lsd-ui-v1')); if (typeof pref?.navOpen === 'boolean') navOpen = pref.navOpen; } catch {}
+  try { const pref = JSON.parse(localStorage.getItem(storageKey('lsd-ui-v1'))); if (typeof pref?.navOpen === 'boolean') navOpen = pref.navOpen; } catch {}
   let tickHandle;
   function read(key = STORAGE) {
     try {
@@ -101,7 +117,7 @@
     const pool = questions.filter(q => q.kind === 'choice');
     if (pool.length < EXAM_SIZE) return;
     const now = Date.now();
-    state = { id: crypto.randomUUID(), mode: 'exam', topic: null, ids: shuffled(pool).slice(0, EXAM_SIZE).map(q => q.id), index: 0, answers: {}, grades: {}, ratings: {}, revealed: {}, flags: [], status: 'active', startedAt: now, deadline: now + EXAM_MS };
+    state = { id: crypto.randomUUID(), mode: 'exam', topic: sharedTopic?.id || null, ids: shuffled(pool).slice(0, EXAM_SIZE).map(q => q.id), index: 0, answers: {}, grades: {}, ratings: {}, revealed: {}, flags: [], status: 'active', startedAt: now, deadline: now + EXAM_MS };
     learning.importSession(state);
     save(); screen = 'session'; render(); window.scrollTo(0, 0);
   }
@@ -187,6 +203,11 @@
     header.innerHTML = `<div class="nav-links"><button class="text-button ${screen === 'progress' ? 'nav-active' : ''}" data-action="progress">Tiến độ</button><button class="text-button ${screen === 'summary' ? 'nav-active' : ''}" data-action="summary">Tóm tắt</button></div>${resumeButton}`;
   }
   function home() {
+    if (sharedTopic) return `<div class="home"><p class="eyebrow">Lịch sử Đảng Cộng sản Việt Nam</p><h1>${esc(sharedTopic.name)}</h1><div class="modes">
+      <button class="mode featured" data-action="mixed"><span class="mode-icon">${svg('book')}</span><h2>Ôn luyện</h2><p>${questions.length} câu</p></button>
+      ${questions.filter(q => q.kind === 'choice').length >= EXAM_SIZE ? `<button class="mode" data-action="exam-setup"><span class="mode-icon">${svg('exam')}</span><h2>Thi thử</h2><p>50 câu · 50 phút</p></button>` : ''}
+      <button class="mode" data-action="review-saved"><span class="mode-icon">${svg('flag')}</span><h2>Ôn câu sai và có sao</h2><p>${learning.pool('wrong-starred').length} câu</p></button>
+    </div></div>`;
     return `<div class="home"><p class="eyebrow">Lịch sử Đảng Cộng sản Việt Nam</p><h1>Ôn tập</h1><div class="modes">
       <button class="mode featured" data-action="topics"><span class="mode-icon">${svg('topics')}</span><h2>Học theo chủ đề</h2><p>${topics.length} chủ đề</p></button>
       <button class="mode" data-action="mixed"><span class="mode-icon">${svg('mix')}</span><h2>Học trộn tất cả chủ đề</h2><p>${questions.length} câu</p></button>
@@ -226,7 +247,7 @@
   function progressPage() {
     const s = learning.stats();
     const need = new Set(['wrong', 'flagged', 'due'].flatMap(f => learning.pool(f).map(q => q.id))).size;
-    return `<div class="page-head"><h1>Tiến độ học tập</h1></div><div class="stats-grid"><section><strong>${s.learned} / ${s.total}</strong><span>Đã học</span></section><section><strong>${s.accuracy == null ? '—' : s.accuracy + '%'}</strong><span>Tỉ lệ đúng trắc nghiệm</span><small>${s.choiceCorrect} / ${s.choiceAttempts} lượt trả lời</small></section><section><strong>${learning.pool('flagged').length}</strong><span>Đã đánh dấu sao</span></section><button data-action="review"><strong>${need}</strong><span>Câu cần ôn</span></button></div><section class="progress-table">${progressRows(topics.map(t => ({ name: t.name, pool: questions.filter(q => q.topic === t.id) })))}</section><details class="congress-progress"><summary>Đại hội I–XIV</summary><section class="progress-table">${progressRows(congresses.map(r => ({ name: `Đại hội ${r}`, pool: questions.filter(q => q.topic === 'dai-hoi' && q.congresses.includes(r)) })))}</section></details>`;
+    return `<div class="page-head"><h1>Tiến độ học tập</h1></div><div class="stats-grid"><section><strong>${s.learned} / ${s.total}</strong><span>Đã học</span></section><section><strong>${s.accuracy == null ? '—' : s.accuracy + '%'}</strong><span>Tỉ lệ đúng trắc nghiệm</span><small>${s.choiceCorrect} / ${s.choiceAttempts} lượt trả lời</small></section><section><strong>${learning.pool('flagged').length}</strong><span>Đã đánh dấu sao</span></section><button data-action="review"><strong>${need}</strong><span>Câu cần ôn</span></button></div><section class="progress-table">${progressRows(topics.map(t => ({ name: t.name, pool: questions.filter(q => q.topic === t.id) })))}</section>${congresses.length ? `<details class="congress-progress"><summary>Đại hội I–XIV</summary><section class="progress-table">${progressRows(congresses.map(r => ({ name: `Đại hội ${r}`, pool: questions.filter(q => q.topic === 'dai-hoi' && q.congresses.includes(r)) })))}</section></details>` : ''}`;
   }
   function reviewPage() {
     const pool = learning.pool(reviewMode);
@@ -236,10 +257,10 @@
     }).join('')}</div>` : '<p class="empty">0 câu</p>'}`;
   }
   function summaryPage() {
-    const items = window.STUDY_SUMMARIES[summaryTab];
+    const items = summaries[summaryTab];
     const allOpen = items.every(item => summaryDetailsOpen.has(`${summaryTab}:${item.id}`));
     return `<div class="page-head summary-page-head"><h1>Tóm tắt</h1><button class="text-button" data-action="summary-expand" aria-expanded="${allOpen}">${allOpen ? 'Thu gọn tất cả' : 'Mở rộng tất cả'}</button></div>
-      <div class="summary-tabs" role="group" aria-label="Nội dung tóm tắt">${[['stages', 'Giai đoạn'], ['congresses', 'Đại hội Đảng']].map(([id, name]) => `<button class="filter ${summaryTab === id ? 'active' : ''}" data-summary-tab="${id}" aria-pressed="${summaryTab === id}">${name}</button>`).join('')}</div>
+      ${Object.values(summaries).filter(items => items.length).length > 1 ? `<div class="summary-tabs" role="group" aria-label="Nội dung tóm tắt">${[['stages', 'Giai đoạn'], ['congresses', 'Đại hội Đảng']].filter(([id]) => summaries[id].length).map(([id, name]) => `<button class="filter ${summaryTab === id ? 'active' : ''}" data-summary-tab="${id}" aria-pressed="${summaryTab === id}">${name}</button>`).join('')}</div>` : ''}
       <div class="summary-grid">${items.map(item => `<article class="summary-card" data-summary-id="${esc(item.id)}">
         <div class="summary-heading"><h2>${esc(item.title)}</h2><span>${esc(item.period)}</span></div>
         ${item.subtitle ? `<p class="summary-subtitle">${esc(item.subtitle)}</p>` : ''}
@@ -325,7 +346,7 @@
     const grid = app.querySelector('.number-grid'), active = grid?.querySelector('.current');
     if (grid && active && navOpen) grid.scrollTop = Math.max(0, active.offsetTop - grid.offsetTop - grid.clientHeight / 2 + active.clientHeight / 2);
     if (['result', 'complete'].includes(screen) && sessionWrong().length) app.querySelector('.result-actions').insertAdjacentHTML('beforeend', '<button class="button secondary" data-action="session-wrong">Ôn câu sai</button>');
-    document.title = screen === 'session' && state?.mode === 'exam' ? `${timerText()} · Thi thử · Lịch sử Đảng` : 'Lịch sử Đảng';
+    document.title = screen === 'session' && state?.mode === 'exam' ? `${timerText()} · Thi thử · Lịch sử Đảng` : sharedTopic ? `${sharedTopic.name} · Lịch sử Đảng` : 'Lịch sử Đảng';
     if (screen === 'result') applyFilter();
     // A single timer remains active even when the learner returns to the homepage.
     if ((state?.mode === 'exam' && state.status === 'active') || read(EXAM_STORAGE)?.status === 'active') {
@@ -377,14 +398,14 @@
     if (el.dataset.review) { reviewMode = el.dataset.review; render(); return; }
     if (el.hasAttribute('data-review-index')) { startPractice(null, null, learning.pool(reviewMode), reviewNames[reviewMode], Number(el.dataset.reviewIndex)); return; }
     if (el.dataset.toggleFlag) { toggleFlag(el.dataset.toggleFlag); return; }
-    if (el.dataset.summaryTab && Object.hasOwn(window.STUDY_SUMMARIES, el.dataset.summaryTab)) { summaryTab = el.dataset.summaryTab; render(); return; }
+    if (el.dataset.summaryTab && summaries[el.dataset.summaryTab]?.length) { summaryTab = el.dataset.summaryTab; render(); return; }
     if (el.dataset.summaryPractice) {
-      const item = window.STUDY_SUMMARIES[summaryTab].find(item => item.id === el.dataset.summaryPractice);
+      const item = summaries[summaryTab].find(item => item.id === el.dataset.summaryPractice);
       if (item) startPractice(item.topic, item.congress || null); return;
     }
     const action = el.dataset.action;
     if (action === 'summary-expand' && screen === 'summary') {
-      const keys = window.STUDY_SUMMARIES[summaryTab].map(item => `${summaryTab}:${item.id}`);
+      const keys = summaries[summaryTab].map(item => `${summaryTab}:${item.id}`);
       const close = keys.every(key => summaryDetailsOpen.has(key));
       keys.forEach(key => close ? summaryDetailsOpen.delete(key) : summaryDetailsOpen.add(key));
       render();
@@ -394,8 +415,8 @@
     if (action === 'start-review') startPractice(null, null, learning.pool(reviewMode), reviewNames[reviewMode]);
     if (action === 'session-wrong') startPractice(null, null, sessionWrong(), 'Câu sai');
     if (action === 'home') goHome();
-    if (action === 'topics') { screen = 'topics'; render(); window.scrollTo(0, 0); }
-    if (action === 'mixed') startPractice();
+    if (action === 'topics') { if (sharedTopic) goHome(); else { screen = 'topics'; render(); window.scrollTo(0, 0); } }
+    if (action === 'mixed') startPractice(sharedTopic?.id || null);
     if (action === 'exam-setup') { screen = 'exam-setup'; render(); }
     if (action === 'start-exam' || action === 'retry-exam') startExam();
     if (action === 'retry-practice') startPractice(state.topic, state.congress, state.label ? shuffled(state.ids.map(id => byId.get(id))) : null, state.label);
@@ -423,7 +444,7 @@
     if (event.target.matches('.summary-details')) {
       const key = event.target.dataset.summaryDetail;
       event.target.open ? summaryDetailsOpen.add(key) : summaryDetailsOpen.delete(key);
-      const allOpen = window.STUDY_SUMMARIES[summaryTab].every(item => summaryDetailsOpen.has(`${summaryTab}:${item.id}`));
+      const allOpen = summaries[summaryTab].every(item => summaryDetailsOpen.has(`${summaryTab}:${item.id}`));
       const button = app.querySelector('[data-action="summary-expand"]');
       if (button) {
         button.textContent = allOpen ? 'Thu gọn tất cả' : 'Mở rộng tất cả';
@@ -433,7 +454,7 @@
     }
     if (!event.target.matches('.question-map') || !event.target.isConnected) return;
     navOpen = event.target.open;
-    try { localStorage.setItem('lsd-ui-v1', JSON.stringify({ navOpen })); } catch {}
+    try { localStorage.setItem(storageKey('lsd-ui-v1'), JSON.stringify({ navOpen })); } catch {}
   }, true);
   document.querySelector('.brand').addEventListener('click', e => { e.preventDefault(); goHome(); });
   document.querySelector('#cancel-dialog').addEventListener('click', () => dialog.close());
@@ -445,7 +466,7 @@
   });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) checkDeadline(); });
   window.addEventListener('storage', e => {
-    if (e.key === learning.key) { learning.refresh(); render(); return; }
+    if (e.key === storageKey(learning.key)) { learning.refresh(); render(); return; }
     if (e.key !== STORAGE) return;
     state = read();
     if (!checkDeadline()) {

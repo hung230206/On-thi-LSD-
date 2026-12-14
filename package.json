@@ -5,8 +5,8 @@
   "description": "Ôn tập Lịch sử Đảng ML019 theo chủ đề và thi thử 50 câu trong 50 phút",
   "scripts": {
     "start": "node serve.cjs",
-    "test": "node --test learning.test.cjs questions.test.cjs && node qa.cjs && node qa-learning.cjs && node qa-converted.cjs && node qa-home-review.cjs && node qa-summaries.cjs && node qa-dedup.cjs",
-    "check": "node --check dist/app.js && node --check dist/learning.js && node --check dist/questions.js && node --check serve.cjs && node --check qa.cjs && node --check qa-learning.cjs && node --check qa-converted.cjs && node --check qa-home-review.cjs && node --check dist/summaries.js && node --check qa-summaries.cjs && node --check qa-dedup.cjs"
+    "test": "node --test learning.test.cjs questions.test.cjs && node qa.cjs && node qa-learning.cjs && node qa-converted.cjs && node qa-home-review.cjs && node qa-summaries.cjs && node qa-dedup.cjs && node qa-share.cjs",
+    "check": "node --check dist/app.js && node --check dist/learning.js && node --check dist/questions.js && node --check serve.cjs && node --check qa.cjs && node --check qa-learning.cjs && node --check qa-converted.cjs && node --check qa-home-review.cjs && node --check dist/summaries.js && node --check qa-summaries.cjs && node --check qa-dedup.cjs && node --check qa-share.cjs"
   },
   "engines": {
     "node": ">=18"

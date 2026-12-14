@@ -21,6 +21,12 @@ Ngân hàng hiện có 702 câu trắc nghiệm, mỗi câu có bốn phương �
 
 Đã nhập bốn tài liệu bổ sung: 665 lượt câu nguồn, gộp 109 lượt trùng và thêm 556 mục vào đúng 9 chủ đề hiện có. Bốn câu từng giữ dạng thẻ do thiếu/mơ hồ phương án đã được làm rõ cách hỏi và bổ sung lựa chọn trong lần chuyển đổi. Xem [báo cáo nhập câu hỏi](docs/question-import-2026-12-13.md) và [bảng đối chiếu từng câu nguồn](docs/question-import-2026-12-13.json).
 
+## Chia sẻ riêng một chủ đề
+
+Link [chủ đề 1 — Việt Nam trước năm 1930](https://hung230206.github.io/On-thi-LSD-/?share=truoc1930) chỉ hiện ôn luyện, thi thử, câu sai/có sao, tiến độ và tóm tắt của chủ đề đó. Đề thi lấy 50 câu trong chủ đề, thời gian 50 phút. Chủ đề có dưới 50 câu không hiện chế độ thi thử.
+
+Tham số `share` nhận mã chủ đề trong `questions.js`. Bài đang làm, tiến độ, sao và tùy chọn điều hướng của link chia sẻ được lưu riêng theo chủ đề trên cùng trình duyệt, không ghi đè dữ liệu của web đầy đủ. Đây là chế độ giới hạn giao diện, không phải cơ chế phân quyền truy cập dữ liệu.
+
 ## Chạy local
 
 Cần Node.js 18 trở lên. Web không có bước build và không cần cài thư viện để chạy.
